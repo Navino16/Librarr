@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+@.github/repo-kit.md
+
 ## Commands
 
 ```bash
@@ -128,7 +130,7 @@ Full-stack TypeScript app: **Express 5 backend** (port 5055) + **Next.js 16 / Re
 
 ## Code Style
 
-- All code, comments, and commits in English
+- All code and comments in English
 - ESLint: unused vars warning (allow `_` prefix), `@typescript-eslint/no-explicit-any` warning
 - Next.js image domains whitelisted in `next.config.js` (openlibrary, google books, hardcover, spotify, etc.)
 
