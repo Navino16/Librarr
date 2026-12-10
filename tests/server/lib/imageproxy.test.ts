@@ -167,6 +167,22 @@ describe('handleImageProxy — caching and fetch', () => {
 
     expect(res.set).toHaveBeenCalledWith('Content-Type', 'image/jpeg');
   });
+
+  it('defaults to image/jpeg when content-type is missing', async () => {
+    mockedAxiosGet.mockResolvedValue({
+      data: Buffer.from('image-bytes'),
+      headers: {},
+    });
+
+    const res = mockRes();
+    await handleImageProxy(
+      mockReq({ url: 'https://covers.openlibrary.org/b/id/no-content-type.jpg' }),
+      res
+    );
+
+    expect(res.set).toHaveBeenCalledWith('Content-Type', 'image/jpeg');
+    expect(res.send).toHaveBeenCalled();
+  });
 });
 
 describe('handleImageProxy — error handling', () => {
