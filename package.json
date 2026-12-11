@@ -24,7 +24,7 @@
     "@types/bcrypt": "^6.0.0",
     "axios": "^1.13.5",
     "bcrypt": "^6.0.0",
-    "better-sqlite3": "^12.8.0",
+    "better-sqlite3": "^13.0.0",
     "connect-typeorm": "^2.0.0",
     "cookie-parser": "^1.4.7",
     "express": "^5.2.1",
@@ -79,7 +79,8 @@
       "minimatch": "^11.0.12"
     },
     "typeorm": {
-      "glob": "^15.0.3"
+      "glob": "^15.0.3",
+      "better-sqlite3": "$better-sqlite3"
     }
   }
 }
