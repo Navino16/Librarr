@@ -79,7 +79,8 @@
       "minimatch": "^11.0.12"
     },
     "typeorm": {
-      "glob": "^15.0.3"
+      "glob": "^15.0.3",
+      "better-sqlite3": "$better-sqlite3"
     }
   }
 }
