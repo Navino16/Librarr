@@ -1,6 +1,6 @@
 {
   "name": "librarr",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "scripts": {
     "dev": "nodemon",
@@ -24,7 +24,7 @@
     "@types/bcrypt": "^6.0.0",
     "axios": "^1.13.5",
     "bcrypt": "^6.0.0",
-    "better-sqlite3": "^12.8.0",
+    "better-sqlite3": "^13.0.0",
     "connect-typeorm": "^2.0.0",
     "cookie-parser": "^1.4.7",
     "express": "^5.2.1",
@@ -35,7 +35,7 @@
     "next-intl": "^4.8.3",
     "node-cache": "^5.1.2",
     "node-schedule": "^2.1.1",
-    "nodemailer": "^8.0.4",
+    "nodemailer": "^10.0.0",
     "openid-client": "^6.8.2",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
@@ -49,26 +49,37 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.2.2",
-    "@types/better-sqlite3": "^7.6.13",
+    "@types/better-sqlite3": "^9.0.0",
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
     "@types/express-session": "^1.18.2",
     "@types/node": "^25.5.0",
     "@types/node-schedule": "^2.1.8",
-    "@types/nodemailer": "^7.0.11",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vitest/coverage-v8": "^4.1.2",
+    "@vitest/coverage-v8": "^4.1.12",
     "autoprefixer": "^10.4.27",
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.2.1",
-    "monocart-reporter": "^2.10.0",
+    "monocart-reporter": "^2.15.1",
     "nodemon": "^3.1.14",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.2.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.57.2",
-    "vitest": "^4.0.18"
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.12"
+    },
+    "nodemon": {
+      "minimatch": "^11.0.12"
+    },
+    "typeorm": {
+      "glob": "^15.0.3",
+      "better-sqlite3": "$better-sqlite3"
+    }
   }
 }

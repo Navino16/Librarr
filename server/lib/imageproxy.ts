@@ -52,7 +52,7 @@ export async function handleImageProxy(req: Request, res: Response) {
       maxContentLength: 10 * 1024 * 1024, // 10MB max
     });
 
-    const contentType = response.headers['content-type'] || 'image/jpeg';
+    const contentType = String(response.headers['content-type'] || 'image/jpeg');
     const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/avif'];
     const baseType = contentType.split(';')[0].trim().toLowerCase();
     if (!allowedTypes.includes(baseType)) {
