@@ -58,13 +58,7 @@ const PROVIDERS: {
   },
 ];
 
-const PRIORITY_FIELDS: PriorityField[] = [
-  'search',
-  'description',
-  'cover',
-  'editions',
-  'ratings',
-];
+const PRIORITY_FIELDS: PriorityField[] = ['search', 'description', 'cover', 'editions', 'ratings'];
 
 // ---------------------------------------------------------------------------
 // Icons
@@ -202,10 +196,7 @@ export default function MetadataSettingsPage() {
     data: providerSettings,
     mutate: mutateProviders,
     isLoading: loadingProviders,
-  } = useSWR<MetadataProviderSettings>(
-    hasAccess ? '/api/v1/settings/metadata-providers' : null,
-    fetcher
-  );
+  } = useSWR<MetadataProviderSettings>(hasAccess ? '/api/v1/settings/metadata-providers' : null, fetcher);
 
   // Fetch cache stats
   const {
@@ -260,9 +251,7 @@ export default function MetadataSettingsPage() {
         // Remove from priority lists when disabled
         if (!newEnabled) {
           for (const field of PRIORITY_FIELDS) {
-            updated.priority[field] = updated.priority[field].filter(
-              (s) => s !== source
-            );
+            updated.priority[field] = updated.priority[field].filter((s) => s !== source);
           }
         } else {
           // Add back to end of priority lists when enabled
@@ -283,23 +272,20 @@ export default function MetadataSettingsPage() {
   // Priority reorder
   // ---------------------------------------------------------------------------
 
-  const movePriority = useCallback(
-    (field: PriorityField, index: number, direction: 'up' | 'down') => {
-      setForm((prev) => {
-        if (!prev) return prev;
+  const movePriority = useCallback((field: PriorityField, index: number, direction: 'up' | 'down') => {
+    setForm((prev) => {
+      if (!prev) return prev;
 
-        const updated = structuredClone(prev);
-        const list = updated.priority[field];
-        const targetIndex = direction === 'up' ? index - 1 : index + 1;
-        if (targetIndex < 0 || targetIndex >= list.length) return prev;
+      const updated = structuredClone(prev);
+      const list = updated.priority[field];
+      const targetIndex = direction === 'up' ? index - 1 : index + 1;
+      if (targetIndex < 0 || targetIndex >= list.length) return prev;
 
-        // Swap
-        [list[index], list[targetIndex]] = [list[targetIndex], list[index]];
-        return updated;
-      });
-    },
-    []
-  );
+      // Swap
+      [list[index], list[targetIndex]] = [list[targetIndex], list[index]];
+      return updated;
+    });
+  }, []);
 
   // ---------------------------------------------------------------------------
   // Save / Reset
@@ -314,18 +300,14 @@ export default function MetadataSettingsPage() {
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : tm('saveFailed')
-      );
+      setError(err instanceof Error ? err.message : tm('saveFailed'));
     }
   };
 
   const handleReset = async () => {
     setError('');
     try {
-      const result = await apiPost<MetadataProviderSettings>(
-        '/settings/metadata-providers/reset'
-      );
+      const result = await apiPost<MetadataProviderSettings>('/settings/metadata-providers/reset');
       setForm(structuredClone(result));
       mutateProviders();
       setSaved(true);
@@ -378,13 +360,7 @@ export default function MetadataSettingsPage() {
         {/* Feedback toasts */}
         {saved && (
           <div className="mb-6 px-4 py-2.5 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm flex items-center gap-2">
-            <svg
-              className="w-4 h-4 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M20 6L9 17l-5-5" />
             </svg>
             {tc('settingsSaved')}
@@ -392,13 +368,7 @@ export default function MetadataSettingsPage() {
         )}
         {error && (
           <div className="mb-6 px-4 py-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-2">
-            <svg
-              className="w-4 h-4 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
@@ -421,9 +391,7 @@ export default function MetadataSettingsPage() {
                   </div>
                   <div>
                     <h2 className="font-semibold">{tm('providersTitle')}</h2>
-                    <p className="text-xs text-librarr-text-muted mt-0.5">
-                      {tm('providersDescription')}
-                    </p>
+                    <p className="text-xs text-librarr-text-muted mt-0.5">{tm('providersDescription')}</p>
                   </div>
                 </div>
               </div>
@@ -434,16 +402,12 @@ export default function MetadataSettingsPage() {
                     className="flex items-center justify-between p-4 rounded-lg border border-librarr-bg-lighter hover:bg-librarr-bg-lighter/20 transition-colors"
                   >
                     <div className="flex items-center gap-3">
-                      <div
-                        className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${color}`}
-                      >
+                      <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${color}`}>
                         <BookIcon />
                       </div>
                       <div>
                         <span className="font-medium">{tm(`provider_${key}`)}</span>
-                        <p className="text-xs text-librarr-text-muted mt-0.5">
-                          {tm(`provider_${key}_desc`)}
-                        </p>
+                        <p className="text-xs text-librarr-text-muted mt-0.5">{tm(`provider_${key}_desc`)}</p>
                       </div>
                     </div>
                     {/* Toggle switch */}
@@ -453,16 +417,12 @@ export default function MetadataSettingsPage() {
                       aria-checked={form[key].enabled}
                       onClick={() => toggleProvider(key)}
                       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-librarr-primary focus:ring-offset-2 focus:ring-offset-librarr-bg ${
-                        form[key].enabled
-                          ? 'bg-librarr-primary'
-                          : 'bg-librarr-bg-lighter'
+                        form[key].enabled ? 'bg-librarr-primary' : 'bg-librarr-bg-lighter'
                       }`}
                     >
                       <span
                         className={`pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow ring-0 transition-transform duration-200 ease-in-out ${
-                          form[key].enabled
-                            ? 'translate-x-5'
-                            : 'translate-x-0'
+                          form[key].enabled ? 'translate-x-5' : 'translate-x-0'
                         }`}
                       />
                     </button>
@@ -482,9 +442,7 @@ export default function MetadataSettingsPage() {
                   </div>
                   <div>
                     <h2 className="font-semibold">{tm('priorityTitle')}</h2>
-                    <p className="text-xs text-librarr-text-muted mt-0.5">
-                      {tm('priorityDescription')}
-                    </p>
+                    <p className="text-xs text-librarr-text-muted mt-0.5">{tm('priorityDescription')}</p>
                   </div>
                 </div>
               </div>
@@ -494,14 +452,9 @@ export default function MetadataSettingsPage() {
                     const list = form.priority[field];
 
                     return (
-                      <div
-                        key={field}
-                        className="rounded-lg border border-librarr-bg-lighter overflow-hidden"
-                      >
+                      <div key={field} className="rounded-lg border border-librarr-bg-lighter overflow-hidden">
                         <div className="px-4 py-2.5 bg-librarr-bg-lighter/30 border-b border-librarr-bg-lighter">
-                          <span className="text-sm font-medium">
-                            {tm(`priority_${field}`)}
-                          </span>
+                          <span className="text-sm font-medium">{tm(`priority_${field}`)}</span>
                         </div>
                         <div className="p-2 space-y-1">
                           {list.length === 0 ? (
@@ -510,9 +463,7 @@ export default function MetadataSettingsPage() {
                             </p>
                           ) : (
                             list.map((source, idx) => {
-                              const provider = PROVIDERS.find(
-                                (p) => p.key === source
-                              );
+                              const provider = PROVIDERS.find((p) => p.key === source);
                               return (
                                 <div
                                   key={source}
@@ -523,29 +474,23 @@ export default function MetadataSettingsPage() {
                                   </span>
                                   <div
                                     className={`w-2 h-2 rounded-full shrink-0 ${
-                                      provider?.color
-                                        .split(' ')[0]
-                                        .replace('/15', '') || ''
+                                      provider?.color.split(' ')[0].replace('/15', '') || ''
                                     }`}
                                     style={{
                                       backgroundColor:
                                         source === 'hardcover'
                                           ? '#f59e0b'
                                           : source === 'openlibrary'
-                                          ? '#22c55e'
-                                          : '#3b82f6',
+                                            ? '#22c55e'
+                                            : '#3b82f6',
                                     }}
                                   />
-                                  <span className="text-sm flex-1">
-                                    {tm(`provider_${source}`)}
-                                  </span>
+                                  <span className="text-sm flex-1">{tm(`provider_${source}`)}</span>
                                   <div className="flex gap-0.5 shrink-0">
                                     <button
                                       type="button"
                                       disabled={idx === 0}
-                                      onClick={() =>
-                                        movePriority(field, idx, 'up')
-                                      }
+                                      onClick={() => movePriority(field, idx, 'up')}
                                       className="p-1 rounded text-librarr-text-muted hover:text-white hover:bg-librarr-bg-lighter disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                                       title={tm('moveUp')}
                                     >
@@ -554,9 +499,7 @@ export default function MetadataSettingsPage() {
                                     <button
                                       type="button"
                                       disabled={idx === list.length - 1}
-                                      onClick={() =>
-                                        movePriority(field, idx, 'down')
-                                      }
+                                      onClick={() => movePriority(field, idx, 'down')}
                                       className="p-1 rounded text-librarr-text-muted hover:text-white hover:bg-librarr-bg-lighter disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                                       title={tm('moveDown')}
                                     >
@@ -577,25 +520,13 @@ export default function MetadataSettingsPage() {
 
             {/* Save / Reset buttons */}
             <div className="flex gap-3 mb-8">
-              <button
-                onClick={handleSave}
-                className="btn-primary flex items-center gap-2"
-              >
-                <svg
-                  className="w-4 h-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
+              <button onClick={handleSave} className="btn-primary flex items-center gap-2">
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M20 6L9 17l-5-5" />
                 </svg>
                 {tc('saveChanges')}
               </button>
-              <button
-                onClick={handleReset}
-                className="btn-secondary flex items-center gap-2"
-              >
+              <button onClick={handleReset} className="btn-secondary flex items-center gap-2">
                 <svg
                   className="w-4 h-4"
                   viewBox="0 0 24 24"
@@ -625,9 +556,7 @@ export default function MetadataSettingsPage() {
               </div>
               <div>
                 <h2 className="font-semibold">{tm('cacheTitle')}</h2>
-                <p className="text-xs text-librarr-text-muted mt-0.5">
-                  {tm('cacheDescription')}
-                </p>
+                <p className="text-xs text-librarr-text-muted mt-0.5">{tm('cacheDescription')}</p>
               </div>
             </div>
           </div>
@@ -641,47 +570,28 @@ export default function MetadataSettingsPage() {
               <table className="w-full text-sm min-w-[600px]">
                 <thead>
                   <tr className="border-b border-librarr-bg-lighter text-librarr-text-muted">
-                    <th className="px-5 py-3 text-left font-medium">
-                      {tm('cacheName')}
-                    </th>
-                    <th className="px-5 py-3 text-right font-medium">
-                      {tm('cacheItems')}
-                    </th>
-                    <th className="px-5 py-3 text-right font-medium">
-                      {tm('cacheMax')}
-                    </th>
-                    <th className="px-5 py-3 text-right font-medium">
-                      {tm('cacheHitRate')}
-                    </th>
+                    <th className="px-5 py-3 text-left font-medium">{tm('cacheName')}</th>
+                    <th className="px-5 py-3 text-right font-medium">{tm('cacheItems')}</th>
+                    <th className="px-5 py-3 text-right font-medium">{tm('cacheMax')}</th>
+                    <th className="px-5 py-3 text-right font-medium">{tm('cacheHitRate')}</th>
                     <th className="px-5 py-3 text-right font-medium">TTL</th>
-                    <th className="px-5 py-3 text-right font-medium">
-                      {tm('cacheActions')}
-                    </th>
+                    <th className="px-5 py-3 text-right font-medium">{tm('cacheActions')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {caches.map((cache) => {
                     const total = cache.hits + cache.misses;
-                    const hitRate =
-                      total > 0
-                        ? Math.round((cache.hits / total) * 100)
-                        : 0;
+                    const hitRate = total > 0 ? Math.round((cache.hits / total) * 100) : 0;
 
                     return (
                       <tr
                         key={cache.name}
                         className="border-b border-librarr-bg-lighter/50 hover:bg-librarr-bg-lighter/20 transition-colors"
                       >
-                        <td className="px-5 py-3 font-medium capitalize">
-                          {cache.name}
-                        </td>
+                        <td className="px-5 py-3 font-medium capitalize">{cache.name}</td>
+                        <td className="px-5 py-3 text-right text-librarr-text-muted">{cache.keys.toLocaleString()}</td>
                         <td className="px-5 py-3 text-right text-librarr-text-muted">
-                          {cache.keys.toLocaleString()}
-                        </td>
-                        <td className="px-5 py-3 text-right text-librarr-text-muted">
-                          {cache.maxKeys > 0
-                            ? cache.maxKeys.toLocaleString()
-                            : '-'}
+                          {cache.maxKeys > 0 ? cache.maxKeys.toLocaleString() : '-'}
                         </td>
                         <td className="px-5 py-3 text-right">
                           <span
@@ -689,8 +599,8 @@ export default function MetadataSettingsPage() {
                               hitRate >= 70
                                 ? 'text-green-400'
                                 : hitRate >= 30
-                                ? 'text-yellow-400'
-                                : 'text-librarr-text-muted'
+                                  ? 'text-yellow-400'
+                                  : 'text-librarr-text-muted'
                             }`}
                           >
                             {total > 0 ? `${hitRate}%` : '-'}
@@ -701,15 +611,11 @@ export default function MetadataSettingsPage() {
                             </span>
                           )}
                         </td>
-                        <td className="px-5 py-3 text-right text-librarr-text-muted">
-                          {formatTtl(cache.ttl)}
-                        </td>
+                        <td className="px-5 py-3 text-right text-librarr-text-muted">{formatTtl(cache.ttl)}</td>
                         <td className="px-5 py-3 text-right">
                           <button
                             onClick={() => flushCache(cache.name)}
-                            disabled={
-                              flushingCache === cache.name || flushingAll
-                            }
+                            disabled={flushingCache === cache.name || flushingAll}
                             className="p-1.5 rounded-lg text-librarr-text-muted hover:text-red-400 hover:bg-red-400/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                             title={tm('flushCache')}
                           >

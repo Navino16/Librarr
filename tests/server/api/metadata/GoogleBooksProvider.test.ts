@@ -30,9 +30,7 @@ beforeEach(() => {
     post: vi.fn(),
     interceptors: { response: { use: vi.fn() } },
   };
-  mockedAxiosCreate.mockReturnValue(
-    mockAxiosInstance as unknown as AxiosInstance
-  );
+  mockedAxiosCreate.mockReturnValue(mockAxiosInstance as unknown as AxiosInstance);
 });
 
 // ---------------------------------------------------------------------------

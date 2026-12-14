@@ -5,12 +5,7 @@ import { mockReq, mockRes } from './_testHelper';
 // Hoisted mocks
 // ---------------------------------------------------------------------------
 
-const {
-  handlers,
-  mockGetInstance,
-  mockWorkRepo,
-  mockBookRequestRepo,
-} = vi.hoisted(() => {
+const { handlers, mockGetInstance, mockWorkRepo, mockBookRequestRepo } = vi.hoisted(() => {
   const mockWorkRepo = {
     findOne: vi.fn(),
   };
@@ -127,14 +122,16 @@ function setupSettings(overrides: Record<string, any> = {}) {
   return base;
 }
 
-function makeReadarrPayload(overrides: Partial<{
-  eventType: string;
-  book: { id: number; title: string; foreignBookId: string } | undefined;
-  bookFile: { id: number; path: string } | undefined;
-  downloadClient: string;
-  downloadId: string;
-  message: string;
-}> = {}) {
+function makeReadarrPayload(
+  overrides: Partial<{
+    eventType: string;
+    book: { id: number; title: string; foreignBookId: string } | undefined;
+    bookFile: { id: number; path: string } | undefined;
+    downloadClient: string;
+    downloadId: string;
+    message: string;
+  }> = {}
+) {
   return {
     eventType: 'Grab',
     book: { id: 1, title: 'Test Book', foreignBookId: 'hc-123' },
@@ -442,11 +439,7 @@ describe('routes/webhook', () => {
     it('Grab: updates multiple active requests', async () => {
       setupSettings();
       mockWorkRepo.findOne.mockResolvedValue(makeWork());
-      const requests = [
-        makeRequest({ id: 1 }),
-        makeRequest({ id: 2 }),
-        makeRequest({ id: 3 }),
-      ];
+      const requests = [makeRequest({ id: 1 }), makeRequest({ id: 2 }), makeRequest({ id: 3 })];
       mockBookRequestRepo.find.mockResolvedValue(requests);
       mockBookRequestRepo.save.mockResolvedValue(requests);
 
@@ -465,5 +458,4 @@ describe('routes/webhook', () => {
       expect(mockBookRequestRepo.save).toHaveBeenCalledWith(requests);
     });
   });
-
 });

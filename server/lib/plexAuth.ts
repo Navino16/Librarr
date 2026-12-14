@@ -62,14 +62,8 @@ export async function createPlexPin(): Promise<{
   return { id, code, clientId, authUrl };
 }
 
-export async function checkPlexPin(
-  pinId: number,
-  clientId: string
-): Promise<string | null> {
-  const response = await axios.get<PlexPinResponse>(
-    `${PLEX_API}/pins/${pinId}`,
-    { headers: plexHeaders(clientId) }
-  );
+export async function checkPlexPin(pinId: number, clientId: string): Promise<string | null> {
+  const response = await axios.get<PlexPinResponse>(`${PLEX_API}/pins/${pinId}`, { headers: plexHeaders(clientId) });
   return response.data.authToken || null;
 }
 

@@ -26,9 +26,7 @@ beforeEach(() => {
     post: vi.fn(),
     interceptors: { response: { use: vi.fn() } },
   };
-  mockedAxiosCreate.mockReturnValue(
-    mockAxiosInstance as unknown as AxiosInstance
-  );
+  mockedAxiosCreate.mockReturnValue(mockAxiosInstance as unknown as AxiosInstance);
 });
 
 describe('AudiobookshelfApi — constructor', () => {
@@ -48,18 +46,13 @@ describe('AudiobookshelfApi — constructor', () => {
 
 describe('AudiobookshelfApi — getLibraries()', () => {
   it('returns data.libraries on success', async () => {
-    const libraries = [
-      { id: 'lib1', name: 'Audiobooks', mediaType: 'book', folders: [] },
-    ];
+    const libraries = [{ id: 'lib1', name: 'Audiobooks', mediaType: 'book', folders: [] }];
     mockAxiosInstance.get.mockResolvedValue({ data: { libraries } });
 
     const api = new AudiobookshelfApi('http://abs:8000', 'key');
     const result = await api.getLibraries();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/libraries',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/libraries', undefined);
     expect(result).toEqual(libraries);
   });
 
@@ -70,10 +63,7 @@ describe('AudiobookshelfApi — getLibraries()', () => {
     const result = await api.getLibraries();
 
     expect(result).toEqual([]);
-    expect(logger.error).toHaveBeenCalledWith(
-      'Audiobookshelf libraries error',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Audiobookshelf libraries error', expect.any(Object));
   });
 });
 
@@ -85,10 +75,7 @@ describe('AudiobookshelfApi — getLibraryItems()', () => {
     const api = new AudiobookshelfApi('http://abs:8000', 'key');
     const result = await api.getLibraryItems('lib1', 50);
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/libraries/lib1/items',
-      { params: { limit: '50' } }
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/libraries/lib1/items', { params: { limit: '50' } });
     expect(result).toEqual(results);
   });
 
@@ -98,10 +85,7 @@ describe('AudiobookshelfApi — getLibraryItems()', () => {
     const api = new AudiobookshelfApi('http://abs:8000', 'key');
     await api.getLibraryItems('lib1');
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/libraries/lib1/items',
-      { params: { limit: '100' } }
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/libraries/lib1/items', { params: { limit: '100' } });
   });
 
   it('returns [] when results is undefined', async () => {
@@ -120,10 +104,7 @@ describe('AudiobookshelfApi — getLibraryItems()', () => {
     const result = await api.getLibraryItems('lib1');
 
     expect(result).toEqual([]);
-    expect(logger.error).toHaveBeenCalledWith(
-      'Audiobookshelf library items error',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Audiobookshelf library items error', expect.any(Object));
   });
 });
 
@@ -135,10 +116,7 @@ describe('AudiobookshelfApi — getItem()', () => {
     const api = new AudiobookshelfApi('http://abs:8000', 'key');
     const result = await api.getItem('item1');
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/items/item1',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/items/item1', undefined);
     expect(result).toEqual(item);
   });
 
@@ -149,10 +127,7 @@ describe('AudiobookshelfApi — getItem()', () => {
     const result = await api.getItem('item1');
 
     expect(result).toBeNull();
-    expect(logger.error).toHaveBeenCalledWith(
-      'Audiobookshelf item error',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Audiobookshelf item error', expect.any(Object));
   });
 });
 
@@ -164,10 +139,7 @@ describe('AudiobookshelfApi — testConnection()', () => {
     const result = await api.testConnection();
 
     expect(result).toBe(true);
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/me',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/me', undefined);
   });
 
   it('returns false on error', async () => {

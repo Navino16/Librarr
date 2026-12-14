@@ -14,10 +14,7 @@ vi.mock('@server/api/metadata/GoogleBooksProvider', () => ({
   GoogleBooksProvider: vi.fn(),
 }));
 
-import {
-  MetadataResolver,
-  DEFAULT_METADATA_PROVIDERS,
-} from '@server/api/metadata/MetadataResolver';
+import { MetadataResolver, DEFAULT_METADATA_PROVIDERS } from '@server/api/metadata/MetadataResolver';
 import { HardcoverProvider } from '@server/api/metadata/HardcoverProvider';
 import { OpenLibraryProvider } from '@server/api/metadata/OpenLibraryProvider';
 import { GoogleBooksProvider } from '@server/api/metadata/GoogleBooksProvider';
@@ -162,9 +159,7 @@ describe('MetadataResolver — resolveWork()', () => {
       source: 'hardcover',
     });
     // hardcover.getCover → null, openlibrary.getCover → null (defaults)
-    mockGooglebooks.getCover.mockResolvedValue(
-      'http://google.com/cover.jpg'
-    );
+    mockGooglebooks.getCover.mockResolvedValue('http://google.com/cover.jpg');
 
     const resolver = new MetadataResolver();
     const result = await resolver.resolveWork('123');
@@ -251,75 +246,53 @@ describe('MetadataResolver — resolveWork()', () => {
 
 describe('MetadataResolver — search()', () => {
   it('detects ISBN-13 (13 digits) and calls searchByIsbn', async () => {
-    const results: WorkMetadata[] = [
-      { title: 'ISBN Book', source: 'hardcover' },
-    ];
+    const results: WorkMetadata[] = [{ title: 'ISBN Book', source: 'hardcover' }];
     mockHardcover.searchByIsbn.mockResolvedValue(results);
 
     const resolver = new MetadataResolver();
     const result = await resolver.search('9780134685991');
 
-    expect(mockHardcover.searchByIsbn).toHaveBeenCalledWith(
-      '9780134685991',
-      undefined
-    );
+    expect(mockHardcover.searchByIsbn).toHaveBeenCalledWith('9780134685991', undefined);
     expect(mockHardcover.searchByText).not.toHaveBeenCalled();
     expect(result).toEqual(results);
   });
 
   it('detects ISBN-10 (10 digits) and calls searchByIsbn', async () => {
-    const results: WorkMetadata[] = [
-      { title: 'ISBN Book', source: 'hardcover' },
-    ];
+    const results: WorkMetadata[] = [{ title: 'ISBN Book', source: 'hardcover' }];
     mockHardcover.searchByIsbn.mockResolvedValue(results);
 
     const resolver = new MetadataResolver();
     const result = await resolver.search('0134685997');
 
-    expect(mockHardcover.searchByIsbn).toHaveBeenCalledWith(
-      '0134685997',
-      undefined
-    );
+    expect(mockHardcover.searchByIsbn).toHaveBeenCalledWith('0134685997', undefined);
     expect(result).toEqual(results);
   });
 
   it('strips dashes and spaces before ISBN detection', async () => {
-    const results: WorkMetadata[] = [
-      { title: 'ISBN Book', source: 'hardcover' },
-    ];
+    const results: WorkMetadata[] = [{ title: 'ISBN Book', source: 'hardcover' }];
     mockHardcover.searchByIsbn.mockResolvedValue(results);
 
     const resolver = new MetadataResolver();
     await resolver.search('978-0-13-468599-1');
 
-    expect(mockHardcover.searchByIsbn).toHaveBeenCalledWith(
-      '9780134685991',
-      undefined
-    );
+    expect(mockHardcover.searchByIsbn).toHaveBeenCalledWith('9780134685991', undefined);
   });
 
   it('calls searchByText for non-ISBN queries', async () => {
-    const results: WorkMetadata[] = [
-      { title: 'Harry Potter', source: 'hardcover' },
-    ];
+    const results: WorkMetadata[] = [{ title: 'Harry Potter', source: 'hardcover' }];
     mockHardcover.searchByText.mockResolvedValue(results);
 
     const resolver = new MetadataResolver();
     const result = await resolver.search('Harry Potter');
 
-    expect(mockHardcover.searchByText).toHaveBeenCalledWith(
-      'Harry Potter',
-      undefined
-    );
+    expect(mockHardcover.searchByText).toHaveBeenCalledWith('Harry Potter', undefined);
     expect(mockHardcover.searchByIsbn).not.toHaveBeenCalled();
     expect(result).toEqual(results);
   });
 
   it('falls back to next provider when first returns empty results', async () => {
     mockHardcover.searchByText.mockResolvedValue([]);
-    const olResults: WorkMetadata[] = [
-      { title: 'From OL', source: 'openlibrary' },
-    ];
+    const olResults: WorkMetadata[] = [{ title: 'From OL', source: 'openlibrary' }];
     mockOpenlibrary.searchByText.mockResolvedValue(olResults);
 
     const resolver = new MetadataResolver();
@@ -354,11 +327,7 @@ describe('MetadataResolver — fetchEditionsForRequest()', () => {
     ] as EditionData[]);
 
     const resolver = new MetadataResolver();
-    const result = await resolver.fetchEditionsForRequest(
-      { hardcoverId: '123' },
-      'ebook',
-      'en'
-    );
+    const result = await resolver.fetchEditionsForRequest({ hardcoverId: '123' }, 'ebook', 'en');
 
     expect(result).toHaveLength(2);
   });
@@ -370,11 +339,7 @@ describe('MetadataResolver — fetchEditionsForRequest()', () => {
     ] as EditionData[]);
 
     const resolver = new MetadataResolver();
-    const result = await resolver.fetchEditionsForRequest(
-      { hardcoverId: '123' },
-      'ebook',
-      'en'
-    );
+    const result = await resolver.fetchEditionsForRequest({ hardcoverId: '123' }, 'ebook', 'en');
 
     expect(result).toHaveLength(1);
     expect(result[0].isbn13).toBe('111');
@@ -389,11 +354,7 @@ describe('MetadataResolver — fetchEditionsForRequest()', () => {
     ] as EditionData[]);
 
     const resolver = new MetadataResolver();
-    const result = await resolver.fetchEditionsForRequest(
-      { hardcoverId: '123' },
-      'ebook',
-      'fr'
-    );
+    const result = await resolver.fetchEditionsForRequest({ hardcoverId: '123' }, 'ebook', 'fr');
 
     expect(result).toHaveLength(3);
     expect(result.map((e) => e.isbn13)).toEqual(['1', '2', '4']);
@@ -418,11 +379,7 @@ describe('MetadataResolver — fetchEditionsForRequest()', () => {
     ] as EditionData[]);
 
     const resolver = new MetadataResolver();
-    const result = await resolver.fetchEditionsForRequest(
-      { hardcoverId: '123' },
-      'ebook',
-      'en'
-    );
+    const result = await resolver.fetchEditionsForRequest({ hardcoverId: '123' }, 'ebook', 'en');
 
     expect(result).toHaveLength(1);
     expect(result[0].title).toBe('First');
@@ -447,11 +404,7 @@ describe('MetadataResolver — fetchEditionsForRequest()', () => {
     ] as EditionData[]);
 
     const resolver = new MetadataResolver();
-    const result = await resolver.fetchEditionsForRequest(
-      { hardcoverId: '123' },
-      'ebook',
-      'en'
-    );
+    const result = await resolver.fetchEditionsForRequest({ hardcoverId: '123' }, 'ebook', 'en');
 
     expect(result).toHaveLength(1);
     expect(result[0].isbn13).toBe('111');
@@ -464,11 +417,7 @@ describe('MetadataResolver — fetchEditionsForRequest()', () => {
     ] as EditionData[]);
 
     const resolver = new MetadataResolver();
-    const result = await resolver.fetchEditionsForRequest(
-      { hardcoverId: '123' },
-      'ebook',
-      'en'
-    );
+    const result = await resolver.fetchEditionsForRequest({ hardcoverId: '123' }, 'ebook', 'en');
 
     expect(result).toHaveLength(2);
   });
@@ -480,11 +429,7 @@ describe('MetadataResolver — fetchEditionsForRequest()', () => {
     ] as EditionData[]);
 
     const resolver = new MetadataResolver();
-    const result = await resolver.fetchEditionsForRequest(
-      { hardcoverId: '123' },
-      'ebook',
-      'en'
-    );
+    const result = await resolver.fetchEditionsForRequest({ hardcoverId: '123' }, 'ebook', 'en');
 
     expect(result).toHaveLength(1);
   });

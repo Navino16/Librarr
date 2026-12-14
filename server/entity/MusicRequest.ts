@@ -1,12 +1,4 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  ManyToOne,
-  CreateDateColumn,
-  UpdateDateColumn,
-  Index,
-} from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn, Index } from 'typeorm';
 import { RequestStatus } from '../constants/work';
 import { MusicAlbum } from './MusicAlbum';
 import { User } from './User';
@@ -16,9 +8,13 @@ export class MusicRequest {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => MusicAlbum, (album) => album.requests, {
-    onDelete: 'CASCADE',
-  })
+  @ManyToOne(
+    () => MusicAlbum,
+    (album) => album.requests,
+    {
+      onDelete: 'CASCADE',
+    }
+  )
   album: MusicAlbum;
 
   @ManyToOne(() => User)

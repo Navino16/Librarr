@@ -13,9 +13,7 @@ export const HostnameField = ({
   label: string;
 }) => (
   <div>
-    <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-      {label}
-    </label>
+    <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{label}</label>
     <div className="flex">
       <span className="inline-flex items-center px-3 text-sm text-librarr-text-muted bg-librarr-bg-lighter/60 border border-r-0 border-librarr-bg-lighter rounded-l-lg select-none">
         {useSsl ? 'https://' : 'http://'}
@@ -101,7 +99,15 @@ export const SavedServerCard = ({
       aria-label={`Remove ${name}`}
       className="p-1.5 text-librarr-text-muted hover:text-red-400 transition-colors rounded-lg hover:bg-red-500/10"
     >
-      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        className="w-4 h-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <line x1="18" y1="6" x2="6" y2="18" />
         <line x1="6" y1="6" x2="18" y2="18" />
       </svg>

@@ -26,12 +26,10 @@ export default function LoginPage() {
   const plexPollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const t = useTranslations('auth');
 
-  const showLocalForm =
-    settings?.localLogin || router.query.localAuth === 'true';
+  const showLocalForm = settings?.localLogin || router.query.localAuth === 'true';
   const showPlex = settings?.plexLogin;
   const showOidc = settings?.oidcLogin && (settings?.oidcProviders?.length ?? 0) > 0;
-  const hasMultipleMethods =
-    [showLocalForm, showPlex, showOidc].filter(Boolean).length > 1;
+  const hasMultipleMethods = [showLocalForm, showPlex, showOidc].filter(Boolean).length > 1;
 
   // Show error from query params (e.g. OIDC callback errors)
   useEffect(() => {
@@ -78,11 +76,7 @@ export default function LoginPage() {
       }>('/auth/plex');
 
       // Open Plex auth in popup
-      const popup = window.open(
-        pin.authUrl,
-        'PlexAuth',
-        'width=800,height=600,scrollbars=yes'
-      );
+      const popup = window.open(pin.authUrl, 'PlexAuth', 'width=800,height=600,scrollbars=yes');
 
       // Poll for PIN completion
       plexPollRef.current = setInterval(async () => {
@@ -105,20 +99,21 @@ export default function LoginPage() {
           if (plexPollRef.current) clearInterval(plexPollRef.current);
           plexPollRef.current = null;
           setPlexLoading(false);
-          setError(
-            err instanceof Error ? err.message : 'Plex authentication failed'
-          );
+          setError(err instanceof Error ? err.message : 'Plex authentication failed');
         }
       }, 2000);
 
       // Stop polling after 5 minutes
-      setTimeout(() => {
-        if (plexPollRef.current) {
-          clearInterval(plexPollRef.current);
-          plexPollRef.current = null;
-          setPlexLoading(false);
-        }
-      }, 5 * 60 * 1000);
+      setTimeout(
+        () => {
+          if (plexPollRef.current) {
+            clearInterval(plexPollRef.current);
+            plexPollRef.current = null;
+            setPlexLoading(false);
+          }
+        },
+        5 * 60 * 1000
+      );
     } catch (err) {
       setPlexLoading(false);
       setError(err instanceof Error ? err.message : 'Failed to start Plex login');
@@ -165,10 +160,7 @@ export default function LoginPage() {
               <>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-sm font-medium text-librarr-text-muted mb-1"
-                    >
+                    <label htmlFor="email" className="block text-sm font-medium text-librarr-text-muted mb-1">
                       {t('email')}
                     </label>
                     <input
@@ -183,10 +175,7 @@ export default function LoginPage() {
                     />
                   </div>
                   <div>
-                    <label
-                      htmlFor="password"
-                      className="block text-sm font-medium text-librarr-text-muted mb-1"
-                    >
+                    <label htmlFor="password" className="block text-sm font-medium text-librarr-text-muted mb-1">
                       {t('password')}
                     </label>
                     <input
@@ -200,11 +189,7 @@ export default function LoginPage() {
                       required
                     />
                   </div>
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="btn-primary w-full disabled:opacity-50"
-                  >
+                  <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
                     {loading ? t('signingIn') : t('signIn')}
                   </button>
                 </form>
@@ -253,7 +238,15 @@ export default function LoginPage() {
                       onClick={() => handleOidcLogin(provider.id)}
                       className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
                     >
-                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg
+                        className="w-5 h-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                         <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                       </svg>

@@ -15,16 +15,12 @@ describe('validateConnectionTarget — hostname validation', () => {
   });
 
   it('rejects hostname that is empty after trim', async () => {
-    expect(await validateConnectionTarget('   ', undefined)).toBe(
-      'hostname must be between 1 and 253 characters'
-    );
+    expect(await validateConnectionTarget('   ', undefined)).toBe('hostname must be between 1 and 253 characters');
   });
 
   it('rejects hostname longer than 253 chars', async () => {
     const long = 'a'.repeat(254);
-    expect(await validateConnectionTarget(long, undefined)).toBe(
-      'hostname must be between 1 and 253 characters'
-    );
+    expect(await validateConnectionTarget(long, undefined)).toBe('hostname must be between 1 and 253 characters');
   });
 
   it('accepts localhost and private IPs', async () => {
@@ -50,15 +46,11 @@ describe('validateConnectionTarget — port validation', () => {
   });
 
   it('rejects port > 65535', async () => {
-    expect(await validateConnectionTarget('localhost', 65536)).toBe(
-      'port must be between 1 and 65535'
-    );
+    expect(await validateConnectionTarget('localhost', 65536)).toBe('port must be between 1 and 65535');
   });
 
   it('rejects NaN port string', async () => {
-    expect(await validateConnectionTarget('localhost', 'abc')).toBe(
-      'port must be between 1 and 65535'
-    );
+    expect(await validateConnectionTarget('localhost', 'abc')).toBe('port must be between 1 and 65535');
   });
 
   it('accepts valid ports', async () => {

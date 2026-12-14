@@ -74,23 +74,25 @@ async function main() {
   });
 
   // Security headers (M6)
-  server.use(helmet({
-    contentSecurityPolicy: {
-      directives: {
-        defaultSrc: ["'self'"],
-        scriptSrc: [
-          "'self'",
-          (_req, res) => `'nonce-${(res as express.Response).locals.nonce}'`,
-          // Next.js dev mode (HMR + webpack eval) requires these
-          ...(dev ? ["'unsafe-inline'", "'unsafe-eval'"] : []),
-        ],
-        styleSrc: ["'self'", "'unsafe-inline'"],
-        imgSrc: ["'self'", "data:", "blob:", "https:", "http:"],
-        connectSrc: ["'self'"],
-        frameAncestors: ["'none'"],
+  server.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: [
+            "'self'",
+            (_req, res) => `'nonce-${(res as express.Response).locals.nonce}'`,
+            // Next.js dev mode (HMR + webpack eval) requires these
+            ...(dev ? ["'unsafe-inline'", "'unsafe-eval'"] : []),
+          ],
+          styleSrc: ["'self'", "'unsafe-inline'"],
+          imgSrc: ["'self'", 'data:', 'blob:', 'https:', 'http:'],
+          connectSrc: ["'self'"],
+          frameAncestors: ["'none'"],
+        },
       },
-    },
-  }));
+    })
+  );
 
   // Middleware
   server.use(express.json({ limit: '1mb' }));
@@ -100,15 +102,23 @@ async function main() {
   // Session secret (C1) - generate random secret if not set, persist to env
   const sessionSecret = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
   if (!process.env.SESSION_SECRET) {
-    logger.warn('SESSION_SECRET not set - generated a random secret. Set SESSION_SECRET env var for persistent sessions across restarts.');
+    logger.warn(
+      'SESSION_SECRET not set - generated a random secret. Set SESSION_SECRET env var for persistent sessions across restarts.'
+    );
   } else if (process.env.SESSION_SECRET.length < 16) {
-    logger.warn('SESSION_SECRET is too short (< 16 chars). Use a strong secret with at least 32 characters for security.');
+    logger.warn(
+      'SESSION_SECRET is too short (< 16 chars). Use a strong secret with at least 32 characters for security.'
+    );
   } else if (process.env.SESSION_SECRET === 'change-me-in-production') {
     if (!dev) {
-      logger.error('SESSION_SECRET is set to the default value "change-me-in-production". Refusing to start in production. Set a strong, unique value for SESSION_SECRET.');
+      logger.error(
+        'SESSION_SECRET is set to the default value "change-me-in-production". Refusing to start in production. Set a strong, unique value for SESSION_SECRET.'
+      );
       process.exit(1);
     }
-    logger.warn('SESSION_SECRET is set to the default value "change-me-in-production". This is insecure! Set a strong, unique value for SESSION_SECRET.');
+    logger.warn(
+      'SESSION_SECRET is set to the default value "change-me-in-production". This is insecure! Set a strong, unique value for SESSION_SECRET.'
+    );
   }
 
   // Session store
@@ -156,14 +166,18 @@ async function main() {
       try {
         const originHost = new URL(origin).host;
         if (originHost === host) return nextFn();
-      } catch { /* invalid origin */ }
+      } catch {
+        /* invalid origin */
+      }
     }
 
     if (referer) {
       try {
         const refererHost = new URL(referer).host;
         if (refererHost === host) return nextFn();
-      } catch { /* invalid referer */ }
+      } catch {
+        /* invalid referer */
+      }
     }
 
     logger.warn('CSRF validation failed', { origin, referer, host });

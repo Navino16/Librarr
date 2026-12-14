@@ -36,9 +36,7 @@ export async function enrichWithMedia<T extends object>(
   return results as (T & { media?: EnrichedMedia })[];
 }
 
-async function enrichBooks<T extends object>(
-  results: T[]
-): Promise<(T & { media?: EnrichedMedia })[]> {
+async function enrichBooks<T extends object>(results: T[]): Promise<(T & { media?: EnrichedMedia })[]> {
   // Extract hardcover IDs (stored as goodreadsId in BookResult)
   const hardcoverIds = results
     .map((r) => (r as T & { goodreadsId?: string }).goodreadsId)
@@ -78,9 +76,7 @@ async function enrichBooks<T extends object>(
 
   return results.map((r) => {
     const goodreadsId = (r as T & { goodreadsId?: string }).goodreadsId;
-    const work = goodreadsId
-      ? workMap.get(goodreadsId)
-      : undefined;
+    const work = goodreadsId ? workMap.get(goodreadsId) : undefined;
     if (!work) return { ...r, media: undefined };
 
     const requests = requestsByWorkId.get(work.id) || [];
@@ -101,9 +97,7 @@ async function enrichBooks<T extends object>(
   });
 }
 
-async function enrichMusic<T extends object>(
-  results: T[]
-): Promise<(T & { media?: EnrichedMedia })[]> {
+async function enrichMusic<T extends object>(results: T[]): Promise<(T & { media?: EnrichedMedia })[]> {
   const musicBrainzIds = results
     .map((r) => (r as T & { musicBrainzId?: string }).musicBrainzId)
     .filter((id): id is string => !!id);
@@ -121,9 +115,7 @@ async function enrichMusic<T extends object>(
 
   return results.map((r) => {
     const musicBrainzId = (r as T & { musicBrainzId?: string }).musicBrainzId;
-    const album = musicBrainzId
-      ? albumMap.get(musicBrainzId)
-      : undefined;
+    const album = musicBrainzId ? albumMap.get(musicBrainzId) : undefined;
     if (!album) return { ...r, media: undefined };
 
     return {

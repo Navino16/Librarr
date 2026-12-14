@@ -13,12 +13,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['server/**/*.ts'],
-      exclude: [
-        'server/**/*.d.ts',
-        'server/entity/**',
-        'server/types/**',
-        'server/models/**',
-      ],
+      exclude: ['server/**/*.d.ts', 'server/entity/**', 'server/types/**', 'server/models/**'],
       reporter: ['text', 'html', 'cobertura'],
       reportsDirectory: '.reports/coverage',
       thresholds: {

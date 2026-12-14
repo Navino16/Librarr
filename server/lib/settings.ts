@@ -189,7 +189,9 @@ class Settings {
       const content = JSON.stringify(this.data, null, 2);
       this.writeQueue = this.writeQueue
         .then(() => writeFile(SETTINGS_PATH, content, { mode: 0o600 }))
-        .catch((e) => { logger.error('Failed to save settings file', { error: e }); });
+        .catch((e) => {
+          logger.error('Failed to save settings file', { error: e });
+        });
     } catch (e) {
       logger.error('Failed to create config directory', { error: e });
     }
@@ -311,9 +313,7 @@ class Settings {
       localLogin: this.data.main.localLogin,
       plexLogin: this.data.main.plexLogin,
       oidcLogin: this.data.main.oidcLogin,
-      oidcProviders: this.data.main.oidcLogin
-        ? this.data.oidcProviders.map((p) => ({ id: p.id, name: p.name }))
-        : [],
+      oidcProviders: this.data.main.oidcLogin ? this.data.oidcProviders.map((p) => ({ id: p.id, name: p.name })) : [],
       bookEnabled: !!this.data.main.hardcoverToken,
       hideAvailable: this.data.main.hideAvailable ?? false,
       enableEbookRequests: this.data.main.enableEbookRequests ?? true,

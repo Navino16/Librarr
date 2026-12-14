@@ -2,10 +2,7 @@
  * Validates a hostname/port pair for use in test connection endpoints.
  * Returns an error string if invalid, or null if ok.
  */
-export async function validateConnectionTarget(
-  hostname: unknown,
-  port: unknown
-): Promise<string | null> {
+export async function validateConnectionTarget(hostname: unknown, port: unknown): Promise<string | null> {
   if (!hostname || typeof hostname !== 'string') {
     return 'hostname is required';
   }

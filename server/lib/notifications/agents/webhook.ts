@@ -30,17 +30,21 @@ class WebhookAgent implements NotificationAgent {
     if (!this.webhookUrl || !this.isValidUrl(this.webhookUrl)) return false;
 
     try {
-      await axios.post(this.webhookUrl, {
-        notification_type: payload.notificationType,
-        subject: payload.subject,
-        message: payload.message,
-        media: payload.media,
-        request: payload.request,
-        issue: payload.issue,
-      }, {
-        headers: { 'Content-Type': 'application/json' },
-        timeout: 10000,
-      });
+      await axios.post(
+        this.webhookUrl,
+        {
+          notification_type: payload.notificationType,
+          subject: payload.subject,
+          message: payload.message,
+          media: payload.media,
+          request: payload.request,
+          issue: payload.issue,
+        },
+        {
+          headers: { 'Content-Type': 'application/json' },
+          timeout: 10000,
+        }
+      );
 
       return true;
     } catch (e) {

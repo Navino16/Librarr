@@ -35,15 +35,7 @@ interface CoverImageProps {
   priority?: boolean;
 }
 
-export default function CoverImage({
-  src,
-  alt,
-  fill = true,
-  sizes,
-  className,
-  fallback,
-  priority,
-}: CoverImageProps) {
+export default function CoverImage({ src, alt, fill = true, sizes, className, fallback, priority }: CoverImageProps) {
   const [error, setError] = useState(false);
 
   if (error || !src || !(src.startsWith('/') || src.startsWith('http'))) {

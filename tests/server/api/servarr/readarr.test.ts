@@ -27,9 +27,7 @@ beforeEach(() => {
     post: vi.fn(),
     interceptors: { response: { use: vi.fn() } },
   };
-  mockedAxiosCreate.mockReturnValue(
-    mockAxiosInstance as unknown as AxiosInstance
-  );
+  mockedAxiosCreate.mockReturnValue(mockAxiosInstance as unknown as AxiosInstance);
 });
 
 describe('ReadarrApi — getQualityProfiles()', () => {
@@ -40,10 +38,7 @@ describe('ReadarrApi — getQualityProfiles()', () => {
     const api = new ReadarrApi('http://localhost:8787', 'key');
     const result = await api.getQualityProfiles();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/qualityprofile',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/qualityprofile', undefined);
     expect(result).toEqual(profiles);
   });
 });
@@ -56,58 +51,57 @@ describe('ReadarrApi — getMetadataProfiles()', () => {
     const api = new ReadarrApi('http://localhost:8787', 'key');
     const result = await api.getMetadataProfiles();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/metadataprofile',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/metadataprofile', undefined);
     expect(result).toEqual(profiles);
   });
 });
 
 describe('ReadarrApi — getBooks()', () => {
   it('calls GET /api/v1/book', async () => {
-    const books = [{ id: 1, title: 'Test Book', foreignBookId: 'fb1', monitored: true, grabbed: false, added: '2024-01-01' }];
+    const books = [
+      { id: 1, title: 'Test Book', foreignBookId: 'fb1', monitored: true, grabbed: false, added: '2024-01-01' },
+    ];
     mockAxiosInstance.get.mockResolvedValue({ data: books });
 
     const api = new ReadarrApi('http://localhost:8787', 'key');
     const result = await api.getBooks();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/book',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/book', undefined);
     expect(result).toEqual(books);
   });
 });
 
 describe('ReadarrApi — getBook()', () => {
   it('calls GET /api/v1/book/:id', async () => {
-    const book = { id: 42, title: 'Specific Book', foreignBookId: 'fb42', monitored: true, grabbed: false, added: '2024-01-01' };
+    const book = {
+      id: 42,
+      title: 'Specific Book',
+      foreignBookId: 'fb42',
+      monitored: true,
+      grabbed: false,
+      added: '2024-01-01',
+    };
     mockAxiosInstance.get.mockResolvedValue({ data: book });
 
     const api = new ReadarrApi('http://localhost:8787', 'key');
     const result = await api.getBook(42);
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/book/42',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/book/42', undefined);
     expect(result).toEqual(book);
   });
 });
 
 describe('ReadarrApi — lookupBook()', () => {
   it('calls GET /api/v1/book/lookup with term param', async () => {
-    const books = [{ id: 1, title: 'Found Book', foreignBookId: 'fb1', monitored: false, grabbed: false, added: '2024-01-01' }];
+    const books = [
+      { id: 1, title: 'Found Book', foreignBookId: 'fb1', monitored: false, grabbed: false, added: '2024-01-01' },
+    ];
     mockAxiosInstance.get.mockResolvedValue({ data: books });
 
     const api = new ReadarrApi('http://localhost:8787', 'key');
     const result = await api.lookupBook('Harry Potter');
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/book/lookup',
-      { params: { term: 'Harry Potter' } }
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/book/lookup', { params: { term: 'Harry Potter' } });
     expect(result).toEqual(books);
   });
 });
@@ -129,17 +123,20 @@ describe('ReadarrApi — addBook()', () => {
   };
 
   it('calls POST /api/v1/book with options and returns result', async () => {
-    const created = { id: 99, title: 'New Book', foreignBookId: 'fb-new', monitored: true, grabbed: false, added: '2024-01-01' };
+    const created = {
+      id: 99,
+      title: 'New Book',
+      foreignBookId: 'fb-new',
+      monitored: true,
+      grabbed: false,
+      added: '2024-01-01',
+    };
     mockAxiosInstance.post.mockResolvedValue({ data: created });
 
     const api = new ReadarrApi('http://localhost:8787', 'key');
     const result = await api.addBook(addOptions);
 
-    expect(mockAxiosInstance.post).toHaveBeenCalledWith(
-      '/api/v1/book',
-      addOptions,
-      undefined
-    );
+    expect(mockAxiosInstance.post).toHaveBeenCalledWith('/api/v1/book', addOptions, undefined);
     expect(result).toEqual(created);
   });
 
@@ -163,11 +160,7 @@ describe('ReadarrApi — getAuthors()', () => {
     const api = new ReadarrApi('http://localhost:8787', 'key');
     const result = await api.getAuthors();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/author',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/author', undefined);
     expect(result).toEqual(authors);
   });
 });
-

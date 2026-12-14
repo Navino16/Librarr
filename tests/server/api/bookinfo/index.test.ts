@@ -31,9 +31,7 @@ beforeEach(() => {
     post: vi.fn(),
     interceptors: { response: { use: vi.fn() } },
   };
-  mockedAxiosCreate.mockReturnValue(
-    mockAxiosInstance as unknown as AxiosInstance
-  );
+  mockedAxiosCreate.mockReturnValue(mockAxiosInstance as unknown as AxiosInstance);
 });
 
 // ---------------------------------------------------------------------------
@@ -106,9 +104,7 @@ function makeAuthorResponse(authors: Array<Record<string, unknown>>) {
   return { data: { data: { authors } } };
 }
 
-function makeAuthorBooksResponse(
-  authors: Array<Record<string, unknown>>
-) {
+function makeAuthorBooksResponse(authors: Array<Record<string, unknown>>) {
   return { data: { data: { authors } } };
 }
 
@@ -133,9 +129,7 @@ const minimalBook = {
   pages: 300,
   release_date: '2023-01-15',
   image: { url: 'https://img/cover.jpg' },
-  contributions: [
-    { author: { id: 1, name: 'Author One', slug: 'author-one' } },
-  ],
+  contributions: [{ author: { id: 1, name: 'Author One', slug: 'author-one' } }],
   cached_tags: { Genre: [{ tag: 'Fiction' }, { tag: 'Fantasy' }] },
   editions: [
     {
@@ -168,9 +162,7 @@ describe('BookInfoApi — getTrending()', () => {
 
   it('fetches via GraphQL, maps results, caches 600s', async () => {
     mockedCacheGet.mockReturnValue(undefined);
-    mockAxiosInstance.post.mockResolvedValue(
-      makeSearchResponse([minimalDoc], 1)
-    );
+    mockAxiosInstance.post.mockResolvedValue(makeSearchResponse([minimalDoc], 1));
 
     const api = new BookInfoApi();
     const result = await api.getTrending(20, 1, 'en');
@@ -183,11 +175,7 @@ describe('BookInfoApi — getTrending()', () => {
     expect(result.results).toHaveLength(1);
     expect(result.results[0].title).toBe('Test Book');
     expect(result.totalResults).toBe(1);
-    expect(mockedCacheSet).toHaveBeenCalledWith(
-      expect.stringContaining('hc-trending'),
-      result,
-      600
-    );
+    expect(mockedCacheSet).toHaveBeenCalledWith(expect.stringContaining('hc-trending'), result, 600);
   });
 
   it('returns empty and logs on error', async () => {
@@ -220,20 +208,14 @@ describe('BookInfoApi — searchBooks()', () => {
 
   it('fetches via GraphQL with query and limit', async () => {
     mockedCacheGet.mockReturnValue(undefined);
-    mockAxiosInstance.post.mockResolvedValue(
-      makeSearchResponse([minimalDoc], 5)
-    );
+    mockAxiosInstance.post.mockResolvedValue(makeSearchResponse([minimalDoc], 5));
 
     const api = new BookInfoApi();
     const result = await api.searchBooks('dune', 1, 10, 'en');
 
     expect(result.results).toHaveLength(1);
     expect(result.totalResults).toBe(5);
-    expect(mockedCacheSet).toHaveBeenCalledWith(
-      expect.stringContaining('hc-search:dune'),
-      result,
-      600
-    );
+    expect(mockedCacheSet).toHaveBeenCalledWith(expect.stringContaining('hc-search:dune'), result, 600);
   });
 
   it('returns empty and logs on error', async () => {
@@ -286,9 +268,7 @@ describe('BookInfoApi — getWork()', () => {
           language: { language: 'French' },
         },
       ],
-      digitalEditions: [
-        { isbn_13: '9780000000002', language: { language: 'English' } },
-      ],
+      digitalEditions: [{ isbn_13: '9780000000002', language: { language: 'English' } }],
       localizedEditions: [
         {
           title: 'Localized Title',
@@ -361,10 +341,7 @@ describe('BookInfoApi — getWork()', () => {
     mockedCacheGet.mockReturnValue(undefined);
     const book = {
       ...minimalBook,
-      allEditions: [
-        { isbn_13: '9781111111111', isbn_10: '1111111111', asin: 'BAAA' },
-        { isbn_13: '9782222222222' },
-      ],
+      allEditions: [{ isbn_13: '9781111111111', isbn_10: '1111111111', asin: 'BAAA' }, { isbn_13: '9782222222222' }],
     };
     mockAxiosInstance.post.mockResolvedValue(makeBookResponse([book]));
 
@@ -372,12 +349,7 @@ describe('BookInfoApi — getWork()', () => {
     const result = await api.getWork('42');
 
     expect(result!.allEditionIdentifiers).toEqual(
-      expect.arrayContaining([
-        'isbn:9781111111111',
-        'isbn:1111111111',
-        'asin:BAAA',
-        'isbn:9782222222222',
-      ])
+      expect.arrayContaining(['isbn:9781111111111', 'isbn:1111111111', 'asin:BAAA', 'isbn:9782222222222'])
     );
   });
 
@@ -388,11 +360,7 @@ describe('BookInfoApi — getWork()', () => {
     const api = new BookInfoApi();
     await api.getWork('42');
 
-    expect(mockedCacheSet).toHaveBeenCalledWith(
-      expect.stringContaining('hc-work:42'),
-      expect.anything(),
-      3600
-    );
+    expect(mockedCacheSet).toHaveBeenCalledWith(expect.stringContaining('hc-work:42'), expect.anything(), 3600);
   });
 
   it('returns null and logs on error', async () => {
@@ -464,25 +432,37 @@ describe('BookInfoApi — getAuthor()', () => {
       contributions: [
         {
           book: {
-            id: 1, title: 'Dune', slug: 'dune', users_read_count: 10000,
+            id: 1,
+            title: 'Dune',
+            slug: 'dune',
+            users_read_count: 10000,
             contributions: [{ author: { id: 5, name: 'Frank Herbert', slug: 'fh' } }],
           },
         },
         {
           book: {
-            id: 1, title: 'Dune', slug: 'dune', users_read_count: 10000,
+            id: 1,
+            title: 'Dune',
+            slug: 'dune',
+            users_read_count: 10000,
             contributions: [{ author: { id: 5, name: 'Frank Herbert', slug: 'fh' } }],
           },
         },
         {
           book: {
-            id: 2, title: 'Dune: Special Edition', slug: 'dune-special', users_read_count: 5000,
+            id: 2,
+            title: 'Dune: Special Edition',
+            slug: 'dune-special',
+            users_read_count: 5000,
             contributions: [{ author: { id: 5, name: 'Frank Herbert', slug: 'fh' } }],
           },
         },
         {
           book: {
-            id: 3, title: 'Dune Messiah', slug: 'dune-messiah', users_read_count: 8000,
+            id: 3,
+            title: 'Dune Messiah',
+            slug: 'dune-messiah',
+            users_read_count: 8000,
             contributions: [{ author: { id: 5, name: 'Frank Herbert', slug: 'fh' } }],
           },
         },
@@ -506,13 +486,19 @@ describe('BookInfoApi — getAuthor()', () => {
       contributions: [
         {
           book: {
-            id: 1, title: 'Book A', slug: 'a', users_read_count: 100,
+            id: 1,
+            title: 'Book A',
+            slug: 'a',
+            users_read_count: 100,
             contributions: [{ author: { id: 5, name: 'Author', slug: 'a' } }],
           },
         },
         {
           book: {
-            id: 2, title: 'Book B', slug: 'b', users_read_count: 500,
+            id: 2,
+            title: 'Book B',
+            slug: 'b',
+            users_read_count: 500,
             contributions: [{ author: { id: 5, name: 'Author', slug: 'a' } }],
           },
         },
@@ -529,9 +515,7 @@ describe('BookInfoApi — getAuthor()', () => {
 
   it('caches result for 3600s', async () => {
     mockedCacheGet.mockReturnValue(undefined);
-    mockAxiosInstance.post.mockResolvedValue(
-      makeAuthorResponse([minimalAuthor])
-    );
+    mockAxiosInstance.post.mockResolvedValue(makeAuthorResponse([minimalAuthor]));
 
     const api = new BookInfoApi();
     await api.getAuthor('5');
@@ -583,27 +567,34 @@ describe('BookInfoApi — getAuthorBooks()', () => {
       contributions: [
         {
           book: {
-            id: 1, title: 'Dune', slug: 'dune', users_read_count: 100,
+            id: 1,
+            title: 'Dune',
+            slug: 'dune',
+            users_read_count: 100,
             contributions: [{ author: { id: 5, name: 'A', slug: 'a' } }],
           },
         },
         {
           book: {
-            id: 2, title: 'Dune: Extended', slug: 'dune-ext', users_read_count: 50,
+            id: 2,
+            title: 'Dune: Extended',
+            slug: 'dune-ext',
+            users_read_count: 50,
             contributions: [{ author: { id: 5, name: 'A', slug: 'a' } }],
           },
         },
         {
           book: {
-            id: 3, title: 'Messiah', slug: 'messiah', users_read_count: 80,
+            id: 3,
+            title: 'Messiah',
+            slug: 'messiah',
+            users_read_count: 80,
             contributions: [{ author: { id: 5, name: 'A', slug: 'a' } }],
           },
         },
       ],
     };
-    mockAxiosInstance.post.mockResolvedValue(
-      makeAuthorBooksResponse([authorData])
-    );
+    mockAxiosInstance.post.mockResolvedValue(makeAuthorBooksResponse([authorData]));
 
     const api = new BookInfoApi();
     const result = await api.getAuthorBooks('5', 1, 2, 'en');
@@ -627,11 +618,7 @@ describe('BookInfoApi — getAuthorBooks()', () => {
     const api = new BookInfoApi();
     await api.getAuthorBooks('5', 1, 20, 'en');
 
-    expect(mockedCacheSet).toHaveBeenCalledWith(
-      expect.stringContaining('hc-author-books:5'),
-      expect.anything(),
-      600
-    );
+    expect(mockedCacheSet).toHaveBeenCalledWith(expect.stringContaining('hc-author-books:5'), expect.anything(), 600);
   });
 
   it('returns empty and logs on error', async () => {
@@ -651,9 +638,7 @@ describe('BookInfoApi — getAuthorBooks()', () => {
 // ---------------------------------------------------------------------------
 
 describe('BookInfoApi — getSeriesBooks()', () => {
-  const makeSeriesResponse = (
-    series: Record<string, unknown> | null
-  ) => ({
+  const makeSeriesResponse = (series: Record<string, unknown> | null) => ({
     data: { data: { series_by_pk: series } },
   });
 
@@ -688,7 +673,9 @@ describe('BookInfoApi — getSeriesBooks()', () => {
         {
           position: 1,
           book: {
-            id: 1, title: 'Dune (French)', slug: 'dune-fr',
+            id: 1,
+            title: 'Dune (French)',
+            slug: 'dune-fr',
             editions: [{ language: { language: 'French' }, score: 10 }],
             contributions: [{ author: { id: 5, name: 'FH', slug: 'fh' } }],
           },
@@ -696,7 +683,9 @@ describe('BookInfoApi — getSeriesBooks()', () => {
         {
           position: 1,
           book: {
-            id: 11, title: 'Dune (English)', slug: 'dune-en',
+            id: 11,
+            title: 'Dune (English)',
+            slug: 'dune-en',
             editions: [{ language: { language: 'English' }, score: 10 }],
             contributions: [{ author: { id: 5, name: 'FH', slug: 'fh' } }],
           },
@@ -704,7 +693,9 @@ describe('BookInfoApi — getSeriesBooks()', () => {
         {
           position: 2,
           book: {
-            id: 2, title: 'Dune Messiah', slug: 'dune-messiah',
+            id: 2,
+            title: 'Dune Messiah',
+            slug: 'dune-messiah',
             contributions: [{ author: { id: 5, name: 'FH', slug: 'fh' } }],
           },
         },
@@ -725,18 +716,18 @@ describe('BookInfoApi — getSeriesBooks()', () => {
   it('caches result for 3600s', async () => {
     mockedCacheGet.mockReturnValue(undefined);
     const series = {
-      id: 10, name: 'S', slug: 's', books_count: 0, book_series: [],
+      id: 10,
+      name: 'S',
+      slug: 's',
+      books_count: 0,
+      book_series: [],
     };
     mockAxiosInstance.post.mockResolvedValue(makeSeriesResponse(series));
 
     const api = new BookInfoApi();
     await api.getSeriesBooks('10');
 
-    expect(mockedCacheSet).toHaveBeenCalledWith(
-      expect.stringContaining('hc-series:10'),
-      expect.anything(),
-      3600
-    );
+    expect(mockedCacheSet).toHaveBeenCalledWith(expect.stringContaining('hc-series:10'), expect.anything(), 3600);
   });
 
   it('returns [] and logs on error', async () => {
@@ -773,9 +764,7 @@ describe('BookInfoApi — getEditionIdentifiers()', () => {
         data: {
           books: [
             {
-              editions: [
-                { isbn_13: '9781111', isbn_10: '1111', asin: 'AAAA' },
-              ],
+              editions: [{ isbn_13: '9781111', isbn_10: '1111', asin: 'AAAA' }],
             },
           ],
         },
@@ -785,14 +774,8 @@ describe('BookInfoApi — getEditionIdentifiers()', () => {
     const api = new BookInfoApi();
     const result = await api.getEditionIdentifiers('42');
 
-    expect(result).toEqual(
-      expect.arrayContaining(['isbn:9781111', 'isbn:1111', 'asin:AAAA'])
-    );
-    expect(mockedCacheSet).toHaveBeenCalledWith(
-      'hc-edition-ids:42',
-      expect.anything(),
-      86400
-    );
+    expect(result).toEqual(expect.arrayContaining(['isbn:9781111', 'isbn:1111', 'asin:AAAA']));
+    expect(mockedCacheSet).toHaveBeenCalledWith('hc-edition-ids:42', expect.anything(), 86400);
   });
 
   it('returns undefined when no editions', async () => {
@@ -934,9 +917,7 @@ describe('BookInfoApi — getLocalizedData()', () => {
 
 describe('BookInfoApi — localizeResults()', () => {
   it('returns results unchanged when localizedMap is empty', async () => {
-    const results = [
-      { goodreadsId: '1', title: 'Original', authors: [] },
-    ];
+    const results = [{ goodreadsId: '1', title: 'Original', authors: [] }];
 
     const api = new BookInfoApi();
     // locale=en returns empty map

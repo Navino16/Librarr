@@ -7,7 +7,11 @@ import { useSettings } from '../context/SettingsContext';
 import { apiPost } from '../hooks/useApi';
 import {
   ALL_STEPS,
-  jellyfinDefaults, plexDefaults, absDefaults, readarrDefaults, lidarrDefaults,
+  jellyfinDefaults,
+  plexDefaults,
+  absDefaults,
+  readarrDefaults,
+  lidarrDefaults,
 } from '../components/Setup/constants';
 import { STEP_ICONS, CheckmarkIcon } from '../components/Setup/setupIcons';
 import { Step1Account } from '../components/Setup/Step1Account';
@@ -315,6 +319,7 @@ export default function SetupPage() {
                 <div key={s.id} className="flex items-center gap-2 md:gap-3">
                   <div className="flex flex-col items-center gap-1.5">
                     <div
+                      role="img"
                       aria-current={isActive ? 'step' : undefined}
                       aria-label={t(s.labelKey)}
                       className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
@@ -343,9 +348,7 @@ export default function SetupPage() {
                   {idx < visibleSteps.length - 1 && (
                     <div
                       className={`w-4 md:w-6 h-0.5 mb-5 md:mb-0 transition-colors ${
-                        isCompleted
-                          ? 'bg-librarr-primary/40'
-                          : 'bg-librarr-bg-lighter'
+                        isCompleted ? 'bg-librarr-primary/40' : 'bg-librarr-bg-lighter'
                       }`}
                     />
                   )}
@@ -356,12 +359,12 @@ export default function SetupPage() {
 
           <div className="card p-6" ref={stepContentRef} tabIndex={-1} style={{ outline: 'none' }}>
             <div key={step} className="animate-fade-in">
-            {error && (
-              <div className="mb-4 p-3 bg-librarr-danger/10 border border-librarr-danger/20 rounded-lg text-librarr-danger text-sm">
-                {error}
-              </div>
-            )}
-            {renderStep()}
+              {error && (
+                <div className="mb-4 p-3 bg-librarr-danger/10 border border-librarr-danger/20 rounded-lg text-librarr-danger text-sm">
+                  {error}
+                </div>
+              )}
+              {renderStep()}
             </div>
           </div>
         </div>

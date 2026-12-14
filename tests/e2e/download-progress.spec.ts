@@ -11,9 +11,7 @@ test.describe('Download Progress States', () => {
     description: 'Testing download states.',
     coverUrl: null,
     authors: [{ id: 1, author: { id: 1, name: 'Test Author', hardcoverId: 'a1' }, role: 'author' }],
-    editions: [
-      { id: 1, format: 'ebook', isbn13: '9780000000099', source: 'hardcover' },
-    ],
+    editions: [{ id: 1, format: 'ebook', isbn13: '9780000000099', source: 'hardcover' }],
     availability: [],
     series: [],
     genresJson: null,
@@ -29,7 +27,11 @@ test.describe('Download Progress States', () => {
         });
       }),
       page.route('**/api/v1/book/99/series', (route) => {
-        route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [], seriesName: '' }) });
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({ results: [], seriesName: '' }),
+        });
       }),
       page.route('**/api/v1/book/99/similar', (route) => {
         route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [] }) });
@@ -40,7 +42,16 @@ test.describe('Download Progress States', () => {
   test('should show downloading progress bar', async ({ page }) => {
     await setupBookRoute(page, {
       status: 3, // PROCESSING
-      requests: [{ id: 1, format: 'ebook', status: 2, downloadStatus: 'downloading', downloadProgress: 45.5, downloadTimeLeft: '2m 30s' }],
+      requests: [
+        {
+          id: 1,
+          format: 'ebook',
+          status: 2,
+          downloadStatus: 'downloading',
+          downloadProgress: 45.5,
+          downloadTimeLeft: '2m 30s',
+        },
+      ],
     });
 
     await page.goto('/book/99');

@@ -5,35 +5,33 @@ import { mockReq, mockRes } from './_testHelper';
 // Hoisted mocks
 // ---------------------------------------------------------------------------
 
-const {
-  handlers,
-  mockGetInstance,
-  mockReadarrInstance,
-  mockLidarrInstance,
-  MockReadarrApi,
-  MockLidarrApi,
-} = vi.hoisted(() => {
-  const mockReadarrInstance = {
-    getQualityProfiles: vi.fn(),
-    getMetadataProfiles: vi.fn(),
-    getRootFolders: vi.fn(),
-    getTags: vi.fn(),
-  };
-  const mockLidarrInstance = {
-    getQualityProfiles: vi.fn(),
-    getMetadataProfiles: vi.fn(),
-    getRootFolders: vi.fn(),
-    getTags: vi.fn(),
-  };
-  return {
-    handlers: {} as Record<string, (...args: any[]) => any>,
-    mockGetInstance: vi.fn(),
-    mockReadarrInstance,
-    mockLidarrInstance,
-    MockReadarrApi: vi.fn().mockImplementation(function () { return mockReadarrInstance; }),
-    MockLidarrApi: vi.fn().mockImplementation(function () { return mockLidarrInstance; }),
-  };
-});
+const { handlers, mockGetInstance, mockReadarrInstance, mockLidarrInstance, MockReadarrApi, MockLidarrApi } =
+  vi.hoisted(() => {
+    const mockReadarrInstance = {
+      getQualityProfiles: vi.fn(),
+      getMetadataProfiles: vi.fn(),
+      getRootFolders: vi.fn(),
+      getTags: vi.fn(),
+    };
+    const mockLidarrInstance = {
+      getQualityProfiles: vi.fn(),
+      getMetadataProfiles: vi.fn(),
+      getRootFolders: vi.fn(),
+      getTags: vi.fn(),
+    };
+    return {
+      handlers: {} as Record<string, (...args: any[]) => any>,
+      mockGetInstance: vi.fn(),
+      mockReadarrInstance,
+      mockLidarrInstance,
+      MockReadarrApi: vi.fn().mockImplementation(function () {
+        return mockReadarrInstance;
+      }),
+      MockLidarrApi: vi.fn().mockImplementation(function () {
+        return mockLidarrInstance;
+      }),
+    };
+  });
 
 // ---------------------------------------------------------------------------
 // Module mocks

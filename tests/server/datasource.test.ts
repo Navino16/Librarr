@@ -52,7 +52,7 @@ describe('datasource', () => {
       expect.objectContaining({
         type: 'better-sqlite3',
         enableWAL: true,
-      }),
+      })
     );
   });
 

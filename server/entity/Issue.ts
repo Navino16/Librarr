@@ -38,13 +38,19 @@ export class Issue {
   })
   musicAlbum?: MusicAlbum;
 
-  @ManyToOne(() => User, (user) => user.issues)
+  @ManyToOne(
+    () => User,
+    (user) => user.issues
+  )
   createdBy: User;
 
   @ManyToOne(() => User, { nullable: true })
   modifiedBy?: User;
 
-  @OneToMany(() => IssueComment, (comment) => comment.issue)
+  @OneToMany(
+    () => IssueComment,
+    (comment) => comment.issue
+  )
   comments: IssueComment[];
 
   @CreateDateColumn()

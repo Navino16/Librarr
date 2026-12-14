@@ -115,9 +115,7 @@ describe('ExternalApi — retry logic', () => {
   it('retries and succeeds after a transient 5xx error', async () => {
     const err = makeAxiosError(502);
     mockedIsAxiosError.mockReturnValue(true);
-    mockAxiosInstance.get
-      .mockRejectedValueOnce(err)
-      .mockResolvedValueOnce({ data: 'recovered' });
+    mockAxiosInstance.get.mockRejectedValueOnce(err).mockResolvedValueOnce({ data: 'recovered' });
 
     const api = new TestApi({ baseUrl: 'https://api.example.com' });
     const promise = api.doGet('/flaky');
@@ -133,9 +131,7 @@ describe('ExternalApi — retry logic', () => {
   it('retries on 429 rate limit response', async () => {
     const err = makeAxiosError(429);
     mockedIsAxiosError.mockReturnValue(true);
-    mockAxiosInstance.get
-      .mockRejectedValueOnce(err)
-      .mockResolvedValueOnce({ data: 'ok' });
+    mockAxiosInstance.get.mockRejectedValueOnce(err).mockResolvedValueOnce({ data: 'ok' });
 
     const api = new TestApi({ baseUrl: 'https://api.example.com' });
     const promise = api.doGet('/limited');
@@ -147,9 +143,7 @@ describe('ExternalApi — retry logic', () => {
   it('retries on retryable network error (ECONNREFUSED)', async () => {
     const err = makeAxiosError(null, 'ECONNREFUSED');
     mockedIsAxiosError.mockReturnValue(true);
-    mockAxiosInstance.get
-      .mockRejectedValueOnce(err)
-      .mockResolvedValueOnce({ data: 'connected' });
+    mockAxiosInstance.get.mockRejectedValueOnce(err).mockResolvedValueOnce({ data: 'connected' });
 
     const api = new TestApi({ baseUrl: 'https://api.example.com' });
     const promise = api.doGet('/down');

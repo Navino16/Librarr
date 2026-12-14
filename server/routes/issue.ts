@@ -15,82 +15,101 @@ import { NotificationType } from '../lib/notifications';
 const router = Router();
 
 // GET /issue - List issues
-router.get('/', isAuthenticated, asyncHandler(async (req: Request, res: Response) => {
-  const issueRepository = dataSource.getRepository(Issue);
-  const take = Math.min(safeInt(req.query.take as string, 20), 100);
-  const skip = safeInt(req.query.skip as string, 0);
-  const filter = req.query.filter as string;
+router.get(
+  '/',
+  isAuthenticated,
+  asyncHandler(async (req: Request, res: Response) => {
+    const issueRepository = dataSource.getRepository(Issue);
+    const take = Math.min(safeInt(req.query.take as string, 20), 100);
+    const skip = safeInt(req.query.skip as string, 0);
+    const filter = req.query.filter as string;
 
-  const query = issueRepository
-    .createQueryBuilder('issue')
-    .leftJoinAndSelect('issue.work', 'work')
-    .leftJoinAndSelect('issue.musicAlbum', 'musicAlbum')
-    .leftJoinAndSelect('issue.createdBy', 'createdBy')
-    .leftJoinAndSelect('issue.modifiedBy', 'modifiedBy')
-    .orderBy('issue.createdAt', 'DESC')
-    .take(take)
-    .skip(skip);
+    const query = issueRepository
+      .createQueryBuilder('issue')
+      .leftJoinAndSelect('issue.work', 'work')
+      .leftJoinAndSelect('issue.musicAlbum', 'musicAlbum')
+      .leftJoinAndSelect('issue.createdBy', 'createdBy')
+      .leftJoinAndSelect('issue.modifiedBy', 'modifiedBy')
+      .orderBy('issue.createdAt', 'DESC')
+      .take(take)
+      .skip(skip);
 
-  if (filter === 'open') {
-    query.andWhere('issue.status = :status', { status: IssueStatus.OPEN });
-  } else if (filter === 'resolved') {
-    query.andWhere('issue.status = :status', { status: IssueStatus.RESOLVED });
-  }
+    if (filter === 'open') {
+      query.andWhere('issue.status = :status', { status: IssueStatus.OPEN });
+    } else if (filter === 'resolved') {
+      query.andWhere('issue.status = :status', { status: IssueStatus.RESOLVED });
+    }
 
-  // Non-admins with VIEW_ISSUES can see all, otherwise only own
-  if (
-    !hasPermission(req.user!.permissions, Permission.ADMIN) &&
-    !hasPermission(req.user!.permissions, Permission.MANAGE_ISSUES) &&
-    !hasPermission(req.user!.permissions, Permission.VIEW_ISSUES)
-  ) {
-    query.andWhere('createdBy.id = :userId', { userId: req.user!.id });
-  }
+    // Non-admins with VIEW_ISSUES can see all, otherwise only own
+    if (
+      !hasPermission(req.user!.permissions, Permission.ADMIN) &&
+      !hasPermission(req.user!.permissions, Permission.MANAGE_ISSUES) &&
+      !hasPermission(req.user!.permissions, Permission.VIEW_ISSUES)
+    ) {
+      query.andWhere('createdBy.id = :userId', { userId: req.user!.id });
+    }
 
-  const [results, total] = await query.getManyAndCount();
+    const [results, total] = await query.getManyAndCount();
 
-  return res.json({
-    pageInfo: { pages: Math.ceil(total / take), page: Math.floor(skip / take) + 1, results: total },
-    results,
-  });
-}));
+    return res.json({
+      pageInfo: { pages: Math.ceil(total / take), page: Math.floor(skip / take) + 1, results: total },
+      results,
+    });
+  })
+);
 
 // GET /issue/count
-router.get('/count', isAuthenticated, requirePermission(Permission.VIEW_ISSUES), asyncHandler(async (_req: Request, res: Response) => {
-  const issueRepository = dataSource.getRepository(Issue);
+router.get(
+  '/count',
+  isAuthenticated,
+  requirePermission(Permission.VIEW_ISSUES),
+  asyncHandler(async (_req: Request, res: Response) => {
+    const issueRepository = dataSource.getRepository(Issue);
 
-  const open = await issueRepository.count({
-    where: { status: IssueStatus.OPEN },
-  });
-  const resolved = await issueRepository.count({
-    where: { status: IssueStatus.RESOLVED },
-  });
+    const open = await issueRepository.count({
+      where: { status: IssueStatus.OPEN },
+    });
+    const resolved = await issueRepository.count({
+      where: { status: IssueStatus.RESOLVED },
+    });
 
-  return res.json({ open, resolved, total: open + resolved });
-}));
+    return res.json({ open, resolved, total: open + resolved });
+  })
+);
 
 // GET /issue/count/work/:id - Open issue count for a work
-router.get('/count/work/:id', isAuthenticated, requirePermission(Permission.VIEW_ISSUES), asyncHandler(async (req: Request, res: Response) => {
-  const id = parseId(param(req.params.id));
-  if (!id) return res.status(400).json({ error: 'Invalid ID' });
+router.get(
+  '/count/work/:id',
+  isAuthenticated,
+  requirePermission(Permission.VIEW_ISSUES),
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = parseId(param(req.params.id));
+    if (!id) return res.status(400).json({ error: 'Invalid ID' });
 
-  const issueRepository = dataSource.getRepository(Issue);
-  const open = await issueRepository.count({
-    where: { work: { id }, status: IssueStatus.OPEN },
-  });
-  return res.json({ open });
-}));
+    const issueRepository = dataSource.getRepository(Issue);
+    const open = await issueRepository.count({
+      where: { work: { id }, status: IssueStatus.OPEN },
+    });
+    return res.json({ open });
+  })
+);
 
 // GET /issue/count/music/:id - Open issue count for a music album
-router.get('/count/music/:id', isAuthenticated, requirePermission(Permission.VIEW_ISSUES), asyncHandler(async (req: Request, res: Response) => {
-  const id = parseId(param(req.params.id));
-  if (!id) return res.status(400).json({ error: 'Invalid ID' });
+router.get(
+  '/count/music/:id',
+  isAuthenticated,
+  requirePermission(Permission.VIEW_ISSUES),
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = parseId(param(req.params.id));
+    if (!id) return res.status(400).json({ error: 'Invalid ID' });
 
-  const issueRepository = dataSource.getRepository(Issue);
-  const open = await issueRepository.count({
-    where: { musicAlbum: { id }, status: IssueStatus.OPEN },
-  });
-  return res.json({ open });
-}));
+    const issueRepository = dataSource.getRepository(Issue);
+    const open = await issueRepository.count({
+      where: { musicAlbum: { id }, status: IssueStatus.OPEN },
+    });
+    return res.json({ open });
+  })
+);
 
 // POST /issue - Create issue
 router.post(
@@ -146,8 +165,7 @@ router.post(
       await commentRepository.save(comment);
     }
 
-    const mediaTitle =
-      issueData.work?.title || issueData.musicAlbum?.title || 'Unknown';
+    const mediaTitle = issueData.work?.title || issueData.musicAlbum?.title || 'Unknown';
     notifyEvent(
       {
         notificationType: NotificationType.ISSUE_CREATED,
@@ -168,31 +186,35 @@ router.post(
 );
 
 // GET /issue/:id
-router.get('/:id', isAuthenticated, asyncHandler(async (req: Request, res: Response) => {
-  const issueRepository = dataSource.getRepository(Issue);
-  const id = parseId(param(req.params.id));
-  if (!id) return res.status(400).json({ error: 'Invalid ID' });
+router.get(
+  '/:id',
+  isAuthenticated,
+  asyncHandler(async (req: Request, res: Response) => {
+    const issueRepository = dataSource.getRepository(Issue);
+    const id = parseId(param(req.params.id));
+    if (!id) return res.status(400).json({ error: 'Invalid ID' });
 
-  const issue = await issueRepository.findOne({
-    where: { id },
-    relations: ['work', 'musicAlbum', 'createdBy', 'modifiedBy', 'comments', 'comments.user'],
-  });
+    const issue = await issueRepository.findOne({
+      where: { id },
+      relations: ['work', 'musicAlbum', 'createdBy', 'modifiedBy', 'comments', 'comments.user'],
+    });
 
-  if (!issue) {
-    return res.status(404).json({ error: 'Issue not found' });
-  }
+    if (!issue) {
+      return res.status(404).json({ error: 'Issue not found' });
+    }
 
-  if (
-    !hasPermission(req.user!.permissions, Permission.ADMIN) &&
-    !hasPermission(req.user!.permissions, Permission.MANAGE_ISSUES) &&
-    !hasPermission(req.user!.permissions, Permission.VIEW_ISSUES) &&
-    issue.createdBy?.id !== req.user!.id
-  ) {
-    return res.status(403).json({ error: 'Forbidden' });
-  }
+    if (
+      !hasPermission(req.user!.permissions, Permission.ADMIN) &&
+      !hasPermission(req.user!.permissions, Permission.MANAGE_ISSUES) &&
+      !hasPermission(req.user!.permissions, Permission.VIEW_ISSUES) &&
+      issue.createdBy?.id !== req.user!.id
+    ) {
+      return res.status(403).json({ error: 'Forbidden' });
+    }
 
-  return res.json(issue);
-}));
+    return res.json(issue);
+  })
+);
 
 // PUT /issue/:id - Update issue (resolve/reopen)
 router.put(
@@ -227,13 +249,10 @@ router.put(
     // Notification for resolve/reopen
     if (status === IssueStatus.RESOLVED || status === IssueStatus.OPEN) {
       const isResolved = status === IssueStatus.RESOLVED;
-      const mediaTitle =
-        issue.work?.title || issue.musicAlbum?.title || 'Unknown';
+      const mediaTitle = issue.work?.title || issue.musicAlbum?.title || 'Unknown';
       notifyEvent(
         {
-          notificationType: isResolved
-            ? NotificationType.ISSUE_RESOLVED
-            : NotificationType.ISSUE_REOPENED,
+          notificationType: isResolved ? NotificationType.ISSUE_RESOLVED : NotificationType.ISSUE_REOPENED,
           subject: `Issue ${isResolved ? 'Resolved' : 'Reopened'}: ${mediaTitle}`,
           message: `${req.user!.username} ${isResolved ? 'resolved' : 'reopened'} an issue on "${mediaTitle}".`,
           issue: {

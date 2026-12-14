@@ -28,9 +28,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
         <SearchInput />
       </div>
 
-      <div className="ml-auto flex items-center gap-4">
-        {user && <UserDropdown user={user} />}
-      </div>
+      <div className="ml-auto flex items-center gap-4">{user && <UserDropdown user={user} />}</div>
     </header>
   );
 }

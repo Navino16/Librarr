@@ -17,10 +17,7 @@ function getManagePermissionForFormat(format?: string): number {
   return Permission.MANAGE_REQUESTS_EBOOK;
 }
 
-async function resolveTargetUsers(
-  payload: NotificationPayload,
-  excludeUserIds: number[] = []
-): Promise<User[]> {
+async function resolveTargetUsers(payload: NotificationPayload, excludeUserIds: number[] = []): Promise<User[]> {
   const userRepo = dataSource.getRepository(User);
   const type = payload.notificationType;
 
@@ -98,10 +95,7 @@ async function resolveTargetUsers(
  * Main entry point for dispatching notifications.
  * Sends to global agents and all registered per-user agents.
  */
-export async function notifyEvent(
-  payload: NotificationPayload,
-  excludeUserIds: number[] = []
-): Promise<void> {
+export async function notifyEvent(payload: NotificationPayload, excludeUserIds: number[] = []): Promise<void> {
   // 1. Global agents (Discord, Webhook)
   notificationManager.sendNotification(payload).catch((e) => {
     logger.error('Global notification dispatch failed', { error: e });

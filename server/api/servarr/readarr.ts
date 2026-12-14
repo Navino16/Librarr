@@ -1,10 +1,6 @@
 import ServarrApi, { ServarrProfile } from './base';
 import logger from '../../logger';
-import type {
-  ReadarrBook,
-  ReadarrAuthor,
-  ReadarrAddOptions,
-} from '@server/types/servarr';
+import type { ReadarrBook, ReadarrAuthor, ReadarrAddOptions } from '@server/types/servarr';
 
 export type {
   ReadarrBook,
@@ -57,7 +53,6 @@ class ReadarrApi extends ServarrApi {
   async getAuthors(): Promise<ReadarrAuthor[]> {
     return this.get<ReadarrAuthor[]>('/api/v1/author');
   }
-
 }
 
 export default ReadarrApi;

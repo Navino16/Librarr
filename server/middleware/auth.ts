@@ -22,11 +22,7 @@ export function invalidateUserCache(userId: number): void {
   userCache.delete(userId);
 }
 
-export async function checkUser(
-  req: Request,
-  _res: Response,
-  next: NextFunction
-): Promise<void> {
+export async function checkUser(req: Request, _res: Response, next: NextFunction): Promise<void> {
   // Skip for non-API routes (static assets, Next.js pages)
   if (!req.path.startsWith('/api/')) {
     return next();
@@ -53,11 +49,7 @@ export async function checkUser(
   next();
 }
 
-export function isAuthenticated(
-  req: Request,
-  res: Response,
-  next: NextFunction
-): void {
+export function isAuthenticated(req: Request, res: Response, next: NextFunction): void {
   if (!req.user) {
     res.status(401).json({ error: 'Unauthorized' });
     return;
@@ -74,7 +66,8 @@ export function authOrSetup(permission: Permission) {
   return (req: Request, res: Response, next: NextFunction): void => {
     const settings = Settings.getInstance();
     if (!settings.main.initialized) {
-      return next();
+      next();
+      return;
     }
     isAuthenticated(req, res, () => {
       requirePermission(permission)(req, res, next);
@@ -88,9 +81,7 @@ export function requirePermission(...permissions: Permission[]) {
       res.status(401).json({ error: 'Unauthorized' });
       return;
     }
-    const hasRequired = permissions.some((p) =>
-      hasPermission(req.user!.permissions, p)
-    );
+    const hasRequired = permissions.some((p) => hasPermission(req.user!.permissions, p));
     if (!hasRequired) {
       res.status(403).json({ error: 'Forbidden' });
       return;

@@ -5,12 +5,7 @@ import { mockReq, mockRes } from './_testHelper';
 // Hoisted mocks
 // ---------------------------------------------------------------------------
 
-const {
-  handlers,
-  mockHasPermission,
-  mockCommentRepo,
-  mockIssueRepo,
-} = vi.hoisted(() => ({
+const { handlers, mockHasPermission, mockCommentRepo, mockIssueRepo } = vi.hoisted(() => ({
   handlers: {} as Record<string, (...args: any[]) => any>,
   mockHasPermission: vi.fn().mockReturnValue(false),
   mockCommentRepo: {
@@ -177,7 +172,6 @@ describe('routes/issueComment', () => {
       expect(mockCommentRepo.create).toHaveBeenCalled();
       expect(mockCommentRepo.save).toHaveBeenCalled();
     });
-
   });
 
   // -------------------------------------------------------------------------

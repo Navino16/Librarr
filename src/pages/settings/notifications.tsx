@@ -150,9 +150,7 @@ export default function NotificationSettingsPage() {
     if (agentId === 'discord') {
       return (
         <div>
-          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-            {tn('webhookUrl')}
-          </label>
+          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{tn('webhookUrl')}</label>
           <input
             type="url"
             className="input-field"
@@ -167,9 +165,7 @@ export default function NotificationSettingsPage() {
     if (agentId === 'webhook') {
       return (
         <div>
-          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-            {tn('webhookUrl')}
-          </label>
+          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{tn('webhookUrl')}</label>
           <input
             type="url"
             className="input-field"
@@ -188,9 +184,7 @@ export default function NotificationSettingsPage() {
     <div className="space-y-3">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div>
-          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-            {tn('smtpHost')}
-          </label>
+          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{tn('smtpHost')}</label>
           <input
             type="text"
             className="input-field"
@@ -200,9 +194,7 @@ export default function NotificationSettingsPage() {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-            {tn('smtpPort')}
-          </label>
+          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{tn('smtpPort')}</label>
           <input
             type="number"
             className="input-field"
@@ -213,9 +205,7 @@ export default function NotificationSettingsPage() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div>
-          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-            {tn('smtpUser')}
-          </label>
+          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{tn('smtpUser')}</label>
           <input
             type="text"
             className="input-field"
@@ -224,9 +214,7 @@ export default function NotificationSettingsPage() {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-            {tn('smtpPass')}
-          </label>
+          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{tn('smtpPass')}</label>
           <input
             type="password"
             className="input-field"
@@ -238,9 +226,7 @@ export default function NotificationSettingsPage() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div>
-          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-            {tn('senderAddress')}
-          </label>
+          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{tn('senderAddress')}</label>
           <input
             type="email"
             className="input-field"
@@ -250,9 +236,7 @@ export default function NotificationSettingsPage() {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-            {tn('senderName')}
-          </label>
+          <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{tn('senderName')}</label>
           <input
             type="text"
             className="input-field"
@@ -328,16 +312,22 @@ export default function NotificationSettingsPage() {
                 </span>
               )}
             </div>
-            <p className="text-sm text-librarr-text-muted mt-0.5">
-              {tn(`${key}Description`)}
-            </p>
+            <p className="text-sm text-librarr-text-muted mt-0.5">{tn(`${key}Description`)}</p>
           </div>
           {isImplemented && editingAgent !== key && (
             <button
               onClick={() => handleEdit(key)}
               className="p-2 rounded-lg text-librarr-text-muted hover:text-librarr-primary-light hover:bg-librarr-primary/10 transition-colors shrink-0"
             >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                 <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
               </svg>
@@ -371,19 +361,32 @@ export default function NotificationSettingsPage() {
                 </div>
               )}
 
-              {error && (
-                <p className="text-sm text-librarr-danger">{error}</p>
-              )}
+              {error && <p className="text-sm text-librarr-danger">{error}</p>}
 
               {/* Test result */}
               {testResult !== null && (
-                <div className={`px-4 py-2.5 rounded-lg text-sm flex items-center gap-2 ${
-                  testResult
-                    ? 'bg-green-500/10 border border-green-500/20 text-green-400'
-                    : 'bg-red-500/10 border border-red-500/20 text-red-400'
-                }`}>
-                  <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    {testResult ? <path d="M20 6L9 17l-5-5" /> : <><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></>}
+                <div
+                  className={`px-4 py-2.5 rounded-lg text-sm flex items-center gap-2 ${
+                    testResult
+                      ? 'bg-green-500/10 border border-green-500/20 text-green-400'
+                      : 'bg-red-500/10 border border-red-500/20 text-red-400'
+                  }`}
+                >
+                  <svg
+                    className="w-4 h-4 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    {testResult ? (
+                      <path d="M20 6L9 17l-5-5" />
+                    ) : (
+                      <>
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                      </>
+                    )}
                   </svg>
                   {testResult ? tn('testSuccess') : tn('testFailed')}
                 </div>
@@ -391,22 +394,25 @@ export default function NotificationSettingsPage() {
 
               {/* Actions */}
               <div className="flex gap-3 pt-2">
-                <button
-                  onClick={handleTest}
-                  disabled={testing}
-                  className="btn-secondary flex items-center gap-2"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
+                <button onClick={handleTest} disabled={testing} className="btn-secondary flex items-center gap-2">
+                  <svg
+                    className="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
                   </svg>
                   {testing ? tn('testSending') : tn('testButton')}
                 </button>
-                <button
-                  onClick={handleSave}
-                  disabled={saving}
-                  className="btn-primary flex items-center gap-2"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5" /></svg>
+                <button onClick={handleSave} disabled={saving} className="btn-primary flex items-center gap-2">
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
                   {saving ? tc('loading') : tc('save')}
                 </button>
                 <button onClick={handleCancel} className="btn-secondary">
@@ -425,7 +431,9 @@ export default function NotificationSettingsPage() {
   return (
     <>
       <Head>
-        <title>{t('notificationTitle')} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {t('notificationTitle')} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         <h1 className="text-2xl font-bold mb-8">{t('notificationTitle')}</h1>
@@ -435,7 +443,15 @@ export default function NotificationSettingsPage() {
           <div className="px-5 py-4 border-b border-librarr-bg-lighter bg-librarr-bg-lighter/30">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                 </svg>
               </div>
@@ -457,7 +473,15 @@ export default function NotificationSettingsPage() {
           <div className="px-5 py-4 border-b border-librarr-bg-lighter bg-librarr-bg-lighter/30">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>

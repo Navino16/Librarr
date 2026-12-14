@@ -23,5 +23,3 @@ declare module 'express-serve-static-core' {
     [key: string]: string;
   }
 }
-
-export {};

@@ -1,12 +1,4 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  CreateDateColumn,
-  UpdateDateColumn,
-  OneToMany,
-  Index,
-} from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany, Index } from 'typeorm';
 import { MusicAlbumStatus, MusicAlbumType } from '../constants/music';
 import { MusicRequest } from './MusicRequest';
 
@@ -69,7 +61,10 @@ export class MusicAlbum {
   @Column({ nullable: true })
   mediaAddedAt?: Date;
 
-  @OneToMany(() => MusicRequest, (request) => request.album)
+  @OneToMany(
+    () => MusicRequest,
+    (request) => request.album
+  )
   requests: MusicRequest[];
 
   @CreateDateColumn()

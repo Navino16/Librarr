@@ -65,14 +65,14 @@ export default function UnmatchedSettingsPage() {
   return (
     <>
       <Head>
-        <title>{t('unmatchedItemsTitle')} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {t('unmatchedItemsTitle')} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         <div className="mb-8">
           <h1 className="text-2xl font-bold">{t('unmatchedItemsTitle')}</h1>
-          <p className="text-sm text-librarr-text-muted mt-1">
-            {t('unmatchedItemsSubtitle')}
-          </p>
+          <p className="text-sm text-librarr-text-muted mt-1">{t('unmatchedItemsSubtitle')}</p>
         </div>
 
         {isLoading ? (
@@ -81,7 +81,15 @@ export default function UnmatchedSettingsPage() {
           /* Empty state */
           <div className="card p-12 text-center">
             <div className="w-16 h-16 rounded-full bg-green-500/15 flex items-center justify-center mx-auto mb-4">
-              <svg className="w-8 h-8 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                className="w-8 h-8 text-green-400"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </div>
@@ -100,21 +108,38 @@ export default function UnmatchedSettingsPage() {
                 const isDismissing = dismissing.has(item.id);
 
                 return (
-                  <div
-                    key={item.id}
-                    className={`card p-5 flex items-start gap-4 ${isDismissing ? 'opacity-50' : ''}`}
-                  >
+                  <div key={item.id} className={`card p-5 flex items-start gap-4 ${isDismissing ? 'opacity-50' : ''}`}>
                     {/* Status icon */}
-                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-                      item.reason === 'duplicate' ? 'bg-orange-500/15 text-orange-400' : 'bg-yellow-500/15 text-yellow-400'
-                    }`}>
+                    <div
+                      className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
+                        item.reason === 'duplicate'
+                          ? 'bg-orange-500/15 text-orange-400'
+                          : 'bg-yellow-500/15 text-yellow-400'
+                      }`}
+                    >
                       {item.reason === 'duplicate' ? (
-                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg
+                          className="w-5 h-5"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
                           <rect x="8" y="2" width="13" height="13" rx="2" />
                           <path d="M5 8H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1" />
                         </svg>
                       ) : (
-                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg
+                          className="w-5 h-5"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
                           <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
                           <line x1="12" y1="9" x2="12" y2="13" />
                           <line x1="12" y1="17" x2="12.01" y2="17" />
@@ -126,10 +151,14 @@ export default function UnmatchedSettingsPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-semibold truncate">{item.title}</span>
-                        <span className={`px-2 py-0.5 text-xs font-medium rounded-full border ${formatBadgeColor[item.format] || 'bg-gray-500/15 text-gray-400 border-gray-500/20'}`}>
+                        <span
+                          className={`px-2 py-0.5 text-xs font-medium rounded-full border ${formatBadgeColor[item.format] || 'bg-gray-500/15 text-gray-400 border-gray-500/20'}`}
+                        >
                           {item.format}
                         </span>
-                        <span className={`px-2 py-0.5 text-xs font-medium rounded-full border ${reasonBadgeColor[item.reason] || reasonBadgeColor.unmatched}`}>
+                        <span
+                          className={`px-2 py-0.5 text-xs font-medium rounded-full border ${reasonBadgeColor[item.reason] || reasonBadgeColor.unmatched}`}
+                        >
                           {reasonLabel[item.reason] || item.reason}
                         </span>
                       </div>
@@ -140,21 +169,37 @@ export default function UnmatchedSettingsPage() {
 
                       <div className="flex items-center gap-4 mt-2 text-xs text-librarr-text-muted flex-wrap">
                         {item.isbn && (
-                          <span>ISBN: <code>{item.isbn}</code></span>
+                          <span>
+                            ISBN: <code>{item.isbn}</code>
+                          </span>
                         )}
                         {item.asin && (
-                          <span>ASIN: <code>{item.asin}</code></span>
+                          <span>
+                            ASIN: <code>{item.asin}</code>
+                          </span>
                         )}
                         {item.libraryName && (
                           <span className="flex items-center gap-1">
-                            <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <svg
+                              className="w-3 h-3"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
                               <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
                             </svg>
                             {item.libraryName}
                           </span>
                         )}
-                        <span>{t('unmatchedFirstSeen')}: {new Date(item.firstSeenAt).toLocaleDateString(locale)}</span>
-                        <span>{t('unmatchedLastAttempt')}: {new Date(item.lastAttemptedAt).toLocaleDateString(locale)}</span>
+                        <span>
+                          {t('unmatchedFirstSeen')}: {new Date(item.firstSeenAt).toLocaleDateString(locale)}
+                        </span>
+                        <span>
+                          {t('unmatchedLastAttempt')}: {new Date(item.lastAttemptedAt).toLocaleDateString(locale)}
+                        </span>
                       </div>
                     </div>
 
@@ -168,7 +213,15 @@ export default function UnmatchedSettingsPage() {
                           className="p-2.5 rounded-lg text-librarr-primary hover:bg-librarr-primary/10 transition-colors"
                           title={t('unmatchedOpenInAbs')}
                         >
-                          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <svg
+                            className="w-5 h-5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
                             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                             <polyline points="15 3 21 3 21 9" />
                             <line x1="10" y1="14" x2="21" y2="3" />
@@ -181,7 +234,15 @@ export default function UnmatchedSettingsPage() {
                         className="p-2.5 rounded-lg text-librarr-text-muted hover:text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                         title={t('unmatchedDismiss')}
                       >
-                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg
+                          className="w-5 h-5"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
                           <line x1="18" y1="6" x2="6" y2="18" />
                           <line x1="6" y1="6" x2="18" y2="18" />
                         </svg>
@@ -200,7 +261,15 @@ export default function UnmatchedSettingsPage() {
                   disabled={page <= 1}
                   className="px-4 py-2 rounded-lg text-sm font-medium bg-librarr-bg-lighter hover:bg-librarr-bg-lighter/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <svg className="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    className="w-4 h-4 inline mr-1"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <polyline points="15 18 9 12 15 6" />
                   </svg>
                   Previous
@@ -214,7 +283,15 @@ export default function UnmatchedSettingsPage() {
                   className="px-4 py-2 rounded-lg text-sm font-medium bg-librarr-bg-lighter hover:bg-librarr-bg-lighter/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Next
-                  <svg className="w-4 h-4 inline ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    className="w-4 h-4 inline ml-1"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <polyline points="9 18 15 12 9 6" />
                   </svg>
                 </button>

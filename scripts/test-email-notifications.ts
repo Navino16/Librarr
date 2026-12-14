@@ -124,7 +124,8 @@ const payloads: Payload[] = [
   },
   {
     subject: 'Librarr Test Notification',
-    message: 'This is a test notification from Librarr. If you received this, your email notifications are working correctly!',
+    message:
+      'This is a test notification from Librarr. If you received this, your email notifications are working correctly!',
   },
 ];
 

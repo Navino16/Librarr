@@ -16,13 +16,9 @@ const LocaleContext = createContext<LocaleContextType>({
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const { user } = useUser();
   const [locale, setLocale] = useState(DEFAULT_LOCALE);
-  const [messages, setMessages] = useState<Record<string, unknown> | null>(
-    null
-  );
+  const [messages, setMessages] = useState<Record<string, unknown> | null>(null);
 
-  const targetLocale = SUPPORTED_LOCALES.includes(
-    user?.settings?.locale ?? ''
-  )
+  const targetLocale = SUPPORTED_LOCALES.includes(user?.settings?.locale ?? '')
     ? user!.settings!.locale
     : DEFAULT_LOCALE;
 

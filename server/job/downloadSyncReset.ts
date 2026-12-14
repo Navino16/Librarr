@@ -36,9 +36,7 @@ export async function downloadSyncReset(): Promise<void> {
       req.downloadTimeLeft = undefined;
     }
     await bookRequestRepo.save(staleBookRequests);
-    logger.info(
-      `Download sync reset: cleared stale download data on ${staleBookRequests.length} book request(s)`
-    );
+    logger.info(`Download sync reset: cleared stale download data on ${staleBookRequests.length} book request(s)`);
   }
 
   // Reset stale MusicRequests
@@ -58,9 +56,7 @@ export async function downloadSyncReset(): Promise<void> {
       req.downloadTimeLeft = undefined;
     }
     await musicRequestRepo.save(staleMusicRequests);
-    logger.info(
-      `Download sync reset: cleared stale download data on ${staleMusicRequests.length} music request(s)`
-    );
+    logger.info(`Download sync reset: cleared stale download data on ${staleMusicRequests.length} music request(s)`);
   }
 
   if (staleBookRequests.length === 0 && staleMusicRequests.length === 0) {

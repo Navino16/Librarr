@@ -20,7 +20,14 @@ export default function UsersPage() {
   const { user: currentUser } = useUser();
   const [page, setPage] = useState(0);
   const pageSize = 20;
-  const { data: usersResponse, isLoading, mutate } = useSWR<{ results: UserSummary[]; pageInfo: { pages: number; page: number; results: number } }>(`/api/v1/user?take=${pageSize}&skip=${page * pageSize}`, fetcher);
+  const {
+    data: usersResponse,
+    isLoading,
+    mutate,
+  } = useSWR<{ results: UserSummary[]; pageInfo: { pages: number; page: number; results: number } }>(
+    `/api/v1/user?take=${pageSize}&skip=${page * pageSize}`,
+    fetcher
+  );
   const users = usersResponse?.results;
   const t = useTranslations('profile');
   const tn = useTranslations('nav');
@@ -28,10 +35,7 @@ export default function UsersPage() {
   const tu = useTranslations('users');
   const tc = useTranslations('common');
   const canManageUsers = useHasPermission(Permission.MANAGE_USERS);
-  const { data: roles } = useSWR<PermissionRole[]>(
-    canManageUsers ? '/api/v1/settings/roles' : null,
-    fetcher
-  );
+  const { data: roles } = useSWR<PermissionRole[]>(canManageUsers ? '/api/v1/settings/roles' : null, fetcher);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [username, setUsername] = useState('');
@@ -133,16 +137,15 @@ export default function UsersPage() {
   return (
     <>
       <Head>
-        <title>{tn('users')} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {tn('users')} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold">{tn('users')}</h1>
           {canManageUsers && (
-            <button
-              className="btn-primary flex items-center gap-2"
-              onClick={() => setModalOpen(true)}
-            >
+            <button className="btn-primary flex items-center gap-2" onClick={() => setModalOpen(true)}>
               <svg
                 className="w-4 h-4"
                 viewBox="0 0 24 24"
@@ -162,13 +165,7 @@ export default function UsersPage() {
 
         {feedback && (
           <div className="mb-4 px-4 py-2.5 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm flex items-center gap-2">
-            <svg
-              className="w-4 h-4 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M20 6L9 17l-5-5" />
             </svg>
             {feedback}
@@ -185,9 +182,7 @@ export default function UsersPage() {
                   <th className="px-4 py-3">{t('user')}</th>
                   <th className="px-4 py-3 hidden sm:table-cell">{t('email')}</th>
                   <th className="px-4 py-3">{t('typeLabel')}</th>
-                  {canManageUsers && roles && (
-                    <th className="px-4 py-3 hidden md:table-cell">{tu('role')}</th>
-                  )}
+                  {canManageUsers && roles && <th className="px-4 py-3 hidden md:table-cell">{tu('role')}</th>}
                   <th className="px-4 py-3 hidden lg:table-cell">{tu('requests')}</th>
                   <th className="px-4 py-3 hidden sm:table-cell">{t('created')}</th>
                   {canManageUsers && <th className="px-4 py-3" />}
@@ -195,12 +190,12 @@ export default function UsersPage() {
               </thead>
               <tbody>
                 {users.map((user) => (
-                  <tr
-                    key={user.id}
-                    className="border-b border-librarr-bg-lighter/50 hover:bg-librarr-bg-lighter/30"
-                  >
+                  <tr key={user.id} className="border-b border-librarr-bg-lighter/50 hover:bg-librarr-bg-lighter/30">
                     <td className="px-4 py-3">
-                      <Link href={`/users/${user.id}`} className="flex items-center gap-3 hover:text-librarr-primary transition-colors">
+                      <Link
+                        href={`/users/${user.id}`}
+                        className="flex items-center gap-3 hover:text-librarr-primary transition-colors"
+                      >
                         <div className="w-8 h-8 rounded-full bg-librarr-primary flex items-center justify-center text-sm font-bold text-white">
                           {user.username.charAt(0).toUpperCase()}
                         </div>
@@ -210,9 +205,7 @@ export default function UsersPage() {
                     <td className="px-4 py-3 text-sm text-librarr-text-muted hidden sm:table-cell">
                       {user.email || '-'}
                     </td>
-                    <td className="px-4 py-3 text-sm">
-                      {userTypeLabels[user.userType] || 'Unknown'}
-                    </td>
+                    <td className="px-4 py-3 text-sm">{userTypeLabels[user.userType] || 'Unknown'}</td>
                     {canManageUsers && roles && (
                       <td className="px-4 py-3 hidden md:table-cell">
                         {currentUser?.id === user.id ? (
@@ -222,9 +215,7 @@ export default function UsersPage() {
                         ) : (
                           <select
                             className="input-field text-sm py-1.5 px-2 max-w-[160px]"
-                            value={
-                              roles.find((p) => p.permissions === user.permissions)?.id ?? 'custom'
-                            }
+                            value={roles.find((p) => p.permissions === user.permissions)?.id ?? 'custom'}
                             onChange={(e) => handleRoleChange(user.id, e.target.value)}
                             disabled={updatingUserId === user.id}
                           >
@@ -324,9 +315,7 @@ export default function UsersPage() {
             </div>
           )}
           <div>
-            <label className="block text-sm font-medium text-librarr-text-muted mb-1">
-              {ts('username')}
-            </label>
+            <label className="block text-sm font-medium text-librarr-text-muted mb-1">{ts('username')}</label>
             <input
               type="text"
               className="input-field"
@@ -337,9 +326,7 @@ export default function UsersPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-librarr-text-muted mb-1">
-              {ts('email')}
-            </label>
+            <label className="block text-sm font-medium text-librarr-text-muted mb-1">{ts('email')}</label>
             <input
               type="email"
               className="input-field"
@@ -350,9 +337,7 @@ export default function UsersPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-librarr-text-muted mb-1">
-              {ts('password')}
-            </label>
+            <label className="block text-sm font-medium text-librarr-text-muted mb-1">{ts('password')}</label>
             <input
               type="password"
               className="input-field"
@@ -364,9 +349,7 @@ export default function UsersPage() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-librarr-text-muted mb-1">
-              {ts('confirmPassword')}
-            </label>
+            <label className="block text-sm font-medium text-librarr-text-muted mb-1">{ts('confirmPassword')}</label>
             <input
               type="password"
               className="input-field"
@@ -377,11 +360,7 @@ export default function UsersPage() {
             />
           </div>
           <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={handleClose}
-            >
+            <button type="button" className="btn-secondary" onClick={handleClose}>
               {tc('cancel')}
             </button>
             <button
@@ -395,20 +374,13 @@ export default function UsersPage() {
         </form>
       </Modal>
 
-      <Modal
-        open={deleteTarget !== null}
-        onClose={() => setDeleteTarget(null)}
-        title={tc('delete')}
-      >
+      <Modal open={deleteTarget !== null} onClose={() => setDeleteTarget(null)} title={tc('delete')}>
         <div className="space-y-4">
           <p className="text-sm text-librarr-text-muted">
             {tu('confirmDelete', { username: deleteTarget?.username ?? '' })}
           </p>
           <div className="flex justify-end gap-3 pt-2">
-            <button
-              className="btn-secondary"
-              onClick={() => setDeleteTarget(null)}
-            >
+            <button className="btn-secondary" onClick={() => setDeleteTarget(null)}>
               {tc('cancel')}
             </button>
             <button

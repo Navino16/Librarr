@@ -69,16 +69,29 @@ export class User {
   @Column({ nullable: true, type: 'datetime', select: false })
   resetPasswordExpiry?: Date;
 
-  @OneToMany(() => BookRequest, (request) => request.requestedBy)
+  @OneToMany(
+    () => BookRequest,
+    (request) => request.requestedBy
+  )
   bookRequests: BookRequest[];
 
-  @OneToMany(() => MusicRequest, (request) => request.requestedBy)
+  @OneToMany(
+    () => MusicRequest,
+    (request) => request.requestedBy
+  )
   musicRequests: MusicRequest[];
 
-  @OneToMany(() => Issue, (issue) => issue.createdBy)
+  @OneToMany(
+    () => Issue,
+    (issue) => issue.createdBy
+  )
   issues: Issue[];
 
-  @OneToOne(() => UserSettings, (settings) => settings.user, { cascade: true })
+  @OneToOne(
+    () => UserSettings,
+    (settings) => settings.user,
+    { cascade: true }
+  )
   settings?: UserSettings;
 
   @CreateDateColumn()

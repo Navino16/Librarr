@@ -34,10 +34,14 @@ export default function UserSettingsPage() {
   const isOwnProfile = currentUser?.id === Number(userId);
 
   // Fetch target user data (for admin editing another user)
-  const { data: targetUser, mutate: mutateTargetUser } = useSWR<{ id: number; username: string; email: string; ebookQuotaLimit?: number; audiobookQuotaLimit?: number; musicQuotaLimit?: number }>(
-    userId && !isOwnProfile ? `/api/v1/user/${userId}` : null,
-    fetcher
-  );
+  const { data: targetUser, mutate: mutateTargetUser } = useSWR<{
+    id: number;
+    username: string;
+    email: string;
+    ebookQuotaLimit?: number;
+    audiobookQuotaLimit?: number;
+    musicQuotaLimit?: number;
+  }>(userId && !isOwnProfile ? `/api/v1/user/${userId}` : null, fetcher);
 
   const { data: userSettings, mutate } = useSWR<UserSettingsData>(
     userId ? `/api/v1/user/${userId}/settings/main` : null,
@@ -60,10 +64,7 @@ export default function UserSettingsPage() {
     canManagePermissions ? `/api/v1/user/${userId}/settings/permissions` : null,
     fetcher
   );
-  const { data: roles } = useSWR<PermissionRole[]>(
-    canManagePermissions ? '/api/v1/settings/roles' : null,
-    fetcher
-  );
+  const { data: roles } = useSWR<PermissionRole[]>(canManagePermissions ? '/api/v1/settings/roles' : null, fetcher);
 
   const [form, setForm] = useState({
     username: '',
@@ -129,16 +130,16 @@ export default function UserSettingsPage() {
   }, [targetUser]);
 
   // Only allow own settings or admin/manager
-  const canAccess = currentUser && userId && (
-    currentUser.id === Number(userId) ||
-    hasPermission(currentUser.permissions, Permission.ADMIN) ||
-    hasPermission(currentUser.permissions, Permission.MANAGE_USERS)
-  );
+  const canAccess =
+    currentUser &&
+    userId &&
+    (currentUser.id === Number(userId) ||
+      hasPermission(currentUser.permissions, Permission.ADMIN) ||
+      hasPermission(currentUser.permissions, Permission.MANAGE_USERS));
 
   // Target user permissions for notification type filtering
-  const targetPermissions = currentUser?.id === Number(userId)
-    ? currentUser.permissions
-    : userPerms?.permissions ?? 0;
+  const targetPermissions =
+    currentUser?.id === Number(userId) ? currentUser.permissions : (userPerms?.permissions ?? 0);
   const allowedNotifTypes = getAllowedNotificationTypes(targetPermissions);
 
   if (!canAccess) {
@@ -202,7 +203,10 @@ export default function UserSettingsPage() {
   return (
     <>
       <Head>
-        <title>{!isOwnProfile && targetUser ? `${targetUser.username} — ` : ''}{t('title')} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {!isOwnProfile && targetUser ? `${targetUser.username} — ` : ''}
+          {t('title')} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         {/* Header */}
@@ -211,14 +215,20 @@ export default function UserSettingsPage() {
             href={`/users/${userId}`}
             className="p-2 rounded-lg text-librarr-text-muted hover:text-librarr-primary-light hover:bg-librarr-primary/10 transition-colors"
           >
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              className="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <polyline points="15 18 9 12 15 6" />
             </svg>
           </Link>
           <h1 className="text-2xl font-bold">
-            {!isOwnProfile && targetUser
-              ? `${targetUser.username} — ${t('title')}`
-              : t('title')}
+            {!isOwnProfile && targetUser ? `${targetUser.username} — ${t('title')}` : t('title')}
           </h1>
         </div>
 
@@ -227,7 +237,15 @@ export default function UserSettingsPage() {
           <div className="px-5 py-4 border-b border-librarr-bg-lighter bg-librarr-bg-lighter/30">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-librarr-primary/15 text-librarr-primary-light flex items-center justify-center">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <circle cx="12" cy="12" r="3" />
                   <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1.08 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1.08z" />
                 </svg>
@@ -238,9 +256,7 @@ export default function UserSettingsPage() {
           <div className="px-5 py-5 space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                  {t('username')}
-                </label>
+                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{t('username')}</label>
                 <input
                   type="text"
                   className="input-field"
@@ -249,9 +265,7 @@ export default function UserSettingsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                  {t('email')}
-                </label>
+                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{t('email')}</label>
                 <input
                   type="email"
                   className="input-field"
@@ -261,12 +275,8 @@ export default function UserSettingsPage() {
               </div>
             </div>
             <div className="max-w-md">
-              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                {t('displayLanguage')}
-              </label>
-              <p className="text-xs text-librarr-text-muted mb-2">
-                {t('languageHelp')}
-              </p>
+              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{t('displayLanguage')}</label>
+              <p className="text-xs text-librarr-text-muted mb-2">{t('languageHelp')}</p>
               <select
                 className="input-field"
                 value={form.locale}
@@ -279,17 +289,15 @@ export default function UserSettingsPage() {
                 ))}
               </select>
             </div>
-            {generalError && (
-              <p className="text-sm text-librarr-danger">{generalError}</p>
-            )}
+            {generalError && <p className="text-sm text-librarr-danger">{generalError}</p>}
             <div className="flex gap-3 items-center">
               <button onClick={handleSaveGeneral} className="btn-primary flex items-center gap-2">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5" /></svg>
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
                 {tc('saveChanges')}
               </button>
-              {saved && (
-                <span className="text-sm text-librarr-success">{tc('settingsSaved')}</span>
-              )}
+              {saved && <span className="text-sm text-librarr-success">{tc('settingsSaved')}</span>}
             </div>
           </div>
         </div>
@@ -299,8 +307,17 @@ export default function UserSettingsPage() {
           <div className="px-5 py-4 border-b border-librarr-bg-lighter bg-librarr-bg-lighter/30">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
               </div>
               <h2 className="text-base font-semibold">{t('password')}</h2>
@@ -319,25 +336,19 @@ export default function UserSettingsPage() {
                     placeholder={tc('enterPassword')}
                     value={form.currentPassword}
                     autoComplete="current-password"
-                    onChange={(e) =>
-                      setForm({ ...form, currentPassword: e.target.value })
-                    }
+                    onChange={(e) => setForm({ ...form, currentPassword: e.target.value })}
                   />
                 </div>
               )}
               <div>
-                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                  {t('newPassword')}
-                </label>
+                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{t('newPassword')}</label>
                 <input
                   type="password"
                   className="input-field"
                   placeholder={tc('minChars')}
                   value={form.newPassword}
                   autoComplete="new-password"
-                  onChange={(e) =>
-                    setForm({ ...form, newPassword: e.target.value })
-                  }
+                  onChange={(e) => setForm({ ...form, newPassword: e.target.value })}
                 />
               </div>
               <div>
@@ -350,25 +361,19 @@ export default function UserSettingsPage() {
                   placeholder={tc('repeatPassword')}
                   value={form.confirmPassword}
                   autoComplete="new-password"
-                  onChange={(e) =>
-                    setForm({ ...form, confirmPassword: e.target.value })
-                  }
+                  onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
                 />
               </div>
             </div>
-            {passwordError && (
-              <p className="text-sm text-librarr-danger">{passwordError}</p>
-            )}
+            {passwordError && <p className="text-sm text-librarr-danger">{passwordError}</p>}
             <div className="flex gap-3 items-center">
               <button onClick={handleSavePassword} className="btn-primary flex items-center gap-2">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5" /></svg>
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
                 {t('updatePassword')}
               </button>
-              {passwordSaved && (
-                <span className="text-sm text-librarr-success">
-                  {t('passwordUpdated')}
-                </span>
-              )}
+              {passwordSaved && <span className="text-sm text-librarr-success">{t('passwordUpdated')}</span>}
             </div>
           </div>
         </div>
@@ -378,8 +383,17 @@ export default function UserSettingsPage() {
           <div className="px-5 py-4 border-b border-librarr-bg-lighter bg-librarr-bg-lighter/30">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                 </svg>
               </div>
               <h2 className="text-base font-semibold">{tn('emailNotifications')}</h2>
@@ -387,11 +401,22 @@ export default function UserSettingsPage() {
           </div>
           <div className="p-4 grid gap-3">
             {/* Email — expandable */}
-            <div className={`card overflow-hidden transition-all duration-200 ${editingNotif === 'email' ? 'ring-2 ring-librarr-primary' : ''}`}>
+            <div
+              className={`card overflow-hidden transition-all duration-200 ${editingNotif === 'email' ? 'ring-2 ring-librarr-primary' : ''}`}
+            >
               <div className="p-5 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" />
+                  <svg
+                    className="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1">
@@ -403,7 +428,15 @@ export default function UserSettingsPage() {
                     onClick={() => setEditingNotif('email')}
                     className="p-2 rounded-lg text-librarr-text-muted hover:text-librarr-primary-light hover:bg-librarr-primary/10 transition-colors shrink-0"
                   >
-                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      className="w-4 h-4"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                       <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                     </svg>
@@ -431,15 +464,15 @@ export default function UserSettingsPage() {
                         }}
                         className="btn-primary flex items-center gap-2"
                       >
-                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5" /></svg>
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M20 6L9 17l-5-5" />
+                        </svg>
                         {tc('save')}
                       </button>
                       <button onClick={() => setEditingNotif(null)} className="btn-secondary">
                         {tc('cancel')}
                       </button>
-                      {notifSaved && (
-                        <span className="text-sm text-librarr-success">{tc('settingsSaved')}</span>
-                      )}
+                      {notifSaved && <span className="text-sm text-librarr-success">{tc('settingsSaved')}</span>}
                     </div>
                   </div>
                 </div>
@@ -450,8 +483,17 @@ export default function UserSettingsPage() {
             <div className="card overflow-hidden">
               <div className="p-5 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-lg bg-teal-500/15 text-teal-400 flex items-center justify-center shrink-0">
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  <svg
+                    className="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1">
@@ -470,8 +512,17 @@ export default function UserSettingsPage() {
             <div className="card overflow-hidden">
               <div className="p-5 flex items-center gap-4">
                 <div className="w-10 h-10 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  <svg
+                    className="w-5 h-5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                   </svg>
                 </div>
                 <div className="min-w-0 flex-1">
@@ -494,7 +545,15 @@ export default function UserSettingsPage() {
             <div className="px-5 py-4 border-b border-librarr-bg-lighter bg-librarr-bg-lighter/30">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-violet-500/15 text-violet-400 flex items-center justify-center">
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    className="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   </svg>
                 </div>
@@ -506,14 +565,10 @@ export default function UserSettingsPage() {
             </div>
             <div className="px-5 py-5 space-y-4">
               <div className="max-w-xs">
-                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                  {t('applyRole')}
-                </label>
+                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{t('applyRole')}</label>
                 <select
                   className="input-field"
-                  value={
-                    roles.find((p) => p.permissions === permValue)?.id ?? 'custom'
-                  }
+                  value={roles.find((p) => p.permissions === permValue)?.id ?? 'custom'}
                   onChange={(e) => {
                     const val = e.target.value;
                     if (val === 'custom') return;
@@ -574,9 +629,7 @@ export default function UserSettingsPage() {
                       setPermSaved(true);
                       setTimeout(() => setPermSaved(false), 2000);
                     } catch (err) {
-                      setPasswordError(
-                        err instanceof Error ? err.message : tc('error')
-                      );
+                      setPasswordError(err instanceof Error ? err.message : tc('error'));
                     } finally {
                       setPermSaving(false);
                     }
@@ -584,14 +637,12 @@ export default function UserSettingsPage() {
                   disabled={permSaving}
                   className="btn-primary flex items-center gap-2"
                 >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5" /></svg>
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
                   {permSaving ? tc('loading') : tc('saveChanges')}
                 </button>
-                {permSaved && (
-                  <span className="text-sm text-librarr-success">
-                    {t('permissionsSaved')}
-                  </span>
-                )}
+                {permSaved && <span className="text-sm text-librarr-success">{t('permissionsSaved')}</span>}
               </div>
             </div>
           </div>
@@ -602,8 +653,18 @@ export default function UserSettingsPage() {
             <div className="px-5 py-4 border-b border-librarr-bg-lighter bg-librarr-bg-lighter/30">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-orange-500/15 text-orange-400 flex items-center justify-center">
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 20V10" /><path d="M18 20V4" /><path d="M6 20v-4" />
+                  <svg
+                    className="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 20V10" />
+                    <path d="M18 20V4" />
+                    <path d="M6 20v-4" />
                   </svg>
                 </div>
                 <div>
@@ -623,9 +684,7 @@ export default function UserSettingsPage() {
                     min="0"
                     className="input-field"
                     value={quotaEbookLimit ?? ''}
-                    onChange={(e) =>
-                      setQuotaEbookLimit(e.target.value ? parseInt(e.target.value, 10) : null)
-                    }
+                    onChange={(e) => setQuotaEbookLimit(e.target.value ? parseInt(e.target.value, 10) : null)}
                     placeholder={tq('useRoleDefault')}
                   />
                 </div>
@@ -638,9 +697,7 @@ export default function UserSettingsPage() {
                     min="0"
                     className="input-field"
                     value={quotaAudiobookLimit ?? ''}
-                    onChange={(e) =>
-                      setQuotaAudiobookLimit(e.target.value ? parseInt(e.target.value, 10) : null)
-                    }
+                    onChange={(e) => setQuotaAudiobookLimit(e.target.value ? parseInt(e.target.value, 10) : null)}
                     placeholder={tq('useRoleDefault')}
                   />
                 </div>
@@ -659,12 +716,12 @@ export default function UserSettingsPage() {
                   }}
                   className="btn-primary flex items-center gap-2"
                 >
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5" /></svg>
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
                   {tc('saveChanges')}
                 </button>
-                {quotaSaved && (
-                  <span className="text-sm text-librarr-success">{tc('settingsSaved')}</span>
-                )}
+                {quotaSaved && <span className="text-sm text-librarr-success">{tc('settingsSaved')}</span>}
               </div>
             </div>
           </div>

@@ -12,10 +12,7 @@ import { permissionCategories, allPermissionEntries } from '../../components/Set
 export default function UsersSettingsPage() {
   const hasAccess = useRequirePermission(Permission.MANAGE_SETTINGS_PERMISSIONS);
   const { settings: publicSettings } = useSettings();
-  const { data: roles, mutate } = useSWR<PermissionRole[]>(
-    hasAccess ? '/api/v1/settings/roles' : null,
-    fetcher
-  );
+  const { data: roles, mutate } = useSWR<PermissionRole[]>(hasAccess ? '/api/v1/settings/roles' : null, fetcher);
   const tc = useTranslations('common');
   const t = useTranslations('settings');
 
@@ -64,16 +61,14 @@ export default function UsersSettingsPage() {
   };
 
   const toggleCategory = (entries: { key: string; value: number }[]) => {
-    const allEnabled = entries.every(
-      ({ value }) => (formPermissions & value) === value
-    );
+    const allEnabled = entries.every(({ value }) => (formPermissions & value) === value);
     if (allEnabled) {
       let next = formPermissions;
-      entries.forEach(({ value }) => (next = next & ~value));
+      for (const { value } of entries) next &= ~value;
       setFormPermissions(next);
     } else {
       let next = formPermissions;
-      entries.forEach(({ value }) => (next = next | value));
+      for (const { value } of entries) next |= value;
       setFormPermissions(next);
     }
   };
@@ -122,8 +117,7 @@ export default function UsersSettingsPage() {
   };
 
   const enabledCount = (permissions: number) =>
-    allPermissionEntries.filter(({ value }) => (permissions & value) === value)
-      .length;
+    allPermissionEntries.filter(({ value }) => (permissions & value) === value).length;
 
   const isEditing = creating || editingId !== null;
 
@@ -141,15 +135,10 @@ export default function UsersSettingsPage() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-2xl font-bold">{t('rolesTitle')}</h1>
-            <p className="text-sm text-librarr-text-muted mt-1">
-              {t('rolesDescription')}
-            </p>
+            <p className="text-sm text-librarr-text-muted mt-1">{t('rolesDescription')}</p>
           </div>
           {!isEditing && (
-            <button
-              onClick={startCreate}
-              className="btn-primary flex items-center gap-2"
-            >
+            <button onClick={startCreate} className="btn-primary flex items-center gap-2">
               <svg
                 className="w-4 h-4"
                 viewBox="0 0 24 24"
@@ -170,13 +159,7 @@ export default function UsersSettingsPage() {
         {/* Feedback toast */}
         {feedback && (
           <div className="mb-4 px-4 py-2.5 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm flex items-center gap-2">
-            <svg
-              className="w-4 h-4 shrink-0"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M20 6L9 17l-5-5" />
             </svg>
             {feedback}
@@ -197,9 +180,7 @@ export default function UsersSettingsPage() {
                 <div
                   key={role.id}
                   className={`card overflow-hidden transition-all duration-200 ${
-                    isBeingEdited
-                      ? 'ring-2 ring-librarr-primary'
-                      : ''
+                    isBeingEdited ? 'ring-2 ring-librarr-primary' : ''
                   }`}
                 >
                   {/* Card header */}
@@ -211,12 +192,20 @@ export default function UsersSettingsPage() {
                           isAdminRole
                             ? 'bg-amber-500/20 text-amber-400'
                             : role.isDefault
-                            ? 'bg-green-500/20 text-green-400'
-                            : 'bg-librarr-primary/20 text-librarr-primary-light'
+                              ? 'bg-green-500/20 text-green-400'
+                              : 'bg-librarr-primary/20 text-librarr-primary-light'
                         }`}
                       >
                         {isAdminRole ? (
-                          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <svg
+                            className="w-5 h-5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
                             <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                           </svg>
                         ) : (
@@ -225,9 +214,7 @@ export default function UsersSettingsPage() {
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-base truncate">
-                            {role.name}
-                          </span>
+                          <span className="font-semibold text-base truncate">{role.name}</span>
                           {role.isDefault && (
                             <span className="shrink-0 px-2 py-0.5 text-xs font-medium rounded-full bg-green-500/15 text-green-400 border border-green-500/20">
                               {t('roleDefault')}
@@ -235,9 +222,7 @@ export default function UsersSettingsPage() {
                           )}
                         </div>
                         {isAdminRole ? (
-                          <p className="text-xs text-amber-400/80 mt-1">
-                            {t('roleAdminDescription')}
-                          </p>
+                          <p className="text-xs text-amber-400/80 mt-1">{t('roleAdminDescription')}</p>
                         ) : (
                           <div className="flex items-center gap-3 mt-1">
                             <span className="text-xs text-librarr-text-muted">
@@ -247,11 +232,7 @@ export default function UsersSettingsPage() {
                             <div className="w-20 h-1.5 rounded-full bg-librarr-bg-lighter overflow-hidden">
                               <div
                                 className={`h-full rounded-full transition-all duration-300 ${
-                                  pct > 70
-                                    ? 'bg-green-500'
-                                    : pct > 30
-                                    ? 'bg-librarr-primary'
-                                    : 'bg-librarr-text-muted'
+                                  pct > 70 ? 'bg-green-500' : pct > 30 ? 'bg-librarr-primary' : 'bg-librarr-text-muted'
                                 }`}
                                 style={{ width: `${pct}%` }}
                               />
@@ -466,15 +447,14 @@ function RoleEditor({
     <>
       {/* Name field */}
       <div>
-        <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-          {t('roleName')}
-        </label>
+        <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{t('roleName')}</label>
         <input
           type="text"
           className="input-field max-w-sm"
           value={formName}
           onChange={(e) => onNameChange(e.target.value)}
           placeholder={t('roleName')}
+          // biome-ignore lint/a11y/noAutofocus: the role name is the only field of this inline form
           autoFocus
         />
       </div>
@@ -482,20 +462,11 @@ function RoleEditor({
       {/* Permissions by category */}
       <div className="space-y-4">
         {permissionCategories.map((category) => {
-          const allEnabled = category.entries.every(
-            ({ value }) => (formPermissions & value) === value
-          );
-          const someEnabled =
-            !allEnabled &&
-            category.entries.some(
-              ({ value }) => (formPermissions & value) === value
-            );
+          const allEnabled = category.entries.every(({ value }) => (formPermissions & value) === value);
+          const someEnabled = !allEnabled && category.entries.some(({ value }) => (formPermissions & value) === value);
 
           return (
-            <div
-              key={category.labelKey}
-              className="rounded-lg border border-librarr-bg-lighter overflow-hidden"
-            >
+            <div key={category.labelKey} className="rounded-lg border border-librarr-bg-lighter overflow-hidden">
               {/* Category header */}
               <button
                 type="button"
@@ -507,8 +478,8 @@ function RoleEditor({
                     allEnabled
                       ? 'bg-librarr-primary border-librarr-primary'
                       : someEnabled
-                      ? 'border-librarr-primary bg-librarr-primary/30'
-                      : 'border-librarr-bg-lighter'
+                        ? 'border-librarr-primary bg-librarr-primary/30'
+                        : 'border-librarr-bg-lighter'
                   }`}
                 >
                   {(allEnabled || someEnabled) && (
@@ -519,22 +490,14 @@ function RoleEditor({
                       stroke="currentColor"
                       strokeWidth="3"
                     >
-                      {allEnabled ? (
-                        <path d="M20 6L9 17l-5-5" />
-                      ) : (
-                        <line x1="6" y1="12" x2="18" y2="12" />
-                      )}
+                      {allEnabled ? <path d="M20 6L9 17l-5-5" /> : <line x1="6" y1="12" x2="18" y2="12" />}
                     </svg>
                   )}
                 </div>
-                <span className="text-sm font-medium">
-                  {t(category.labelKey)}
-                </span>
+                <span className="text-sm font-medium">{t(category.labelKey)}</span>
                 <span className="text-xs text-librarr-text-muted ml-auto">
-                  {category.entries.filter(
-                    ({ value }) => (formPermissions & value) === value
-                  ).length}
-                  /{category.entries.length}
+                  {category.entries.filter(({ value }) => (formPermissions & value) === value).length}/
+                  {category.entries.length}
                 </span>
               </button>
 
@@ -568,9 +531,7 @@ function RoleEditor({
         </div>
         <div className="px-4 py-3 space-y-3">
           <div>
-            <label className="block text-sm text-librarr-text-muted mb-1">
-              {t('quotaEbookLabel')}
-            </label>
+            <label className="block text-sm text-librarr-text-muted mb-1">{t('quotaEbookLabel')}</label>
             <input
               type="number"
               min="0"
@@ -581,9 +542,7 @@ function RoleEditor({
             />
           </div>
           <div>
-            <label className="block text-sm text-librarr-text-muted mb-1">
-              {t('quotaAudiobookLabel')}
-            </label>
+            <label className="block text-sm text-librarr-text-muted mb-1">{t('quotaAudiobookLabel')}</label>
             <input
               type="number"
               min="0"
@@ -594,9 +553,7 @@ function RoleEditor({
             />
           </div>
           <div className="opacity-50">
-            <label className="block text-sm text-librarr-text-muted mb-1">
-              {t('quotaMusicLabel')}
-            </label>
+            <label className="block text-sm text-librarr-text-muted mb-1">{t('quotaMusicLabel')}</label>
             <input
               type="number"
               min="0"
@@ -621,13 +578,7 @@ function RoleEditor({
           {saving ? (
             <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
           ) : (
-            <svg
-              className="w-4 h-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M20 6L9 17l-5-5" />
             </svg>
           )}

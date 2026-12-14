@@ -25,7 +25,7 @@ const synchronize = process.env.DB_SYNCHRONIZE === 'true';
 if (isProduction && synchronize) {
   console.warn(
     '⚠️  WARNING: DB_SYNCHRONIZE=true in production! This can cause data loss. ' +
-    'Use migrations instead. Set DB_SYNCHRONIZE=false for safety.'
+      'Use migrations instead. Set DB_SYNCHRONIZE=false for safety.'
   );
 }
 

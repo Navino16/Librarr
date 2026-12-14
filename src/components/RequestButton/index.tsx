@@ -64,10 +64,7 @@ export default function RequestButton({
   const t = useTranslations('requestButton');
 
   // Fetch current user quota
-  const { data: quota } = useSWR<UserQuotaResponse>(
-    user?.id ? `/api/v1/user/${user.id}/quota` : null,
-    fetcher
-  );
+  const { data: quota } = useSWR<UserQuotaResponse>(user?.id ? `/api/v1/user/${user.id}/quota` : null, fetcher);
   // For books, check if BOTH ebook and audiobook quotas are exceeded
   // For music, check music quota
   const getQuotaExceeded = () => {
@@ -198,11 +195,7 @@ export default function RequestButton({
 
     return (
       <div>
-        <button
-          onClick={() => setShowModal(true)}
-          disabled={loading}
-          className="btn-primary disabled:opacity-50"
-        >
+        <button onClick={() => setShowModal(true)} disabled={loading} className="btn-primary disabled:opacity-50">
           {loading ? t('requesting') : t('requestBook')}
         </button>
         {error && <p className="text-librarr-danger text-sm mt-1">{error}</p>}
@@ -232,11 +225,7 @@ export default function RequestButton({
 
   return (
     <div>
-      <button
-        onClick={handleMusicRequest}
-        disabled={loading}
-        className="btn-primary disabled:opacity-50"
-      >
+      <button onClick={handleMusicRequest} disabled={loading} className="btn-primary disabled:opacity-50">
         {loading ? t('requesting') : t('requestAlbum')}
       </button>
       {error && <p className="text-librarr-danger text-sm mt-1">{error}</p>}

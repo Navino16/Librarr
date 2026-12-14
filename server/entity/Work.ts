@@ -80,16 +80,29 @@ export class Work {
   lastMetadataRefresh?: Date;
 
   // Relations
-  @OneToMany(() => WorkAuthor, (workAuthor) => workAuthor.work)
+  @OneToMany(
+    () => WorkAuthor,
+    (workAuthor) => workAuthor.work
+  )
   authors: WorkAuthor[];
 
-  @OneToMany(() => Edition, (edition) => edition.work)
+  @OneToMany(
+    () => Edition,
+    (edition) => edition.work
+  )
   editions: Edition[];
 
-  @OneToMany(() => WorkAvailability, (availability) => availability.work)
+  @OneToMany(
+    () => WorkAvailability,
+    (availability) => availability.work
+  )
   availability: WorkAvailability[];
 
-  @ManyToOne(() => Series, (series) => series.works, { nullable: true })
+  @ManyToOne(
+    () => Series,
+    (series) => series.works,
+    { nullable: true }
+  )
   series?: Series;
 
   @Column({ nullable: true, type: 'real' })

@@ -90,9 +90,7 @@ async function syncBookRequests(): Promise<void> {
         if (queueItem) {
           // Calculate progress percentage from size/sizeleft
           const progress =
-            queueItem.size > 0
-              ? Math.round(((queueItem.size - queueItem.sizeleft) / queueItem.size) * 100)
-              : 0;
+            queueItem.size > 0 ? Math.round(((queueItem.size - queueItem.sizeleft) / queueItem.size) * 100) : 0;
 
           req.downloadProgress = progress;
           req.downloadStatus = queueItem.trackedDownloadStatus || queueItem.status;
@@ -114,10 +112,9 @@ async function syncBookRequests(): Promise<void> {
         `Download sync: updated ${requests.length} book request(s) for Readarr server "${serverSettings.name}"`
       );
     } catch (e) {
-      logger.error(
-        `Download sync: failed to poll Readarr server "${serverSettings.name}" (id=${serverId})`,
-        { error: e }
-      );
+      logger.error(`Download sync: failed to poll Readarr server "${serverSettings.name}" (id=${serverId})`, {
+        error: e,
+      });
       // Continue with other servers
     }
   }
@@ -180,9 +177,7 @@ async function syncMusicRequests(): Promise<void> {
         const queueItem = queueByAlbumId.get(req.lidarrAlbumId);
         if (queueItem) {
           const progress =
-            queueItem.size > 0
-              ? Math.round(((queueItem.size - queueItem.sizeleft) / queueItem.size) * 100)
-              : 0;
+            queueItem.size > 0 ? Math.round(((queueItem.size - queueItem.sizeleft) / queueItem.size) * 100) : 0;
 
           req.downloadProgress = progress;
           req.downloadStatus = queueItem.trackedDownloadStatus || queueItem.status;
@@ -201,10 +196,9 @@ async function syncMusicRequests(): Promise<void> {
         `Download sync: updated ${requests.length} music request(s) for Lidarr server "${serverSettings.name}"`
       );
     } catch (e) {
-      logger.error(
-        `Download sync: failed to poll Lidarr server "${serverSettings.name}" (id=${serverId})`,
-        { error: e }
-      );
+      logger.error(`Download sync: failed to poll Lidarr server "${serverSettings.name}" (id=${serverId})`, {
+        error: e,
+      });
     }
   }
 }

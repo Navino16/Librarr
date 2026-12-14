@@ -1,11 +1,5 @@
 import { ISession } from 'connect-typeorm';
-import {
-  Entity,
-  PrimaryColumn,
-  Column,
-  Index,
-  DeleteDateColumn,
-} from 'typeorm';
+import { Entity, PrimaryColumn, Column, Index, DeleteDateColumn } from 'typeorm';
 
 @Entity()
 export class Session implements ISession {

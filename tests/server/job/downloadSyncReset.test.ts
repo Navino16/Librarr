@@ -55,9 +55,11 @@ describe('downloadSyncReset', () => {
     expect(staleBook.downloadStatus).toBeUndefined();
     expect(staleBook.downloadTimeLeft).toBeUndefined();
     expect(bookRepo.save).toHaveBeenCalledWith([staleBook]);
-    expect(vi.mocked(logger.info).mock.calls.some(
-      (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('1 book request(s)')
-    )).toBe(true);
+    expect(
+      vi
+        .mocked(logger.info)
+        .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('1 book request(s)'))
+    ).toBe(true);
   });
 
   it('resets stale music requests and saves', async () => {
@@ -79,9 +81,11 @@ describe('downloadSyncReset', () => {
     expect(staleMusic.downloadStatus).toBeUndefined();
     expect(staleMusic.downloadTimeLeft).toBeUndefined();
     expect(musicRepo.save).toHaveBeenCalledWith([staleMusic]);
-    expect(vi.mocked(logger.info).mock.calls.some(
-      (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('1 music request(s)')
-    )).toBe(true);
+    expect(
+      vi
+        .mocked(logger.info)
+        .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('1 music request(s)'))
+    ).toBe(true);
   });
 
   it('resets both book and music stale requests', async () => {
@@ -100,9 +104,11 @@ describe('downloadSyncReset', () => {
     expect(bookRepo.save).toHaveBeenCalled();
     expect(musicRepo.save).toHaveBeenCalled();
     // Should NOT log "no stale download data found"
-    expect(vi.mocked(logger.debug).mock.calls.some(
-      (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('no stale download data found')
-    )).toBe(false);
+    expect(
+      vi
+        .mocked(logger.debug)
+        .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('no stale download data found'))
+    ).toBe(false);
   });
 
   it('logs debug when no stale requests found', async () => {
@@ -115,9 +121,11 @@ describe('downloadSyncReset', () => {
 
     await downloadSyncReset();
 
-    expect(vi.mocked(logger.debug).mock.calls.some(
-      (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('no stale download data found')
-    )).toBe(true);
+    expect(
+      vi
+        .mocked(logger.debug)
+        .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('no stale download data found'))
+    ).toBe(true);
   });
 
   it('does not save when no stale requests found', async () => {
@@ -155,9 +163,11 @@ describe('downloadSyncReset', () => {
       expect(req.downloadTimeLeft).toBeUndefined();
     }
     expect(bookRepo.save).toHaveBeenCalledWith(staleBooks);
-    expect(vi.mocked(logger.info).mock.calls.some(
-      (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('3 book request(s)')
-    )).toBe(true);
+    expect(
+      vi
+        .mocked(logger.info)
+        .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('3 book request(s)'))
+    ).toBe(true);
   });
 
   it('passes correct where clause to find', async () => {

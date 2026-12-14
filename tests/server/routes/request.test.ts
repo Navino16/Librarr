@@ -386,11 +386,11 @@ describe('routes/request', () => {
 
     it('returns counts by status', async () => {
       mockBookRequestRepo.count
-        .mockResolvedValueOnce(3)   // pending
-        .mockResolvedValueOnce(5)   // approved
-        .mockResolvedValueOnce(1)   // declined
-        .mockResolvedValueOnce(10)  // completed
-        .mockResolvedValueOnce(2);  // failed
+        .mockResolvedValueOnce(3) // pending
+        .mockResolvedValueOnce(5) // approved
+        .mockResolvedValueOnce(1) // declined
+        .mockResolvedValueOnce(10) // completed
+        .mockResolvedValueOnce(2); // failed
 
       const res = mockRes();
       await handler(mockReq({ user: defaultUser() }), res);
@@ -503,10 +503,7 @@ describe('routes/request', () => {
       mockHasPermission.mockReturnValue(true);
 
       const res = mockRes();
-      await handler(
-        mockReq({ body: { format: 'ebook', hardcoverId: 'x'.repeat(101) }, user: defaultUser() }),
-        res
-      );
+      await handler(mockReq({ body: { format: 'ebook', hardcoverId: 'x'.repeat(101) }, user: defaultUser() }), res);
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({ error: 'hardcoverId must be a non-empty string (max 100 characters)' });
     });
@@ -521,7 +518,9 @@ describe('routes/request', () => {
       );
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith(
-        expect.objectContaining({ error: expect.stringContaining('requestedLanguage must be a valid BCP 47 language tag') })
+        expect.objectContaining({
+          error: expect.stringContaining('requestedLanguage must be a valid BCP 47 language tag'),
+        })
       );
     });
 
@@ -531,10 +530,7 @@ describe('routes/request', () => {
       mockResolveWork.mockResolvedValue(null); // metadata resolution fails
 
       const res = mockRes();
-      await handler(
-        mockReq({ body: { format: 'ebook', hardcoverId: 'hc-unknown' }, user: defaultUser() }),
-        res
-      );
+      await handler(mockReq({ body: { format: 'ebook', hardcoverId: 'hc-unknown' }, user: defaultUser() }), res);
       expect(res.status).toHaveBeenCalledWith(404);
       expect(res.json).toHaveBeenCalledWith({ error: 'Could not resolve work metadata for this ID' });
     });
@@ -551,10 +547,7 @@ describe('routes/request', () => {
       });
 
       const res = mockRes();
-      await handler(
-        mockReq({ body: { format: 'ebook', workId: 1 }, user: defaultUser() }),
-        res
-      );
+      await handler(mockReq({ body: { format: 'ebook', workId: 1 }, user: defaultUser() }), res);
       expect(res.status).toHaveBeenCalledWith(409);
       expect(res.json).toHaveBeenCalledWith({
         error: 'You already have a pending request for this work and format',
@@ -572,10 +565,7 @@ describe('routes/request', () => {
       });
 
       const res = mockRes();
-      await handler(
-        mockReq({ body: { format: 'ebook', workId: 1 }, user: defaultUser() }),
-        res
-      );
+      await handler(mockReq({ body: { format: 'ebook', workId: 1 }, user: defaultUser() }), res);
       expect(res.status).toHaveBeenCalledWith(409);
       expect(res.json).toHaveBeenCalledWith({
         error: 'This work is already requested or available in this format',
@@ -600,10 +590,7 @@ describe('routes/request', () => {
       mockBookRequestRepo.findOne.mockResolvedValue(reloadedRequest);
 
       const res = mockRes();
-      await handler(
-        mockReq({ body: { format: 'ebook', workId: 1 }, user: defaultUser() }),
-        res
-      );
+      await handler(mockReq({ body: { format: 'ebook', workId: 1 }, user: defaultUser() }), res);
 
       expect(res.status).toHaveBeenCalledWith(201);
       expect(res.json).toHaveBeenCalledWith(reloadedRequest);
@@ -617,7 +604,7 @@ describe('routes/request', () => {
       // First hasPermission: request permission -> true
       // After transaction: auto-approve check -> false
       mockHasPermission
-        .mockReturnValueOnce(true)  // request permission check
+        .mockReturnValueOnce(true) // request permission check
         .mockReturnValueOnce(false); // auto-approve check
 
       const savedRequest = { id: 11, status: 1, format: 'ebook', work: { id: 6 } };
@@ -631,10 +618,7 @@ describe('routes/request', () => {
       mockBookRequestRepo.findOne.mockResolvedValue(reloadedRequest);
 
       const res = mockRes();
-      await handler(
-        mockReq({ body: { format: 'ebook', workId: 1 }, user: defaultUser() }),
-        res
-      );
+      await handler(mockReq({ body: { format: 'ebook', workId: 1 }, user: defaultUser() }), res);
 
       expect(res.status).toHaveBeenCalledWith(201);
       expect(res.json).toHaveBeenCalledWith(reloadedRequest);
@@ -651,10 +635,7 @@ describe('routes/request', () => {
       mockTransaction.mockRejectedValue(unexpectedError);
 
       await expect(
-        handler(
-          mockReq({ body: { format: 'ebook', workId: 1 }, user: defaultUser() }),
-          mockRes()
-        )
+        handler(mockReq({ body: { format: 'ebook', workId: 1 }, user: defaultUser() }), mockRes())
       ).rejects.toThrow('Unexpected DB error');
     });
   });
@@ -720,7 +701,7 @@ describe('routes/request', () => {
       expect(res.json).toHaveBeenCalledWith({ error: 'Request not found' });
     });
 
-    it('403 when user cannot view others\' book request', async () => {
+    it("403 when user cannot view others' book request", async () => {
       const bookRequest = {
         id: 1,
         format: 'ebook',
@@ -739,7 +720,7 @@ describe('routes/request', () => {
       expect(res.json).toHaveBeenCalledWith({ error: 'Forbidden' });
     });
 
-    it('403 when user cannot view others\' music request', async () => {
+    it("403 when user cannot view others' music request", async () => {
       mockBookRequestRepo.findOne.mockResolvedValue(null); // no book request
       const musicRequest = {
         id: 2,
@@ -838,10 +819,7 @@ describe('routes/request', () => {
       mockHasPermission.mockReturnValue(false);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: '1' }, body: { status: 2 }, user: defaultUser() }),
-        res
-      );
+      await handler(mockReq({ params: { id: '1' }, body: { status: 2 }, user: defaultUser() }), res);
 
       expect(res.status).toHaveBeenCalledWith(403);
       expect(res.json).toHaveBeenCalledWith({ error: 'Forbidden — manage requests permission required' });
@@ -859,10 +837,7 @@ describe('routes/request', () => {
       mockHasPermission.mockReturnValue(false);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: '2' }, body: { status: 2 }, user: defaultUser() }),
-        res
-      );
+      await handler(mockReq({ params: { id: '2' }, body: { status: 2 }, user: defaultUser() }), res);
 
       expect(res.status).toHaveBeenCalledWith(403);
       expect(res.json).toHaveBeenCalledWith({ error: 'Forbidden — manage requests permission required' });
@@ -885,10 +860,7 @@ describe('routes/request', () => {
 
       const user = defaultUser({ id: 5 });
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: '1' }, body: { status: 2 }, user }),
-        res
-      );
+      await handler(mockReq({ params: { id: '1' }, body: { status: 2 }, user }), res);
 
       expect(bookRequest.status).toBe(2);
       expect(bookRequest.modifiedBy).toBe(user);
@@ -912,10 +884,7 @@ describe('routes/request', () => {
 
       const user = defaultUser({ id: 5 });
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: '2' }, body: { status: 2 }, user }),
-        res
-      );
+      await handler(mockReq({ params: { id: '2' }, body: { status: 2 }, user }), res);
 
       expect(musicRequest.status).toBe(2);
       expect(musicRequest.modifiedBy).toBe(user);
@@ -1001,15 +970,10 @@ describe('routes/request', () => {
       mockUpdateQb.getCount.mockResolvedValue(0); // no active requests left
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: '1' }, body: { status: 3 }, user: defaultUser() }),
-        res
-      );
+      await handler(mockReq({ params: { id: '1' }, body: { status: 3 }, user: defaultUser() }), res);
 
       // Work should be reset to UNKNOWN (1) since no active requests
-      expect(mockWorkRepo.save).toHaveBeenCalledWith(
-        expect.objectContaining({ id: 10, status: 1 })
-      );
+      expect(mockWorkRepo.save).toHaveBeenCalledWith(expect.objectContaining({ id: 10, status: 1 }));
     });
   });
 
@@ -1134,9 +1098,7 @@ describe('routes/request', () => {
       await handler(mockReq({ params: { id: '1' }, user: defaultUser({ id: 42 }) }), res);
 
       // Work should be reset to UNKNOWN
-      expect(mockWorkRepo.save).toHaveBeenCalledWith(
-        expect.objectContaining({ id: 10, status: 1 })
-      );
+      expect(mockWorkRepo.save).toHaveBeenCalledWith(expect.objectContaining({ id: 10, status: 1 }));
     });
 
     it('does not reset work status when active requests still exist', async () => {

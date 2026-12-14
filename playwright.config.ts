@@ -14,34 +14,36 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['junit', { outputFile: '.reports/junit-e2e.xml' }],
-    ['monocart-reporter', {
-      name: 'E2E Coverage Report',
-      outputFile: '.reports/monocart/index.html',
-      coverage: {
-        reports: ['v8', 'console-details'],
-        entryFilter: (entry: { url?: string }) => {
-          const url = entry.url || '';
-          // Keep only webpack-internal modules from our src/ (not node_modules)
-          return url.includes('webpack-internal://') && url.includes('/src/')
-            && !url.includes('node_modules');
-        },
-        sourcePath: (filePath: string) => {
-          // "webpack-internal:///(pages-dir-browser)/./src/pages/setup.tsx" → absolute src path
-          const match = filePath.match(/webpack-internal:\/\/[^/]*\/\.\/(src\/.+)/);
-          if (match) {
-            return path.resolve(__dirname, match[1]);
-          }
-          return filePath;
-        },
-        all: {
-          dir: ['./src/pages', './src/components'],
-          filter: {
-            '**/*.tsx': true,
-            '**/*.ts': true,
+    [
+      'monocart-reporter',
+      {
+        name: 'E2E Coverage Report',
+        outputFile: '.reports/monocart/index.html',
+        coverage: {
+          reports: ['v8', 'console-details'],
+          entryFilter: (entry: { url?: string }) => {
+            const url = entry.url || '';
+            // Keep only webpack-internal modules from our src/ (not node_modules)
+            return url.includes('webpack-internal://') && url.includes('/src/') && !url.includes('node_modules');
+          },
+          sourcePath: (filePath: string) => {
+            // "webpack-internal:///(pages-dir-browser)/./src/pages/setup.tsx" → absolute src path
+            const match = filePath.match(/webpack-internal:\/\/[^/]*\/\.\/(src\/.+)/);
+            if (match) {
+              return path.resolve(__dirname, match[1]);
+            }
+            return filePath;
+          },
+          all: {
+            dir: ['./src/pages', './src/components'],
+            filter: {
+              '**/*.tsx': true,
+              '**/*.ts': true,
+            },
           },
         },
       },
-    }],
+    ],
   ],
   outputDir: '.reports/test-results',
   use: {

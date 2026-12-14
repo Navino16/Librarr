@@ -74,7 +74,7 @@ describe('WebhookAgent — send()', () => {
         request: payload.request,
         issue: undefined,
       },
-      { headers: { 'Content-Type': 'application/json' }, timeout: 10000 },
+      { headers: { 'Content-Type': 'application/json' }, timeout: 10000 }
     );
   });
 
@@ -105,7 +105,7 @@ describe('WebhookAgent — test()', () => {
     expect(mockedAxiosPost).toHaveBeenCalledWith(
       'https://hook.example.com',
       expect.objectContaining({ notification_type: 1024, subject: 'Librarr Test Notification' }),
-      expect.any(Object),
+      expect.any(Object)
     );
   });
 });

@@ -1,11 +1,4 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  CreateDateColumn,
-  OneToMany,
-  Index,
-} from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, OneToMany, Index } from 'typeorm';
 import { WorkAuthor } from './WorkAuthor';
 
 @Entity()
@@ -29,7 +22,10 @@ export class Author {
   @Column({ nullable: true })
   sourceUrl?: string;
 
-  @OneToMany(() => WorkAuthor, (workAuthor) => workAuthor.author)
+  @OneToMany(
+    () => WorkAuthor,
+    (workAuthor) => workAuthor.author
+  )
   works: WorkAuthor[];
 
   @CreateDateColumn()

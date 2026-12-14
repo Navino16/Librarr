@@ -147,7 +147,8 @@ export function runJob(jobId: string): boolean {
   const start = Date.now();
   logger.info(`Manual job ${jobId} started`);
 
-  def.fn()
+  def
+    .fn()
     .then(() => {
       const duration = ((Date.now() - start) / 1000).toFixed(1);
       logger.info(`Manual job ${jobId} completed in ${duration}s`);

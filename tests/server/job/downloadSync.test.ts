@@ -32,11 +32,15 @@ vi.mock('@server/lib/serverUrl', () => ({
 }));
 
 vi.mock('@server/api/servarr/readarr', () => ({
-  default: vi.fn().mockImplementation(function () { return { getQueue: mockGetQueue }; }),
+  default: vi.fn().mockImplementation(function () {
+    return { getQueue: mockGetQueue };
+  }),
 }));
 
 vi.mock('@server/api/servarr/lidarr', () => ({
-  default: vi.fn().mockImplementation(function () { return { getQueue: mockLidarrGetQueue }; }),
+  default: vi.fn().mockImplementation(function () {
+    return { getQueue: mockLidarrGetQueue };
+  }),
 }));
 
 import dataSource from '@server/datasource';
@@ -71,9 +75,11 @@ describe('downloadSync', () => {
 
       await downloadSync();
 
-      expect(vi.mocked(logger.debug).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('no active book requests')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.debug)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('no active book requests'))
+      ).toBe(true);
     });
 
     it('groups requests by readarrServerId and polls each server', async () => {
@@ -199,9 +205,7 @@ describe('downloadSync', () => {
         lidarr: [],
       } as any);
 
-      mockGetQueue.mockResolvedValue([
-        { bookId: 42, size: 0, sizeleft: 0, status: 'queued' },
-      ]);
+      mockGetQueue.mockResolvedValue([{ bookId: 42, size: 0, sizeleft: 0, status: 'queued' }]);
 
       await downloadSync();
 
@@ -280,9 +284,11 @@ describe('downloadSync', () => {
 
       await downloadSync();
 
-      expect(vi.mocked(logger.warn).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('999 not found in settings')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.warn)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('999 not found in settings'))
+      ).toBe(true);
     });
 
     it('catches API error and continues with other servers', async () => {
@@ -303,15 +309,17 @@ describe('downloadSync', () => {
         lidarr: [],
       } as any);
 
-      mockGetQueue
-        .mockRejectedValueOnce(new Error('network'))
-        .mockResolvedValueOnce([]);
+      mockGetQueue.mockRejectedValueOnce(new Error('network')).mockResolvedValueOnce([]);
 
       await downloadSync();
 
-      expect(vi.mocked(logger.error).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('failed to poll Readarr server "Fail"')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.error)
+          .mock.calls.some(
+            (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('failed to poll Readarr server "Fail"')
+          )
+      ).toBe(true);
 
       // Second server still processed
       expect(bookRepo.save).toHaveBeenCalledTimes(1);
@@ -357,9 +365,11 @@ describe('downloadSync', () => {
 
       await downloadSync();
 
-      expect(vi.mocked(logger.debug).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('no active music requests')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.debug)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('no active music requests'))
+      ).toBe(true);
     });
 
     it('calculates progress for music requests', async () => {
@@ -445,9 +455,11 @@ describe('downloadSync', () => {
 
       await downloadSync();
 
-      expect(vi.mocked(logger.warn).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Lidarr server 999 not found')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.warn)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Lidarr server 999 not found'))
+      ).toBe(true);
     });
 
     it('catches lidarr API error and logs', async () => {
@@ -468,9 +480,13 @@ describe('downloadSync', () => {
 
       await downloadSync();
 
-      expect(vi.mocked(logger.error).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('failed to poll Lidarr server "LidarrFail"')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.error)
+          .mock.calls.some(
+            (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('failed to poll Lidarr server "LidarrFail"')
+          )
+      ).toBe(true);
     });
   });
 });

@@ -73,10 +73,7 @@ function volumeToWorkMetadata(volume: GBVolume): WorkMetadata {
  *
  * No API key is required for the public endpoints used here.
  */
-export class GoogleBooksProvider
-  extends ExternalApi
-  implements MetadataProvider
-{
+export class GoogleBooksProvider extends ExternalApi implements MetadataProvider {
   readonly source: MetadataSource = 'googlebooks';
 
   constructor() {
@@ -89,10 +86,7 @@ export class GoogleBooksProvider
   // Search
   // -----------------------------------------------------------------------
 
-  async searchByText(
-    query: string,
-    locale?: string
-  ): Promise<WorkMetadata[] | null> {
+  async searchByText(query: string, locale?: string): Promise<WorkMetadata[] | null> {
     try {
       const params: Record<string, string> = {
         q: query,
@@ -115,10 +109,7 @@ export class GoogleBooksProvider
     }
   }
 
-  async searchByIsbn(
-    isbn: string,
-    locale?: string
-  ): Promise<WorkMetadata[] | null> {
+  async searchByIsbn(isbn: string, locale?: string): Promise<WorkMetadata[] | null> {
     try {
       const params: Record<string, string> = {
         q: `isbn:${isbn}`,
@@ -145,17 +136,11 @@ export class GoogleBooksProvider
   // Work metadata — not supported by Google Books
   // -----------------------------------------------------------------------
 
-  async getWork(
-    _id: string,
-    _locale?: string
-  ): Promise<WorkMetadata | null> {
+  async getWork(_id: string, _locale?: string): Promise<WorkMetadata | null> {
     return null;
   }
 
-  async getDescription(
-    _id: string,
-    _locale?: string
-  ): Promise<string | null> {
+  async getDescription(_id: string, _locale?: string): Promise<string | null> {
     return null;
   }
 

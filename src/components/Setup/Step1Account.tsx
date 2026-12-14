@@ -95,9 +95,7 @@ export const Step1Account: React.FC<Step1AccountProps> = ({
           id="setup-confirm-password"
           type="password"
           value={formData.confirmPassword}
-          onChange={(e) =>
-            setFormData({ ...formData, confirmPassword: e.target.value })
-          }
+          onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
           className="input-field"
           placeholder={t('repeatPassword')}
           autoComplete="new-password"

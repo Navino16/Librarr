@@ -4,12 +4,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 // Hoisted mocks
 // ---------------------------------------------------------------------------
 
-const {
-  mockGetLibraries,
-  mockGetLibraryItems,
-  mockGetCoverUrl,
-  mockGetItemUrl,
-} = vi.hoisted(() => ({
+const { mockGetLibraries, mockGetLibraryItems, mockGetCoverUrl, mockGetItemUrl } = vi.hoisted(() => ({
   mockGetLibraries: vi.fn(),
   mockGetLibraryItems: vi.fn(),
   mockGetCoverUrl: vi.fn(),
@@ -199,9 +194,7 @@ function makeAbsItem(overrides: Record<string, any> = {}): any {
   };
 }
 
-function makeLibrary(
-  overrides: Record<string, any> = {}
-): { id: string; name: string; mediaType: string } {
+function makeLibrary(overrides: Record<string, any> = {}): { id: string; name: string; mediaType: string } {
   return {
     id: 'lib-1',
     name: 'Books',
@@ -241,18 +234,14 @@ describe('availabilitySync', () => {
       makeSettings({ hostname: '', apiKey: 'key' });
       setupRepos();
       await availabilitySync();
-      expect(logger.debug).toHaveBeenCalledWith(
-        'Availability sync: Audiobookshelf not configured, skipping'
-      );
+      expect(logger.debug).toHaveBeenCalledWith('Availability sync: Audiobookshelf not configured, skipping');
     });
 
     it('should skip when Audiobookshelf is not configured (no apiKey)', async () => {
       makeSettings({ hostname: 'abs.local', apiKey: '' });
       setupRepos();
       await availabilitySync();
-      expect(logger.debug).toHaveBeenCalledWith(
-        'Availability sync: Audiobookshelf not configured, skipping'
-      );
+      expect(logger.debug).toHaveBeenCalledWith('Availability sync: Audiobookshelf not configured, skipping');
     });
 
     it('should log error and continue when syncAudiobookshelf throws', async () => {
@@ -278,17 +267,13 @@ describe('availabilitySync', () => {
       setupRepos();
       mockGetLibraries.mockResolvedValue([]);
       await availabilitySync();
-      expect(logger.warn).toHaveBeenCalledWith(
-        'Availability sync: no libraries found in Audiobookshelf'
-      );
+      expect(logger.warn).toHaveBeenCalledWith('Availability sync: no libraries found in Audiobookshelf');
     });
 
     it('should skip non-book libraries', async () => {
       makeSettings();
       setupRepos();
-      mockGetLibraries.mockResolvedValue([
-        makeLibrary({ id: 'lib-podcast', name: 'Podcasts', mediaType: 'podcast' }),
-      ]);
+      mockGetLibraries.mockResolvedValue([makeLibrary({ id: 'lib-podcast', name: 'Podcasts', mediaType: 'podcast' })]);
       await availabilitySync();
       expect(logger.debug).toHaveBeenCalledWith(
         'Availability sync: skipping non-book library',
@@ -346,9 +331,7 @@ describe('availabilitySync', () => {
         createdAt: new Date(Date.now() - 10000),
       };
       repos.Edition.findOne.mockResolvedValue(null);
-      mockSearch.mockResolvedValue([
-        { hardcoverId: 'hc-1', title: 'Test Book' },
-      ]);
+      mockSearch.mockResolvedValue([{ hardcoverId: 'hc-1', title: 'Test Book' }]);
       repos.Work.findOne.mockResolvedValue(work);
 
       // upsertAvailability: no existing
@@ -516,9 +499,7 @@ describe('availabilitySync', () => {
       await availabilitySync();
 
       // The search query should contain the combined title
-      expect(mockSearch).toHaveBeenCalledWith(
-        expect.stringContaining('Main Title: The Subtitle')
-      );
+      expect(mockSearch).toHaveBeenCalledWith(expect.stringContaining('Main Title: The Subtitle'));
     });
   });
 
@@ -549,10 +530,7 @@ describe('availabilitySync', () => {
 
       await availabilitySync();
 
-      expect(logger.debug).toHaveBeenCalledWith(
-        'Availability sync: matched Work via ISBN edition',
-        expect.any(Object)
-      );
+      expect(logger.debug).toHaveBeenCalledWith('Availability sync: matched Work via ISBN edition', expect.any(Object));
     });
 
     it('should match via ASIN edition when ISBN has no match', async () => {
@@ -587,10 +565,7 @@ describe('availabilitySync', () => {
 
       await availabilitySync();
 
-      expect(logger.debug).toHaveBeenCalledWith(
-        'Availability sync: matched Work via ASIN edition',
-        expect.any(Object)
-      );
+      expect(logger.debug).toHaveBeenCalledWith('Availability sync: matched Work via ASIN edition', expect.any(Object));
     });
 
     it('should match via Hardcover search and existing work', async () => {
@@ -628,10 +603,7 @@ describe('availabilitySync', () => {
 
       await availabilitySync();
 
-      expect(logger.debug).toHaveBeenCalledWith(
-        'Availability sync: matched Work via Hardcover ID',
-        expect.any(Object)
-      );
+      expect(logger.debug).toHaveBeenCalledWith('Availability sync: matched Work via Hardcover ID', expect.any(Object));
     });
 
     it('should create new Work when Hardcover search finds new match', async () => {
@@ -663,13 +635,9 @@ describe('availabilitySync', () => {
         },
       ]);
       repos.Work.findOne.mockResolvedValue(null); // No existing work
-      repos.Work.save.mockImplementation((data: any) =>
-        Promise.resolve({ ...data, id: 99, createdAt: new Date() })
-      );
+      repos.Work.save.mockImplementation((data: any) => Promise.resolve({ ...data, id: 99, createdAt: new Date() }));
       repos.Author.findOne.mockResolvedValue(null);
-      repos.Author.save.mockImplementation((data: any) =>
-        Promise.resolve({ ...data, id: 50 })
-      );
+      repos.Author.save.mockImplementation((data: any) => Promise.resolve({ ...data, id: 50 }));
       repos.WorkAuthor.findOne.mockResolvedValue(null);
       repos.WorkAvailability.findOne.mockResolvedValue(null);
 
@@ -681,10 +649,7 @@ describe('availabilitySync', () => {
           metadataSource: 'hardcover',
         })
       );
-      expect(logger.info).toHaveBeenCalledWith(
-        'Availability sync: created Work from Hardcover',
-        expect.any(Object)
-      );
+      expect(logger.info).toHaveBeenCalledWith('Availability sync: created Work from Hardcover', expect.any(Object));
     });
 
     it('should upsert unmatched when no Hardcover match', async () => {
@@ -945,9 +910,7 @@ describe('availabilitySync', () => {
       repos.BookRequest.find.mockResolvedValue([]);
 
       // For updateWorkAvailabilityFlags: only ebook
-      repos.WorkAvailability.find.mockResolvedValue([
-        { format: 'ebook', source: 'audiobookshelf' },
-      ]);
+      repos.WorkAvailability.find.mockResolvedValue([{ format: 'ebook', source: 'audiobookshelf' }]);
 
       await availabilitySync();
 
@@ -998,9 +961,7 @@ describe('availabilitySync', () => {
     it('should fill missing description from ABS metadata', async () => {
       makeSettings();
       const repos = setupRepos();
-      repos.WorkAvailability.find.mockResolvedValue([
-        { format: 'ebook', source: 'audiobookshelf' },
-      ]);
+      repos.WorkAvailability.find.mockResolvedValue([{ format: 'ebook', source: 'audiobookshelf' }]);
 
       const work = {
         id: 1,
@@ -1030,9 +991,7 @@ describe('availabilitySync', () => {
     it('should not save when no fields are missing', async () => {
       makeSettings();
       const repos = setupRepos();
-      repos.WorkAvailability.find.mockResolvedValue([
-        { format: 'ebook', source: 'audiobookshelf' },
-      ]);
+      repos.WorkAvailability.find.mockResolvedValue([{ format: 'ebook', source: 'audiobookshelf' }]);
 
       const work = {
         id: 1,
@@ -1089,15 +1048,16 @@ describe('availabilitySync', () => {
       ];
 
       // First call is for the stale availability query
-      repos.WorkAvailability.find.mockResolvedValueOnce(
-        [] // for selectFields (sourceItemId) in duplicate detection
-      ).mockResolvedValueOnce(
-        staleAvail // for removeStaleAvailability
-      ).mockResolvedValue([]); // for updateWorkAvailabilityFlags
+      repos.WorkAvailability.find
+        .mockResolvedValueOnce(
+          [] // for selectFields (sourceItemId) in duplicate detection
+        )
+        .mockResolvedValueOnce(
+          staleAvail // for removeStaleAvailability
+        )
+        .mockResolvedValue([]); // for updateWorkAvailabilityFlags
 
-      repos.Work.find.mockResolvedValue([
-        { id: 50, status: 5, ebookAvailable: true, audiobookAvailable: false },
-      ]);
+      repos.Work.find.mockResolvedValue([{ id: 50, status: 5, ebookAvailable: true, audiobookAvailable: false }]);
 
       await availabilitySync();
 
@@ -1188,18 +1148,16 @@ describe('availabilitySync', () => {
       mockGetLibraryItems.mockResolvedValue([item1, item2]);
 
       // First item throws, second succeeds
-      repos.Edition.findOne
-        .mockRejectedValueOnce(new Error('DB error'))
-        .mockResolvedValueOnce({
-          work: {
-            id: 1,
-            title: 'Test',
-            status: 1,
-            ebookAvailable: false,
-            audiobookAvailable: false,
-            createdAt: new Date(Date.now() - 10000),
-          },
-        });
+      repos.Edition.findOne.mockRejectedValueOnce(new Error('DB error')).mockResolvedValueOnce({
+        work: {
+          id: 1,
+          title: 'Test',
+          status: 1,
+          ebookAvailable: false,
+          audiobookAvailable: false,
+          createdAt: new Date(Date.now() - 10000),
+        },
+      });
 
       repos.WorkAvailability.findOne.mockResolvedValue(null);
       repos.BookRequest.find.mockResolvedValue([]);
@@ -1223,9 +1181,7 @@ describe('availabilitySync', () => {
     it('should mark matched edition and delete unmatched ones', async () => {
       makeSettings();
       const repos = setupRepos();
-      repos.WorkAvailability.find.mockResolvedValue([
-        { format: 'ebook', source: 'audiobookshelf' },
-      ]);
+      repos.WorkAvailability.find.mockResolvedValue([{ format: 'ebook', source: 'audiobookshelf' }]);
 
       const work = {
         id: 1,
@@ -1267,9 +1223,7 @@ describe('availabilitySync', () => {
     it('should find existing author by hardcoverId and link', async () => {
       makeSettings();
       const repos = setupRepos();
-      repos.WorkAvailability.find.mockResolvedValue([
-        { format: 'ebook', source: 'audiobookshelf' },
-      ]);
+      repos.WorkAvailability.find.mockResolvedValue([{ format: 'ebook', source: 'audiobookshelf' }]);
 
       const existingAuthor = { id: 10, hardcoverId: 'hc-author-1', name: 'Author One' };
 
@@ -1295,9 +1249,7 @@ describe('availabilitySync', () => {
         },
       ]);
       repos.Work.findOne.mockResolvedValue(null);
-      repos.Work.save.mockImplementation((data: any) =>
-        Promise.resolve({ ...data, id: 99, createdAt: new Date() })
-      );
+      repos.Work.save.mockImplementation((data: any) => Promise.resolve({ ...data, id: 99, createdAt: new Date() }));
       repos.Author.findOne.mockResolvedValue(existingAuthor);
       repos.WorkAuthor.findOne.mockResolvedValue(null);
       repos.WorkAvailability.findOne.mockResolvedValue(null);
@@ -1314,9 +1266,7 @@ describe('availabilitySync', () => {
     it('should create new author when not found by hardcoverId', async () => {
       makeSettings();
       const repos = setupRepos();
-      repos.WorkAvailability.find.mockResolvedValue([
-        { format: 'ebook', source: 'audiobookshelf' },
-      ]);
+      repos.WorkAvailability.find.mockResolvedValue([{ format: 'ebook', source: 'audiobookshelf' }]);
 
       const item = makeAbsItem({
         media: {
@@ -1340,13 +1290,9 @@ describe('availabilitySync', () => {
         },
       ]);
       repos.Work.findOne.mockResolvedValue(null);
-      repos.Work.save.mockImplementation((data: any) =>
-        Promise.resolve({ ...data, id: 100, createdAt: new Date() })
-      );
+      repos.Work.save.mockImplementation((data: any) => Promise.resolve({ ...data, id: 100, createdAt: new Date() }));
       repos.Author.findOne.mockResolvedValue(null);
-      repos.Author.save.mockImplementation((data: any) =>
-        Promise.resolve({ ...data, id: 60 })
-      );
+      repos.Author.save.mockImplementation((data: any) => Promise.resolve({ ...data, id: 60 }));
       repos.WorkAuthor.findOne.mockResolvedValue(null);
       repos.WorkAvailability.findOne.mockResolvedValue(null);
       repos.BookRequest.find.mockResolvedValue([]);
@@ -1361,9 +1307,7 @@ describe('availabilitySync', () => {
     it('should not create duplicate WorkAuthor link', async () => {
       makeSettings();
       const repos = setupRepos();
-      repos.WorkAvailability.find.mockResolvedValue([
-        { format: 'ebook', source: 'audiobookshelf' },
-      ]);
+      repos.WorkAvailability.find.mockResolvedValue([{ format: 'ebook', source: 'audiobookshelf' }]);
 
       const existingAuthor = { id: 10, hardcoverId: 'hc-author-1', name: 'Author One' };
       const existingLink = { id: 1, work: { id: 99 }, author: { id: 10 } };
@@ -1390,9 +1334,7 @@ describe('availabilitySync', () => {
         },
       ]);
       repos.Work.findOne.mockResolvedValue(null);
-      repos.Work.save.mockImplementation((data: any) =>
-        Promise.resolve({ ...data, id: 99, createdAt: new Date() })
-      );
+      repos.Work.save.mockImplementation((data: any) => Promise.resolve({ ...data, id: 99, createdAt: new Date() }));
       repos.Author.findOne.mockResolvedValue(existingAuthor);
       repos.WorkAuthor.findOne.mockResolvedValue(existingLink); // Already linked
       repos.WorkAvailability.findOne.mockResolvedValue(null);
@@ -1490,9 +1432,7 @@ describe('availabilitySync', () => {
     it('should delete unmatched item when work is found', async () => {
       makeSettings();
       const repos = setupRepos();
-      repos.WorkAvailability.find.mockResolvedValue([
-        { format: 'ebook', source: 'audiobookshelf' },
-      ]);
+      repos.WorkAvailability.find.mockResolvedValue([{ format: 'ebook', source: 'audiobookshelf' }]);
 
       const work = {
         id: 1,
@@ -1533,10 +1473,7 @@ describe('availabilitySync', () => {
 
       await availabilitySync({ fullScan: true });
 
-      expect(logger.info).toHaveBeenCalledWith(
-        expect.stringContaining('full sync'),
-        expect.any(Object)
-      );
+      expect(logger.info).toHaveBeenCalledWith(expect.stringContaining('full sync'), expect.any(Object));
     });
 
     it('should log incremental scan type when fullScan=false', async () => {
@@ -1549,10 +1486,7 @@ describe('availabilitySync', () => {
 
       await availabilitySync({ fullScan: false });
 
-      expect(logger.info).toHaveBeenCalledWith(
-        expect.stringContaining('incremental sync'),
-        expect.any(Object)
-      );
+      expect(logger.info).toHaveBeenCalledWith(expect.stringContaining('incremental sync'), expect.any(Object));
     });
   });
 

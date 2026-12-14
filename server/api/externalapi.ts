@@ -5,16 +5,10 @@ interface ExternalApiOptions {
   baseUrl: string;
   headers?: Record<string, string>;
   rateLimit?: number; // minimum ms between requests
-  retries?: number;   // max retry attempts for transient errors (default 2)
+  retries?: number; // max retry attempts for transient errors (default 2)
 }
 
-const RETRYABLE_CODES = new Set([
-  'ECONNRESET',
-  'ECONNREFUSED',
-  'ETIMEDOUT',
-  'ENOTFOUND',
-  'EAI_AGAIN',
-]);
+const RETRYABLE_CODES = new Set(['ECONNRESET', 'ECONNREFUSED', 'ETIMEDOUT', 'ENOTFOUND', 'EAI_AGAIN']);
 
 function isRetryable(error: unknown): boolean {
   if (!axios.isAxiosError(error)) return false;
@@ -43,7 +37,7 @@ export default class ExternalApi {
     this.axios = axios.create({
       baseURL: options.baseUrl,
       headers: {
-        'Accept': 'application/json',
+        Accept: 'application/json',
         ...options.headers,
       },
       timeout: 15000,
@@ -82,10 +76,7 @@ export default class ExternalApi {
     throw lastError;
   }
 
-  protected async get<T>(
-    path: string,
-    config?: AxiosRequestConfig
-  ): Promise<T> {
+  protected async get<T>(path: string, config?: AxiosRequestConfig): Promise<T> {
     return this.withRetry(async () => {
       await this.rateLimit();
       const response = await this.axios.get<T>(path, config);
@@ -93,11 +84,7 @@ export default class ExternalApi {
     });
   }
 
-  protected async post<T>(
-    path: string,
-    data?: unknown,
-    config?: AxiosRequestConfig
-  ): Promise<T> {
+  protected async post<T>(path: string, data?: unknown, config?: AxiosRequestConfig): Promise<T> {
     return this.withRetry(async () => {
       await this.rateLimit();
       const response = await this.axios.post<T>(path, data, config);

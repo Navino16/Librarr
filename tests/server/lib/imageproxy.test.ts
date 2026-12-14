@@ -63,10 +63,7 @@ describe('handleImageProxy — domain validation', () => {
     const res = mockRes();
     // evil.com.covers.openlibrary.org is allowed (it ends with .covers.openlibrary.org)
     // but evil-covers.openlibrary.org.evil.com is NOT
-    await handleImageProxy(
-      mockReq({ url: 'https://covers.openlibrary.org.evil.com/image.jpg' }),
-      res
-    );
+    await handleImageProxy(mockReq({ url: 'https://covers.openlibrary.org.evil.com/image.jpg' }), res);
     expect(res.status).toHaveBeenCalledWith(403);
   });
 
@@ -101,10 +98,7 @@ describe('handleImageProxy — domain validation', () => {
       headers: { 'content-type': 'image/png' },
     });
     const res = mockRes();
-    await handleImageProxy(
-      mockReq({ url: 'https://sub.media-amazon.com/image.jpg' }),
-      res
-    );
+    await handleImageProxy(mockReq({ url: 'https://sub.media-amazon.com/image.jpg' }), res);
     expect(res.status).not.toHaveBeenCalledWith(403);
   });
 });
@@ -118,10 +112,7 @@ describe('handleImageProxy — caching and fetch', () => {
     });
 
     const res = mockRes();
-    await handleImageProxy(
-      mockReq({ url: 'https://covers.openlibrary.org/b/id/123-L.jpg' }),
-      res
-    );
+    await handleImageProxy(mockReq({ url: 'https://covers.openlibrary.org/b/id/123-L.jpg' }), res);
 
     expect(mockedAxiosGet).toHaveBeenCalledWith(
       'https://covers.openlibrary.org/b/id/123-L.jpg',
@@ -160,10 +151,7 @@ describe('handleImageProxy — caching and fetch', () => {
     });
 
     const res = mockRes();
-    await handleImageProxy(
-      mockReq({ url: 'https://covers.openlibrary.org/b/id/charset-test.jpg' }),
-      res
-    );
+    await handleImageProxy(mockReq({ url: 'https://covers.openlibrary.org/b/id/charset-test.jpg' }), res);
 
     expect(res.set).toHaveBeenCalledWith('Content-Type', 'image/jpeg');
   });
@@ -175,10 +163,7 @@ describe('handleImageProxy — caching and fetch', () => {
     });
 
     const res = mockRes();
-    await handleImageProxy(
-      mockReq({ url: 'https://covers.openlibrary.org/b/id/no-content-type.jpg' }),
-      res
-    );
+    await handleImageProxy(mockReq({ url: 'https://covers.openlibrary.org/b/id/no-content-type.jpg' }), res);
 
     expect(res.set).toHaveBeenCalledWith('Content-Type', 'image/jpeg');
     expect(res.send).toHaveBeenCalled();
@@ -193,10 +178,7 @@ describe('handleImageProxy — error handling', () => {
     });
 
     const res = mockRes();
-    await handleImageProxy(
-      mockReq({ url: 'https://covers.openlibrary.org/b/id/html-test.jpg' }),
-      res
-    );
+    await handleImageProxy(mockReq({ url: 'https://covers.openlibrary.org/b/id/html-test.jpg' }), res);
 
     expect(res.status).toHaveBeenCalledWith(502);
     expect(res.json).toHaveBeenCalledWith({ error: 'Non-image content type' });
@@ -206,10 +188,7 @@ describe('handleImageProxy — error handling', () => {
     mockedAxiosGet.mockRejectedValue(new Error('ECONNREFUSED'));
 
     const res = mockRes();
-    await handleImageProxy(
-      mockReq({ url: 'https://covers.openlibrary.org/b/id/network-error.jpg' }),
-      res
-    );
+    await handleImageProxy(mockReq({ url: 'https://covers.openlibrary.org/b/id/network-error.jpg' }), res);
 
     expect(res.status).toHaveBeenCalledWith(502);
     expect(res.json).toHaveBeenCalledWith({ error: 'Failed to fetch image' });
