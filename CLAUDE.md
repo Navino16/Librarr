@@ -12,7 +12,8 @@ npm run build            # Build server (tsc) + Next.js
 npm run build:server     # TypeScript compilation only
 npm run build:next       # Next.js build only
 npm start                # Production: node dist/server/index.js
-npm run lint             # ESLint
+npm run lint             # Biome (lint + format check)
+npm run lint:fix         # Biome, apply safe fixes and formatting
 npm run typecheck        # TypeScript type-check (no emit)
 npm run migration:generate  # TypeORM migration generation
 npm run migration:run       # Run pending migrations
@@ -131,7 +132,7 @@ Full-stack TypeScript app: **Express 5 backend** (port 5055) + **Next.js 16 / Re
 ## Code Style
 
 - All code and comments in English
-- ESLint: unused vars warning (allow `_` prefix), `@typescript-eslint/no-explicit-any` warning
+- Biome (`biome.json`): lint + format (single quotes, 120 columns). `noExplicitAny` warning; `useImportType` off because TypeORM relies on `emitDecoratorMetadata`
 - Next.js image domains whitelisted in `next.config.js` (openlibrary, google books, hardcover, spotify, etc.)
 
 ## Environment Variables

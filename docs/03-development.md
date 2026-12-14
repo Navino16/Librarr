@@ -18,7 +18,8 @@ docker compose -f docker-compose.dev.yml up
 ## Useful commands
 
 ```bash
-npm run lint             # ESLint
+npm run lint             # Biome (lint + format check)
+npm run lint:fix         # Biome, apply safe fixes and formatting
 npm run typecheck        # TypeScript type-check
 npm run test             # Unit tests (Vitest)
 npm run test:e2e         # E2E tests (Playwright)

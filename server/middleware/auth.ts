@@ -74,7 +74,8 @@ export function authOrSetup(permission: Permission) {
   return (req: Request, res: Response, next: NextFunction): void => {
     const settings = Settings.getInstance();
     if (!settings.main.initialized) {
-      return next();
+      next();
+      return;
     }
     isAuthenticated(req, res, () => {
       requirePermission(permission)(req, res, next);

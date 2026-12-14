@@ -26,7 +26,7 @@ function ErrorFallback({
 }) {
   let t: ReturnType<typeof useTranslations> | null = null;
   try {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
+    // biome-ignore lint/correctness/useHookAtTopLevel: IntlProvider may be missing, see catch below
     t = useTranslations('errors');
   } catch {
     // IntlProvider may not be available if ErrorBoundary wraps it

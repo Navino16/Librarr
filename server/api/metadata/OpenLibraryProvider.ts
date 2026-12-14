@@ -424,7 +424,7 @@ export class OpenLibraryProvider
    * Check whether an error is a 404 Not Found response.
    */
   private isNotFound(error: unknown): boolean {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // biome-ignore lint/suspicious/noExplicitAny: axios error shape is not typed here
     const status = (error as any)?.response?.status;
     return status === 404;
   }

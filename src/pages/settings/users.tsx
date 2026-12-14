@@ -69,11 +69,11 @@ export default function UsersSettingsPage() {
     );
     if (allEnabled) {
       let next = formPermissions;
-      entries.forEach(({ value }) => (next = next & ~value));
+      for (const { value } of entries) next &= ~value;
       setFormPermissions(next);
     } else {
       let next = formPermissions;
-      entries.forEach(({ value }) => (next = next | value));
+      for (const { value } of entries) next |= value;
       setFormPermissions(next);
     }
   };
@@ -475,6 +475,7 @@ function RoleEditor({
           value={formName}
           onChange={(e) => onNameChange(e.target.value)}
           placeholder={t('roleName')}
+          // biome-ignore lint/a11y/noAutofocus: the role name is the only field of this inline form
           autoFocus
         />
       </div>

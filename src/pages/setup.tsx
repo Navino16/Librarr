@@ -315,6 +315,7 @@ export default function SetupPage() {
                 <div key={s.id} className="flex items-center gap-2 md:gap-3">
                   <div className="flex flex-col items-center gap-1.5">
                     <div
+                      role="img"
                       aria-current={isActive ? 'step' : undefined}
                       aria-label={t(s.labelKey)}
                       className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${

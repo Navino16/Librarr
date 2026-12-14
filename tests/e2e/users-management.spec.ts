@@ -35,7 +35,7 @@ test.describe('Users Management - Admin', () => {
 
     // Bypass HTML5 validation on the dialog's form
     await page.evaluate(() => {
-      document.querySelectorAll('form').forEach((f) => f.setAttribute('novalidate', ''));
+      for (const f of document.querySelectorAll('form')) f.setAttribute('novalidate', '');
     });
 
     // Submit

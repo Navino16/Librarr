@@ -319,7 +319,7 @@ export class MetadataResolver {
       // Check if ANY of this edition's keys were already seen
       const isDuplicate = keys.some((key) => seen.has(key));
       if (!isDuplicate) {
-        keys.forEach((key) => seen.add(key));
+        for (const key of keys) seen.add(key);
         result.push(edition);
       }
     }
