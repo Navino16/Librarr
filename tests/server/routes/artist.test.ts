@@ -130,7 +130,10 @@ describe('routes/artist', () => {
     });
 
     it('returns { results: [...] } shape', async () => {
-      const enriched = [{ id: '1', title: 'A' }, { id: '2', title: 'B' }];
+      const enriched = [
+        { id: '1', title: 'A' },
+        { id: '2', title: 'B' },
+      ];
       mockGetArtistAlbums.mockResolvedValue([]);
       mockEnrichWithMedia.mockResolvedValue(enriched);
 

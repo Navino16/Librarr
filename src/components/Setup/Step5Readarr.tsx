@@ -104,9 +104,7 @@ export const Step5Readarr: React.FC<Step5ReadarrProps> = ({
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                {ts('serverName')}
-              </label>
+              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{ts('serverName')}</label>
               <input
                 type="text"
                 className="input-field"
@@ -122,9 +120,7 @@ export const Step5Readarr: React.FC<Step5ReadarrProps> = ({
               onChange={(v) => setForm({ ...form, hostname: v })}
             />
             <div>
-              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                {ts('port')}
-              </label>
+              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{ts('port')}</label>
               <input
                 type="number"
                 className="input-field"
@@ -133,9 +129,7 @@ export const Step5Readarr: React.FC<Step5ReadarrProps> = ({
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                {ts('apiKey')}
-              </label>
+              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{ts('apiKey')}</label>
               <input
                 type="text"
                 className="input-field"
@@ -145,9 +139,7 @@ export const Step5Readarr: React.FC<Step5ReadarrProps> = ({
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                {ts('rootFolder')}
-              </label>
+              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{ts('rootFolder')}</label>
               <input
                 type="text"
                 className="input-field"
@@ -157,9 +149,7 @@ export const Step5Readarr: React.FC<Step5ReadarrProps> = ({
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                {ts('contentType')}
-              </label>
+              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{ts('contentType')}</label>
               <div className="flex gap-4">
                 <label className="flex items-center gap-2 p-3 rounded-lg hover:bg-librarr-bg-lighter/30 transition-colors cursor-pointer">
                   <input
@@ -198,17 +188,39 @@ export const Step5Readarr: React.FC<Step5ReadarrProps> = ({
             </div>
           </div>
 
-          <TestResultBanner testResult={testResult} successLabel={ts('connectionSuccess')} failedLabel={ts('connectionFailed')} />
+          <TestResultBanner
+            testResult={testResult}
+            successLabel={ts('connectionSuccess')}
+            failedLabel={ts('connectionFailed')}
+          />
 
           {/* Form actions */}
           <div className="flex items-center justify-between pt-2">
-            <button onClick={handleTest} disabled={testLoading} className="btn-secondary flex items-center gap-2 disabled:opacity-50">
+            <button
+              onClick={handleTest}
+              disabled={testLoading}
+              className="btn-secondary flex items-center gap-2 disabled:opacity-50"
+            >
               {testLoading ? (
-                <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg
+                  className="w-4 h-4 animate-spin"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
                   <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
                 </svg>
               ) : (
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
@@ -245,7 +257,15 @@ export const Step5Readarr: React.FC<Step5ReadarrProps> = ({
           onClick={() => setShowForm(true)}
           className="btn-secondary w-full flex items-center justify-center gap-2"
         >
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            className="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <line x1="12" y1="5" x2="12" y2="19" />
             <line x1="5" y1="12" x2="19" y2="12" />
           </svg>

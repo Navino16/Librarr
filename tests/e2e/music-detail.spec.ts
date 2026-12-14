@@ -14,9 +14,7 @@ test.describe('Music Album Detail Page', () => {
     trackCount: 12,
     label: 'Parlophone',
     genres: ['Alternative Rock', 'Art Rock', 'Electronic'],
-    artists: [
-      { id: 1, name: 'Radiohead' },
-    ],
+    artists: [{ id: 1, name: 'Radiohead' }],
     media: {
       id: 50,
       status: 1,

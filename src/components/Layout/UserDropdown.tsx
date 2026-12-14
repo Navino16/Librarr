@@ -37,9 +37,7 @@ export default function UserDropdown({ user }: UserDropdownProps) {
 
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        const items = menuRef.current?.querySelectorAll<HTMLElement>(
-          'a[role="menuitem"], button[role="menuitem"]'
-        );
+        const items = menuRef.current?.querySelectorAll<HTMLElement>('a[role="menuitem"], button[role="menuitem"]');
         if (!items || items.length === 0) return;
 
         const current = document.activeElement;
@@ -60,9 +58,7 @@ export default function UserDropdown({ user }: UserDropdownProps) {
   // Focus first menu item when opening
   useEffect(() => {
     if (open && menuRef.current) {
-      const first = menuRef.current.querySelector<HTMLElement>(
-        'a[role="menuitem"], button[role="menuitem"]'
-      );
+      const first = menuRef.current.querySelector<HTMLElement>('a[role="menuitem"], button[role="menuitem"]');
       first?.focus();
     }
   }, [open]);

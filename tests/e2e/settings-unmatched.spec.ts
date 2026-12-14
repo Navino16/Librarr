@@ -47,9 +47,7 @@ test.describe('Unmatched Items Settings Page', () => {
     await setupRoutes(page);
     await page.goto('/settings/unmatched');
 
-    await expect(
-      page.getByRole('heading', { name: 'Unmatched Items' })
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Unmatched Items' })).toBeVisible();
 
     // Item titles visible
     await expect(page.getByText('Unknown Book')).toBeVisible();

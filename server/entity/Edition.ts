@@ -1,11 +1,4 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  CreateDateColumn,
-  ManyToOne,
-  Index,
-} from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, Index } from 'typeorm';
 import { Work } from './Work';
 
 @Entity()
@@ -13,9 +6,13 @@ export class Edition {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => Work, (work) => work.editions, {
-    onDelete: 'CASCADE',
-  })
+  @ManyToOne(
+    () => Work,
+    (work) => work.editions,
+    {
+      onDelete: 'CASCADE',
+    }
+  )
   work: Work;
 
   @Column({ nullable: true })

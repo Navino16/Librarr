@@ -1,11 +1,6 @@
 export type MetadataSource = 'hardcover' | 'openlibrary' | 'googlebooks';
 
-export type EditionFormat =
-  | 'ebook'
-  | 'audiobook'
-  | 'paperback'
-  | 'hardcover'
-  | 'unknown';
+export type EditionFormat = 'ebook' | 'audiobook' | 'paperback' | 'hardcover' | 'unknown';
 
 export interface WorkMetadata {
   // Identity

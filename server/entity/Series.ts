@@ -1,9 +1,4 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  OneToMany,
-} from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 import { Work } from './Work';
 
 @Entity()
@@ -20,6 +15,9 @@ export class Series {
   @Column({ nullable: true, type: 'integer' })
   booksCount?: number;
 
-  @OneToMany(() => Work, (work) => work.series)
+  @OneToMany(
+    () => Work,
+    (work) => work.series
+  )
   works: Work[];
 }

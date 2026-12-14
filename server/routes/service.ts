@@ -16,7 +16,10 @@ const router = Router();
 let cachedHealth: { providers: Record<string, boolean>; checkedAt: number } | null = null;
 const HEALTH_CACHE_TTL = 60_000; // 1 minute
 
-async function checkProvider(url: string, options?: { method?: string; data?: string; headers?: Record<string, string> }): Promise<boolean> {
+async function checkProvider(
+  url: string,
+  options?: { method?: string; data?: string; headers?: Record<string, string> }
+): Promise<boolean> {
   try {
     await axios({
       method: options?.method || 'get',
@@ -86,13 +89,12 @@ router.get(
 
     try {
       const api = new ReadarrApi(buildServerUrl(server), server.apiKey);
-      const [qualityProfiles, metadataProfiles, rootFolders, tags] =
-        await Promise.all([
-          api.getQualityProfiles(),
-          api.getMetadataProfiles(),
-          api.getRootFolders(),
-          api.getTags(),
-        ]);
+      const [qualityProfiles, metadataProfiles, rootFolders, tags] = await Promise.all([
+        api.getQualityProfiles(),
+        api.getMetadataProfiles(),
+        api.getRootFolders(),
+        api.getTags(),
+      ]);
 
       return res.json({ qualityProfiles, metadataProfiles, rootFolders, tags });
     } catch (e) {
@@ -119,13 +121,12 @@ router.get(
 
     try {
       const api = new LidarrApi(buildServerUrl(server), server.apiKey);
-      const [qualityProfiles, metadataProfiles, rootFolders, tags] =
-        await Promise.all([
-          api.getQualityProfiles(),
-          api.getMetadataProfiles(),
-          api.getRootFolders(),
-          api.getTags(),
-        ]);
+      const [qualityProfiles, metadataProfiles, rootFolders, tags] = await Promise.all([
+        api.getQualityProfiles(),
+        api.getMetadataProfiles(),
+        api.getRootFolders(),
+        api.getTags(),
+      ]);
 
       return res.json({ qualityProfiles, metadataProfiles, rootFolders, tags });
     } catch (e) {

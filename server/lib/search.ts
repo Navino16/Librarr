@@ -49,9 +49,7 @@ function scoreBook(book: BookResult, query: string): number {
   const q = query.toLowerCase();
   if (
     book.authors.length > 0 &&
-    book.authors.some(
-      (a) => q.includes(a.name.toLowerCase()) || a.name.toLowerCase().includes(q)
-    )
+    book.authors.some((a) => q.includes(a.name.toLowerCase()) || a.name.toLowerCase().includes(q))
   ) {
     score += 15;
   }
@@ -71,9 +69,7 @@ function scoreAlbum(album: AlbumResult, query: string): number {
   const q = query.toLowerCase();
   if (
     album.artists.length > 0 &&
-    album.artists.some(
-      (a) => q.includes(a.name.toLowerCase()) || a.name.toLowerCase().includes(q)
-    )
+    album.artists.some((a) => q.includes(a.name.toLowerCase()) || a.name.toLowerCase().includes(q))
   ) {
     score += 15;
   }
@@ -107,7 +103,8 @@ export async function unifiedSearch(
 
   try {
     const mainSettings = Settings.getInstance().main;
-    const bookEnabled = (mainSettings.enableEbookRequests || mainSettings.enableAudiobookRequests) && !!mainSettings.hardcoverToken;
+    const bookEnabled =
+      (mainSettings.enableEbookRequests || mainSettings.enableAudiobookRequests) && !!mainSettings.hardcoverToken;
     const musicEnabled = mainSettings.enableMusicRequests;
 
     if ((searchType === 'all' || searchType === 'book') && bookEnabled) {
@@ -121,11 +118,7 @@ export async function unifiedSearch(
     }
 
     if ((searchType === 'all' || searchType === 'music') && musicEnabled) {
-      const musicResults = await musicBrainz.searchAlbums(
-        query,
-        page,
-        searchType === 'all' ? 10 : limit
-      );
+      const musicResults = await musicBrainz.searchAlbums(query, page, searchType === 'all' ? 10 : limit);
       for (const album of musicResults.results) {
         results.push({ type: 'music', album });
       }

@@ -1,9 +1,6 @@
 import ExternalApi from './externalapi';
 import logger from '../logger';
-import type {
-  AudiobookshelfLibrary,
-  AudiobookshelfLibraryItem,
-} from '@server/types/mediaserver';
+import type { AudiobookshelfLibrary, AudiobookshelfLibraryItem } from '@server/types/mediaserver';
 
 export type {
   AudiobookshelfLibrary,
@@ -33,9 +30,7 @@ class AudiobookshelfApi extends ExternalApi {
 
   async getLibraries(): Promise<AudiobookshelfLibrary[]> {
     try {
-      const result = await this.get<{ libraries: AudiobookshelfLibrary[] }>(
-        '/api/libraries'
-      );
+      const result = await this.get<{ libraries: AudiobookshelfLibrary[] }>('/api/libraries');
       return result.libraries || [];
     } catch (e) {
       logger.error('Audiobookshelf get libraries error', { error: e });
@@ -43,9 +38,7 @@ class AudiobookshelfApi extends ExternalApi {
     }
   }
 
-  async getLibraryItems(
-    libraryId: string
-  ): Promise<AudiobookshelfLibraryItem[]> {
+  async getLibraryItems(libraryId: string): Promise<AudiobookshelfLibraryItem[]> {
     const PAGE_SIZE = 500;
     const allItems: AudiobookshelfLibraryItem[] = [];
     let page = 0;

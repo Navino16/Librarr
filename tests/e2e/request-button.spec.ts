@@ -31,7 +31,11 @@ test.describe('Request Button States', () => {
         });
       }),
       page.route('**/api/v1/book/80/series', (route) => {
-        route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [], seriesName: '' }) });
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({ results: [], seriesName: '' }),
+        });
       }),
       page.route('**/api/v1/book/80/similar', (route) => {
         route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [] }) });
@@ -67,7 +71,13 @@ test.describe('Request Button States', () => {
       audiobookAvailable: false,
       requests: [],
       availability: [
-        { id: 1, format: 'ebook', source: 'audiobookshelf', addedAt: '2026-01-01T00:00:00Z', sourceUrl: 'http://abs.local/item/1' },
+        {
+          id: 1,
+          format: 'ebook',
+          source: 'audiobookshelf',
+          addedAt: '2026-01-01T00:00:00Z',
+          sourceUrl: 'http://abs.local/item/1',
+        },
       ],
     });
     await page.goto('/book/80');
@@ -166,9 +176,7 @@ test.describe('Request Button States', () => {
         id: 51,
         status: 2,
         available: false,
-        requests: [
-          { id: 1, status: 1, requestedBy: { id: userId, username: 'testuser' } },
-        ],
+        requests: [{ id: 1, status: 1, requestedBy: { id: userId, username: 'testuser' } }],
       },
     };
 

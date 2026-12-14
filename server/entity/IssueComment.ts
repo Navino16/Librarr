@@ -1,11 +1,4 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  ManyToOne,
-  CreateDateColumn,
-  UpdateDateColumn,
-} from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn } from 'typeorm';
 import { User } from './User';
 import { Issue } from './Issue';
 
@@ -17,7 +10,11 @@ export class IssueComment {
   @ManyToOne(() => User)
   user: User;
 
-  @ManyToOne(() => Issue, (issue) => issue.comments, { onDelete: 'CASCADE' })
+  @ManyToOne(
+    () => Issue,
+    (issue) => issue.comments,
+    { onDelete: 'CASCADE' }
+  )
   issue: Issue;
 
   @Column({ type: 'text' })

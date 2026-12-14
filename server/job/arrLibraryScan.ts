@@ -23,9 +23,16 @@ import logger from '../logger';
  * (ebookAvailable/audiobookAvailable). Availability is determined by
  * Audiobookshelf / media server syncs.
  */
-async function scanReadarrServer(
-  serverSettings: { id?: number; name: string; hostname: string; port: number; apiKey: string; useSsl: boolean; baseUrl?: string; contentType?: string }
-): Promise<void> {
+async function scanReadarrServer(serverSettings: {
+  id?: number;
+  name: string;
+  hostname: string;
+  port: number;
+  apiKey: string;
+  useSsl: boolean;
+  baseUrl?: string;
+  contentType?: string;
+}): Promise<void> {
   const serverId = serverSettings.id;
   const serverName = serverSettings.name;
 
@@ -57,7 +64,9 @@ async function scanReadarrServer(
   }
 
   // Pre-load existing Works and Authors into Maps to avoid N+1 queries
-  const existingWorks = await dataSource.getRepository(Work).find({ select: ['id', 'hardcoverId', 'title', 'metadataSource'] });
+  const existingWorks = await dataSource
+    .getRepository(Work)
+    .find({ select: ['id', 'hardcoverId', 'title', 'metadataSource'] });
   const worksByHardcoverId = new Map<string, Work>();
   for (const w of existingWorks) {
     worksByHardcoverId.set(w.hardcoverId, w);
@@ -256,23 +265,25 @@ async function scanReadarrServer(
         .whereInIds(workIds)
         .execute();
 
-      logger.info(
-        `Arr library scan: created ${requestsToCreate.length} auto-request(s) for Readarr "${serverName}"`
-      );
+      logger.info(`Arr library scan: created ${requestsToCreate.length} auto-request(s) for Readarr "${serverName}"`);
     }
   }
 
-  logger.info(
-    `Arr library scan: Readarr "${serverName}" complete — ${createdWorks} created, ${updatedWorks} updated`
-  );
+  logger.info(`Arr library scan: Readarr "${serverName}" complete — ${createdWorks} created, ${updatedWorks} updated`);
 }
 
 /**
  * Scan a single Lidarr server's library and sync MusicAlbums.
  */
-async function scanLidarrServer(
-  serverSettings: { id?: number; name: string; hostname: string; port: number; apiKey: string; useSsl: boolean; baseUrl?: string }
-): Promise<void> {
+async function scanLidarrServer(serverSettings: {
+  id?: number;
+  name: string;
+  hostname: string;
+  port: number;
+  apiKey: string;
+  useSsl: boolean;
+  baseUrl?: string;
+}): Promise<void> {
   const serverId = serverSettings.id;
   const serverName = serverSettings.name;
 
@@ -291,13 +302,22 @@ async function scanLidarrServer(
     return;
   }
 
-  logger.info(
-    `Arr library scan: Lidarr "${serverName}" returned ${albums.length} album(s)`
-  );
+  logger.info(`Arr library scan: Lidarr "${serverName}" returned ${albums.length} album(s)`);
 
   // Pre-load existing albums into a Map
   const albumRepo = dataSource.getRepository(MusicAlbum);
-  const existingAlbums = await albumRepo.find({ select: ['id', 'musicBrainzId', 'title', 'artistName', 'artistForeignId', 'foreignAlbumId', 'serviceId', 'externalServiceId'] });
+  const existingAlbums = await albumRepo.find({
+    select: [
+      'id',
+      'musicBrainzId',
+      'title',
+      'artistName',
+      'artistForeignId',
+      'foreignAlbumId',
+      'serviceId',
+      'externalServiceId',
+    ],
+  });
   const albumsByMusicBrainzId = new Map<string, MusicAlbum>();
   for (const a of existingAlbums) {
     albumsByMusicBrainzId.set(a.musicBrainzId, a);
@@ -331,9 +351,7 @@ async function scanLidarrServer(
         albumsToSave.push(musicAlbum);
         albumsByMusicBrainzId.set(foreignAlbumId, musicAlbum);
         created++;
-        logger.debug(
-          `Arr library scan: created MusicAlbum "${album.title}" (musicBrainzId=${foreignAlbumId})`
-        );
+        logger.debug(`Arr library scan: created MusicAlbum "${album.title}" (musicBrainzId=${foreignAlbumId})`);
       } else {
         let changed = false;
 
@@ -378,9 +396,7 @@ async function scanLidarrServer(
     });
   }
 
-  logger.info(
-    `Arr library scan: Lidarr "${serverName}" complete — ${created} created, ${updated} updated`
-  );
+  logger.info(`Arr library scan: Lidarr "${serverName}" complete — ${created} created, ${updated} updated`);
 }
 
 /**

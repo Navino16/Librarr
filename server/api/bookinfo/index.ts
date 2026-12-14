@@ -307,16 +307,18 @@ class BookInfoApi extends ExternalApi {
       ratingsCount: book.ratings_count || undefined,
       sourceUrl: `https://hardcover.app/books/${book.slug}`,
       editionFormat: edition?.edition_format || undefined,
-      hasEbookEdition: !!(book.ebookEditions?.length),
-      hasAudiobookEdition: !!(book.audiobookEditions?.length),
+      hasEbookEdition: !!book.ebookEditions?.length,
+      hasAudiobookEdition: !!book.audiobookEditions?.length,
       allEditionIdentifiers: collectAllEditionIdentifiers(book.allEditions),
       series,
     };
   }
 
-  private mapAuthorBook(book: HCBookWithStats & {
-    contributions?: { author: { id: number; name: string; slug: string } }[];
-  }): BookResult {
+  private mapAuthorBook(
+    book: HCBookWithStats & {
+      contributions?: { author: { id: number; name: string; slug: string } }[];
+    }
+  ): BookResult {
     const authors: AuthorSummary[] = (book.contributions || []).map((c) => ({
       id: c.author.id.toString(),
       name: c.author.name,
@@ -654,7 +656,10 @@ class BookInfoApi extends ExternalApi {
       for (const c of sorted) {
         if (seenIds.has(c.book.id)) continue;
         seenIds.add(c.book.id);
-        const key = c.book.title.split(': ')[0].toLowerCase().replace(/[^a-z0-9]/g, '');
+        const key = c.book.title
+          .split(': ')[0]
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, '');
         if (seenTitles.has(key)) continue;
         seenTitles.add(key);
         topBooks.push(this.mapAuthorBook(c.book));
@@ -729,7 +734,10 @@ class BookInfoApi extends ExternalApi {
         if (!c.book) continue;
         if (seenIds.has(c.book.id)) continue;
         seenIds.add(c.book.id);
-        const key = c.book.title.split(': ')[0].toLowerCase().replace(/[^a-z0-9]/g, '');
+        const key = c.book.title
+          .split(': ')[0]
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, '');
         if (seenTitles.has(key)) continue;
         seenTitles.add(key);
         deduped.push(this.mapAuthorBook(c.book));

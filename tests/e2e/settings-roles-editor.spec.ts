@@ -2,7 +2,7 @@ import { test, expect } from './fixtures';
 
 test.describe('Role Editor - Full Permission Management', () => {
   const mockRoles = [
-    { id: 1, name: 'Admin', permissions: 0xFFFFFFFF, isDefault: false },
+    { id: 1, name: 'Admin', permissions: 0xffffffff, isDefault: false },
     { id: 2, name: 'Manager', permissions: 4095, isDefault: true },
     { id: 3, name: 'User', permissions: 1, isDefault: false },
   ];

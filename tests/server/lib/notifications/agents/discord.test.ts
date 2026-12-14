@@ -62,17 +62,16 @@ describe('DiscordAgent — send()', () => {
 
     await agent.send(basePayload);
 
-    expect(mockedAxiosPost).toHaveBeenCalledWith(
-      'https://discord.com/api/webhooks/123',
-      {
-        embeds: [expect.objectContaining({
+    expect(mockedAxiosPost).toHaveBeenCalledWith('https://discord.com/api/webhooks/123', {
+      embeds: [
+        expect.objectContaining({
           title: 'New Request',
           description: 'A book was requested',
           color: 0xf59e0b, // PENDING = yellow
           timestamp: expect.any(String),
-        })],
-      },
-    );
+        }),
+      ],
+    });
   });
 
   it('adds thumbnail when coverUrl is present', async () => {
@@ -103,7 +102,9 @@ describe('DiscordAgent — send()', () => {
 
     await agent.send(payload);
 
-    const sentData = mockedAxiosPost.mock.calls[0][1] as { embeds: { fields?: { name: string; value: string; inline: boolean }[] }[] };
+    const sentData = mockedAxiosPost.mock.calls[0][1] as {
+      embeds: { fields?: { name: string; value: string; inline: boolean }[] }[];
+    };
     expect(sentData.embeds[0].fields).toEqual([
       { name: 'Type', value: 'book', inline: true },
       { name: 'Title', value: 'My Book', inline: true },

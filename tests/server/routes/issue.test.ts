@@ -5,47 +5,40 @@ import { mockReq, mockRes } from './_testHelper';
 // Hoisted mocks
 // ---------------------------------------------------------------------------
 
-const {
-  handlers,
-  mockHasPermission,
-  mockIssueRepo,
-  mockCommentRepo,
-  mockWorkRepo,
-  mockMusicAlbumRepo,
-  mockQb,
-} = vi.hoisted(() => {
-  const mockQb: any = {};
-  mockQb.leftJoinAndSelect = vi.fn().mockReturnValue(mockQb);
-  mockQb.orderBy = vi.fn().mockReturnValue(mockQb);
-  mockQb.take = vi.fn().mockReturnValue(mockQb);
-  mockQb.skip = vi.fn().mockReturnValue(mockQb);
-  mockQb.andWhere = vi.fn().mockReturnValue(mockQb);
-  mockQb.getManyAndCount = vi.fn().mockResolvedValue([[], 0]);
+const { handlers, mockHasPermission, mockIssueRepo, mockCommentRepo, mockWorkRepo, mockMusicAlbumRepo, mockQb } =
+  vi.hoisted(() => {
+    const mockQb: any = {};
+    mockQb.leftJoinAndSelect = vi.fn().mockReturnValue(mockQb);
+    mockQb.orderBy = vi.fn().mockReturnValue(mockQb);
+    mockQb.take = vi.fn().mockReturnValue(mockQb);
+    mockQb.skip = vi.fn().mockReturnValue(mockQb);
+    mockQb.andWhere = vi.fn().mockReturnValue(mockQb);
+    mockQb.getManyAndCount = vi.fn().mockResolvedValue([[], 0]);
 
-  return {
-    handlers: {} as Record<string, (...args: any[]) => any>,
-    mockHasPermission: vi.fn().mockReturnValue(false),
-    mockIssueRepo: {
-      createQueryBuilder: vi.fn().mockReturnValue(mockQb),
-      count: vi.fn().mockResolvedValue(0),
-      create: vi.fn((data: any) => data),
-      save: vi.fn((data: any) => data),
-      findOne: vi.fn().mockResolvedValue(null),
-      remove: vi.fn(),
-    },
-    mockCommentRepo: {
-      create: vi.fn((data: any) => data),
-      save: vi.fn((data: any) => data),
-    },
-    mockWorkRepo: {
-      findOne: vi.fn().mockResolvedValue(null),
-    },
-    mockMusicAlbumRepo: {
-      findOne: vi.fn().mockResolvedValue(null),
-    },
-    mockQb,
-  };
-});
+    return {
+      handlers: {} as Record<string, (...args: any[]) => any>,
+      mockHasPermission: vi.fn().mockReturnValue(false),
+      mockIssueRepo: {
+        createQueryBuilder: vi.fn().mockReturnValue(mockQb),
+        count: vi.fn().mockResolvedValue(0),
+        create: vi.fn((data: any) => data),
+        save: vi.fn((data: any) => data),
+        findOne: vi.fn().mockResolvedValue(null),
+        remove: vi.fn(),
+      },
+      mockCommentRepo: {
+        create: vi.fn((data: any) => data),
+        save: vi.fn((data: any) => data),
+      },
+      mockWorkRepo: {
+        findOne: vi.fn().mockResolvedValue(null),
+      },
+      mockMusicAlbumRepo: {
+        findOne: vi.fn().mockResolvedValue(null),
+      },
+      mockQb,
+    };
+  });
 
 // ---------------------------------------------------------------------------
 // Module mocks
@@ -351,9 +344,7 @@ describe('routes/issue', () => {
       await handler(mockReq({ body: { workId: 1, issueType: 1, message: '  Audio is out of sync  ' }, user }), res);
 
       expect(res.status).toHaveBeenCalledWith(201);
-      expect(mockCommentRepo.create).toHaveBeenCalledWith(
-        expect.objectContaining({ message: 'Audio is out of sync' })
-      );
+      expect(mockCommentRepo.create).toHaveBeenCalledWith(expect.objectContaining({ message: 'Audio is out of sync' }));
       expect(mockCommentRepo.save).toHaveBeenCalled();
     });
 
@@ -400,7 +391,7 @@ describe('routes/issue', () => {
       expect(res.status).toHaveBeenCalledWith(404);
     });
 
-    it('403 when non-privileged user views other\'s issue', async () => {
+    it("403 when non-privileged user views other's issue", async () => {
       mockHasPermission.mockReturnValue(false);
       mockIssueRepo.findOne.mockResolvedValue({ id: 1, createdBy: { id: 99 } });
       const res = mockRes();

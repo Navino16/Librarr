@@ -18,13 +18,7 @@ interface IssueModalProps {
 
 const ISSUE_TYPES = [1, 2, 3, 4, 5] as const;
 
-export default function IssueModal({
-  open,
-  onClose,
-  workId,
-  musicAlbumId,
-  onSuccess,
-}: IssueModalProps) {
+export default function IssueModal({ open, onClose, workId, musicAlbumId, onSuccess }: IssueModalProps) {
   const t = useTranslations('issueModal');
   const ti = useTranslations('issues');
   const [issueType, setIssueType] = useState<number>(1);
@@ -87,9 +81,7 @@ export default function IssueModal({
           />
         </div>
 
-        {error && (
-          <p className="text-librarr-danger text-sm">{error}</p>
-        )}
+        {error && <p className="text-librarr-danger text-sm">{error}</p>}
 
         <div className="flex justify-end gap-3 pt-2">
           <button
@@ -98,11 +90,7 @@ export default function IssueModal({
           >
             {t('cancel')}
           </button>
-          <button
-            onClick={handleSubmit}
-            disabled={loading}
-            className="btn-primary disabled:opacity-50"
-          >
+          <button onClick={handleSubmit} disabled={loading} className="btn-primary disabled:opacity-50">
             {loading ? t('submitting') : t('submit')}
           </button>
         </div>
@@ -111,13 +99,7 @@ export default function IssueModal({
   );
 }
 
-export function ReportIssueButton({
-  workId,
-  musicAlbumId,
-}: {
-  workId?: number;
-  musicAlbumId?: number;
-}) {
+export function ReportIssueButton({ workId, musicAlbumId }: { workId?: number; musicAlbumId?: number }) {
   const { user } = useUser();
   const t = useTranslations('issueModal');
   const ti = useTranslations('issues');

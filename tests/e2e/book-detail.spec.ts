@@ -8,7 +8,8 @@ test.describe('Book Detail Page', () => {
     hardcoverId: 'hc-100',
     title: 'The Midnight Library',
     originalTitle: 'The Midnight Library',
-    description: 'Between life and death there is a library, and within that library, the shelves go on forever. Every book provides a chance to try another life you could have lived.',
+    description:
+      'Between life and death there is a library, and within that library, the shelves go on forever. Every book provides a chance to try another life you could have lived.',
     coverUrl: null,
     publishedDate: '2020-08-13',
     pageCount: 288,
@@ -150,7 +151,12 @@ test.describe('Book Detail Page', () => {
       ebookAvailable: true,
       audiobookAvailable: false,
       availability: [
-        { format: 'ebook', source: 'audiobookshelf', sourceUrl: 'https://abs.local/item/123', addedAt: '2024-01-15T00:00:00.000Z' },
+        {
+          format: 'ebook',
+          source: 'audiobookshelf',
+          sourceUrl: 'https://abs.local/item/123',
+          addedAt: '2024-01-15T00:00:00.000Z',
+        },
       ],
     };
 
@@ -162,7 +168,11 @@ test.describe('Book Detail Page', () => {
       });
     });
     await page.route('**/api/v1/book/100/series', (route) => {
-      route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [], seriesName: '' }) });
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ results: [], seriesName: '' }),
+      });
     });
     await page.route('**/api/v1/book/100/similar', (route) => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [] }) });
@@ -203,7 +213,11 @@ test.describe('Book Detail Page', () => {
       });
     });
     await page.route('**/api/v1/book/100/series', (route) => {
-      route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [], seriesName: '' }) });
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ results: [], seriesName: '' }),
+      });
     });
     await page.route('**/api/v1/book/100/similar', (route) => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [] }) });
@@ -276,7 +290,11 @@ test.describe('Book Detail Page', () => {
       });
     });
     await page.route('**/api/v1/book/999/series', (route) => {
-      route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [], seriesName: '' }) });
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ results: [], seriesName: '' }),
+      });
     });
     await page.route('**/api/v1/book/999/similar', (route) => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [] }) });
@@ -361,7 +379,11 @@ test.describe('Book Detail Page', () => {
       });
     });
     await page.route('**/api/v1/book/100/series', (route) => {
-      route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [], seriesName: '' }) });
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ results: [], seriesName: '' }),
+      });
     });
     await page.route('**/api/v1/book/100/similar', (route) => {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ results: [] }) });

@@ -74,7 +74,9 @@ export default function IssuesPage() {
   return (
     <>
       <Head>
-        <title>{t('title')} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {t('title')} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         <h1 className="text-2xl font-bold mb-6">{t('title')}</h1>
@@ -105,18 +107,19 @@ export default function IssuesPage() {
               return (
                 <div key={issue.id} className="card p-4 flex items-center gap-4">
                   {item && (
-                    <Link href={item.href} className="relative shrink-0 w-12 h-16 rounded overflow-hidden bg-librarr-bg-lighter">
-                      <CoverImage
-                        src={item.coverUrl ?? ''}
-                        alt={item.title}
-                        sizes="48px"
-                        className="object-cover"
-                      />
+                    <Link
+                      href={item.href}
+                      className="relative shrink-0 w-12 h-16 rounded overflow-hidden bg-librarr-bg-lighter"
+                    >
+                      <CoverImage src={item.coverUrl ?? ''} alt={item.title} sizes="48px" className="object-cover" />
                     </Link>
                   )}
 
                   <div className="flex-1 min-w-0">
-                    <Link href={`/issues/${issue.id}`} className="font-medium hover:text-librarr-primary transition-colors">
+                    <Link
+                      href={`/issues/${issue.id}`}
+                      className="font-medium hover:text-librarr-primary transition-colors"
+                    >
                       {t('issueNumber', { id: issue.id, type: t(issueTypeKeys[issue.issueType] || 'other') })}
                     </Link>
                     {item && (
@@ -125,7 +128,10 @@ export default function IssuesPage() {
                       </Link>
                     )}
                     <p className="text-xs text-librarr-text-muted mt-1">
-                      {t('byUser', { username: issue.createdBy?.username ?? '', date: new Date(issue.createdAt).toLocaleDateString(locale) })}
+                      {t('byUser', {
+                        username: issue.createdBy?.username ?? '',
+                        date: new Date(issue.createdAt).toLocaleDateString(locale),
+                      })}
                     </p>
                   </div>
 
@@ -146,11 +152,29 @@ export default function IssuesPage() {
                           className="p-1.5 rounded-lg text-librarr-text-muted hover:text-librarr-success hover:bg-librarr-bg-lighter transition-colors"
                         >
                           {issue.status === 1 ? (
-                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <svg
+                              className="w-5 h-5"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
                               <polyline points="20 6 9 17 4 12" />
                             </svg>
                           ) : (
-                            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <svg
+                              className="w-5 h-5"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
                               <polyline points="1 4 1 10 7 10" />
                               <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
                             </svg>
@@ -161,7 +185,16 @@ export default function IssuesPage() {
                           title={tc('delete')}
                           className="p-1.5 rounded-lg text-librarr-text-muted hover:text-librarr-danger hover:bg-librarr-bg-lighter transition-colors"
                         >
-                          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <svg
+                            className="w-5 h-5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
                             <polyline points="3 6 5 6 21 6" />
                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                           </svg>
@@ -181,9 +214,7 @@ export default function IssuesPage() {
       </div>
 
       <Modal open={!!deleteTarget} onClose={() => setDeleteTarget(null)} title={t('confirmDelete')}>
-        <p className="text-sm text-librarr-text-muted mb-6">
-          {t('confirmDeleteMessage')}
-        </p>
+        <p className="text-sm text-librarr-text-muted mb-6">{t('confirmDeleteMessage')}</p>
         <div className="flex justify-end gap-3">
           <button
             onClick={() => setDeleteTarget(null)}

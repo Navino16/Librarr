@@ -46,7 +46,9 @@ export default function ArtistDetailPage() {
   return (
     <>
       <Head>
-        <title>{artist.name} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {artist.name} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         <div className="flex flex-col md:flex-row gap-8 mb-8">
@@ -81,20 +83,13 @@ export default function ArtistDetailPage() {
             {artist.genres && artist.genres.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-4">
                 {artist.genres.map((genre: string) => (
-                  <span
-                    key={genre}
-                    className="px-2 py-1 bg-librarr-bg-lighter rounded text-xs"
-                  >
+                  <span key={genre} className="px-2 py-1 bg-librarr-bg-lighter rounded text-xs">
                     {genre}
                   </span>
                 ))}
               </div>
             )}
-            {artist.bio && (
-              <p className="text-librarr-text-muted leading-relaxed max-w-5xl">
-                {artist.bio}
-              </p>
-            )}
+            {artist.bio && <p className="text-librarr-text-muted leading-relaxed max-w-5xl">{artist.bio}</p>}
           </div>
         </div>
 

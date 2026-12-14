@@ -27,9 +27,7 @@ beforeEach(() => {
     post: vi.fn(),
     interceptors: { response: { use: vi.fn() } },
   };
-  mockedAxiosCreate.mockReturnValue(
-    mockAxiosInstance as unknown as AxiosInstance
-  );
+  mockedAxiosCreate.mockReturnValue(mockAxiosInstance as unknown as AxiosInstance);
 });
 
 describe('LidarrApi — getQualityProfiles()', () => {
@@ -40,10 +38,7 @@ describe('LidarrApi — getQualityProfiles()', () => {
     const api = new LidarrApi('http://localhost:8686', 'key');
     const result = await api.getQualityProfiles();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/qualityprofile',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/qualityprofile', undefined);
     expect(result).toEqual(profiles);
   });
 });
@@ -56,58 +51,59 @@ describe('LidarrApi — getMetadataProfiles()', () => {
     const api = new LidarrApi('http://localhost:8686', 'key');
     const result = await api.getMetadataProfiles();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/metadataprofile',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/metadataprofile', undefined);
     expect(result).toEqual(profiles);
   });
 });
 
 describe('LidarrApi — getAlbums()', () => {
   it('calls GET /api/v1/album', async () => {
-    const albums = [{ id: 1, title: 'Album', foreignAlbumId: 'fa1', monitored: true, grabbed: false, added: '2024-01-01' }];
+    const albums = [
+      { id: 1, title: 'Album', foreignAlbumId: 'fa1', monitored: true, grabbed: false, added: '2024-01-01' },
+    ];
     mockAxiosInstance.get.mockResolvedValue({ data: albums });
 
     const api = new LidarrApi('http://localhost:8686', 'key');
     const result = await api.getAlbums();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/album',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/album', undefined);
     expect(result).toEqual(albums);
   });
 });
 
 describe('LidarrApi — getAlbum()', () => {
   it('calls GET /api/v1/album/:id', async () => {
-    const album = { id: 42, title: 'Specific Album', foreignAlbumId: 'fa42', monitored: true, grabbed: false, added: '2024-01-01' };
+    const album = {
+      id: 42,
+      title: 'Specific Album',
+      foreignAlbumId: 'fa42',
+      monitored: true,
+      grabbed: false,
+      added: '2024-01-01',
+    };
     mockAxiosInstance.get.mockResolvedValue({ data: album });
 
     const api = new LidarrApi('http://localhost:8686', 'key');
     const result = await api.getAlbum(42);
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/album/42',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/album/42', undefined);
     expect(result).toEqual(album);
   });
 });
 
 describe('LidarrApi — lookupAlbum()', () => {
   it('calls GET /api/v1/album/lookup with term param', async () => {
-    const albums = [{ id: 1, title: 'Found Album', foreignAlbumId: 'fa1', monitored: false, grabbed: false, added: '2024-01-01' }];
+    const albums = [
+      { id: 1, title: 'Found Album', foreignAlbumId: 'fa1', monitored: false, grabbed: false, added: '2024-01-01' },
+    ];
     mockAxiosInstance.get.mockResolvedValue({ data: albums });
 
     const api = new LidarrApi('http://localhost:8686', 'key');
     const result = await api.lookupAlbum('Dark Side of the Moon');
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/album/lookup',
-      { params: { term: 'Dark Side of the Moon' } }
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/album/lookup', {
+      params: { term: 'Dark Side of the Moon' },
+    });
     expect(result).toEqual(albums);
   });
 });
@@ -129,17 +125,20 @@ describe('LidarrApi — addAlbum()', () => {
   };
 
   it('calls POST /api/v1/album with options and returns result', async () => {
-    const created = { id: 99, title: 'New Album', foreignAlbumId: 'fa-new', monitored: true, grabbed: false, added: '2024-01-01' };
+    const created = {
+      id: 99,
+      title: 'New Album',
+      foreignAlbumId: 'fa-new',
+      monitored: true,
+      grabbed: false,
+      added: '2024-01-01',
+    };
     mockAxiosInstance.post.mockResolvedValue({ data: created });
 
     const api = new LidarrApi('http://localhost:8686', 'key');
     const result = await api.addAlbum(addOptions);
 
-    expect(mockAxiosInstance.post).toHaveBeenCalledWith(
-      '/api/v1/album',
-      addOptions,
-      undefined
-    );
+    expect(mockAxiosInstance.post).toHaveBeenCalledWith('/api/v1/album', addOptions, undefined);
     expect(result).toEqual(created);
   });
 
@@ -163,10 +162,7 @@ describe('LidarrApi — getArtists()', () => {
     const api = new LidarrApi('http://localhost:8686', 'key');
     const result = await api.getArtists();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/artist',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/artist', undefined);
     expect(result).toEqual(artists);
   });
 });

@@ -147,9 +147,7 @@ test.describe('Media Server Settings Page', () => {
     await expect(page.getByRole('heading', { name: 'Media Server Settings' })).toBeVisible();
 
     // Empty state message and Add Server button
-    await expect(
-      page.getByText('No media servers configured. Click "Add Server" to get started.')
-    ).toBeVisible();
+    await expect(page.getByText('No media servers configured. Click "Add Server" to get started.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Add Server' }).first()).toBeVisible();
   });
 
@@ -260,7 +258,10 @@ test.describe('Media Server Settings Page', () => {
     await expect(main.getByText('Jellyfin').first()).toBeVisible();
 
     // Click edit button on Jellyfin card
-    const editBtn = main.locator('button').filter({ has: page.locator('svg') }).nth(1);
+    const editBtn = main
+      .locator('button')
+      .filter({ has: page.locator('svg') })
+      .nth(1);
     await editBtn.click();
 
     // Edit form should show with hostname pre-filled

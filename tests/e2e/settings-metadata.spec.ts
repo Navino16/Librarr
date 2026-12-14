@@ -69,9 +69,7 @@ test.describe('Metadata Settings Page', () => {
     await setupRoutes(page);
     await page.goto('/settings/metadata');
 
-    await expect(
-      page.getByRole('heading', { name: 'Metadata Providers' }).first()
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Metadata Providers' }).first()).toBeVisible();
 
     // Provider names visible
     await expect(page.getByText('Hardcover').first()).toBeVisible();
@@ -97,9 +95,7 @@ test.describe('Metadata Settings Page', () => {
     await page.goto('/settings/metadata');
 
     // Priority section heading
-    await expect(
-      page.getByRole('heading', { name: 'Priority Configuration' })
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Priority Configuration' })).toBeVisible();
 
     // Priority fields visible
     const main = page.getByRole('main');
@@ -119,9 +115,7 @@ test.describe('Metadata Settings Page', () => {
     await page.goto('/settings/metadata');
 
     // Cache section heading
-    await expect(
-      page.getByRole('heading', { name: 'Cache Management' })
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Cache Management' })).toBeVisible();
 
     // Cache names visible
     await expect(page.getByText('book_metadata')).toBeVisible();

@@ -7,11 +7,7 @@ import { mockReq, mockRes } from './_testHelper';
 // tests since the module is loaded once. Tests must account for this.
 // ---------------------------------------------------------------------------
 
-const {
-  handlers,
-  mockGetInstance,
-  mockAxios,
-} = vi.hoisted(() => ({
+const { handlers, mockGetInstance, mockAxios } = vi.hoisted(() => ({
   handlers: {} as Record<string, (...args: any[]) => any>,
   mockGetInstance: vi.fn(),
   mockAxios: vi.fn(),
@@ -155,9 +151,7 @@ describe('routes/service (extra — health endpoint)', () => {
       vi.restoreAllMocks();
 
       // When there's no token, axios should be called without authorization
-      const hardcoverCall = mockAxios.mock.calls.find(
-        (c: any[]) => c[0]?.url?.includes('hardcover')
-      );
+      const hardcoverCall = mockAxios.mock.calls.find((c: any[]) => c[0]?.url?.includes('hardcover'));
       // Either the call was made or cached result was returned
       if (hardcoverCall) {
         expect(hardcoverCall[0].headers.authorization).toBeUndefined();
@@ -176,9 +170,7 @@ describe('routes/service (extra — health endpoint)', () => {
 
       vi.restoreAllMocks();
 
-      const hardcoverCall = mockAxios.mock.calls.find(
-        (c: any[]) => c[0]?.url?.includes('hardcover')
-      );
+      const hardcoverCall = mockAxios.mock.calls.find((c: any[]) => c[0]?.url?.includes('hardcover'));
       if (hardcoverCall) {
         expect(hardcoverCall[0].headers.authorization).toBe('Bearer my-plain-token');
       }
@@ -196,9 +188,7 @@ describe('routes/service (extra — health endpoint)', () => {
 
       vi.restoreAllMocks();
 
-      const hardcoverCall = mockAxios.mock.calls.find(
-        (c: any[]) => c[0]?.url?.includes('hardcover')
-      );
+      const hardcoverCall = mockAxios.mock.calls.find((c: any[]) => c[0]?.url?.includes('hardcover'));
       if (hardcoverCall) {
         expect(hardcoverCall[0].headers.authorization).toBe('Bearer existing-bearer');
       }

@@ -23,18 +23,18 @@ export default function AlbumDetailPage() {
   const { user } = useUser();
   const t = useTranslations('music');
 
-  const { data: album, isLoading, mutate } = useSWR<AlbumResult & { error?: string }>(
-    albumId ? `/api/v1/music/${albumId}` : null,
-    fetcher,
-    {
-      refreshInterval: (data) => {
-        const hasActiveDownload = data?.media?.requests?.some(
-          (r) => r.status === RequestStatus.APPROVED && r.downloadStatus
-        );
-        return hasActiveDownload ? 15000 : 0;
-      },
-    }
-  );
+  const {
+    data: album,
+    isLoading,
+    mutate,
+  } = useSWR<AlbumResult & { error?: string }>(albumId ? `/api/v1/music/${albumId}` : null, fetcher, {
+    refreshInterval: (data) => {
+      const hasActiveDownload = data?.media?.requests?.some(
+        (r) => r.status === RequestStatus.APPROVED && r.downloadStatus
+      );
+      return hasActiveDownload ? 15000 : 0;
+    },
+  });
 
   const { data: tracksData } = useSWR<{ results: TrackResult[] }>(
     albumId ? `/api/v1/music/${albumId}/tracks` : null,
@@ -62,7 +62,9 @@ export default function AlbumDetailPage() {
   return (
     <>
       <Head>
-        <title>{album.title} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {album.title} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         {/* Hero section */}
@@ -78,14 +80,38 @@ export default function AlbumDetailPage() {
                   priority
                   fallback={
                     <div className="w-full h-full bg-librarr-bg-lighter flex items-center justify-center text-librarr-text-muted">
-                      <svg className="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+                      <svg
+                        className="w-12 h-12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M9 18V5l12-2v13" />
+                        <circle cx="6" cy="18" r="3" />
+                        <circle cx="18" cy="16" r="3" />
+                      </svg>
                     </div>
                   }
                 />
               </div>
             ) : (
               <div className="w-full aspect-square bg-librarr-bg-lighter rounded-lg flex items-center justify-center text-librarr-text-muted">
-                <svg className="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+                <svg
+                  className="w-12 h-12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
               </div>
             )}
           </div>
@@ -102,10 +128,7 @@ export default function AlbumDetailPage() {
                   <React.Fragment key={artist.id || i}>
                     {i > 0 && ', '}
                     {artist.id ? (
-                      <Link
-                        href={`/artist/${artist.id}`}
-                        className="text-librarr-primary hover:underline"
-                      >
+                      <Link href={`/artist/${artist.id}`} className="text-librarr-primary hover:underline">
                         {artist.name}
                       </Link>
                     ) : (
@@ -118,9 +141,7 @@ export default function AlbumDetailPage() {
 
             <div className="flex flex-wrap gap-4 text-sm text-librarr-text-muted mb-4">
               {album.releaseDate && <span>{t('released', { date: album.releaseDate })}</span>}
-              {album.type && (
-                <span className="capitalize">{album.type}</span>
-              )}
+              {album.type && <span className="capitalize">{album.type}</span>}
               {album.trackCount && <span>{t('tracks', { count: album.trackCount })}</span>}
               {album.label && <span>{t('label', { name: album.label })}</span>}
             </div>
@@ -134,7 +155,14 @@ export default function AlbumDetailPage() {
                   className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-librarr-bg-lighter hover:bg-librarr-bg-lighter/80 rounded text-xs text-librarr-text-muted hover:text-librarr-text transition-colors"
                 >
                   MusicBrainz
-                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    />
+                  </svg>
                 </a>
               )}
               {album.spotifyId && (
@@ -145,7 +173,14 @@ export default function AlbumDetailPage() {
                   className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-librarr-bg-lighter hover:bg-librarr-bg-lighter/80 rounded text-xs text-librarr-text-muted hover:text-librarr-text transition-colors"
                 >
                   Spotify
-                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    />
+                  </svg>
                 </a>
               )}
             </div>
@@ -153,10 +188,7 @@ export default function AlbumDetailPage() {
             {album.genres && album.genres.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-4">
                 {album.genres.map((genre: string) => (
-                  <span
-                    key={genre}
-                    className="px-2 py-1 bg-librarr-bg-lighter rounded text-xs"
-                  >
+                  <span key={genre} className="px-2 py-1 bg-librarr-bg-lighter rounded text-xs">
                     {genre}
                   </span>
                 ))}
@@ -166,10 +198,13 @@ export default function AlbumDetailPage() {
             <RequestButton
               mediaType="music"
               status={album.media?.status}
-              existingRequest={album.media?.requests?.some(
-                (r) => r.requestedBy?.id === user?.id &&
-                  (r.status === RequestStatus.PENDING || r.status === RequestStatus.APPROVED)
-              ) ?? false}
+              existingRequest={
+                album.media?.requests?.some(
+                  (r) =>
+                    r.requestedBy?.id === user?.id &&
+                    (r.status === RequestStatus.PENDING || r.status === RequestStatus.APPROVED)
+                ) ?? false
+              }
               externalId={album.musicBrainzId ?? ''}
               title={album.title}
               coverUrl={album.coverUrl}
@@ -179,10 +214,7 @@ export default function AlbumDetailPage() {
 
             {/* Download progress for active requests */}
             {album.media?.requests
-              ?.filter(
-                (r) =>
-                  r.status === RequestStatus.APPROVED && r.downloadStatus
-              )
+              ?.filter((r) => r.status === RequestStatus.APPROVED && r.downloadStatus)
               .map((r) => (
                 <div key={r.id} className="mt-3">
                   <DownloadProgress
@@ -220,9 +252,7 @@ export default function AlbumDetailPage() {
                       key={track.musicBrainzId || track.position}
                       className="border-b border-librarr-bg-lighter/50 hover:bg-librarr-bg-lighter/30"
                     >
-                      <td className="px-4 py-3 text-sm text-librarr-text-muted">
-                        {track.position}
-                      </td>
+                      <td className="px-4 py-3 text-sm text-librarr-text-muted">{track.position}</td>
                       <td className="px-4 py-3 text-sm">{track.title}</td>
                       <td className="px-4 py-3 text-sm text-librarr-text-muted text-right">
                         {track.duration ? formatDuration(track.duration) : '-'}

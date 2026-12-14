@@ -70,9 +70,7 @@ function normaliseWorkId(id: string): string {
  * Extract a text description from OpenLibrary's description field which can
  * be either a plain string or an object with a `value` property.
  */
-function extractDescription(
-  description?: string | { value: string }
-): string | undefined {
+function extractDescription(description?: string | { value: string }): string | undefined {
   if (!description) return undefined;
   if (typeof description === 'string') return description;
   return description.value;
@@ -136,10 +134,7 @@ interface OLEditionsListResponse {
  * Rate limit: 3 req/s when a proper User-Agent is provided (1 req/s otherwise).
  * We set a 340ms minimum gap between requests to stay under 3 req/s.
  */
-export class OpenLibraryProvider
-  extends ExternalApi
-  implements MetadataProvider
-{
+export class OpenLibraryProvider extends ExternalApi implements MetadataProvider {
   readonly source: MetadataSource = 'openlibrary';
 
   constructor() {
@@ -156,10 +151,7 @@ export class OpenLibraryProvider
   // Search
   // -----------------------------------------------------------------------
 
-  async searchByText(
-    query: string,
-    locale?: string
-  ): Promise<WorkMetadata[] | null> {
+  async searchByText(query: string, locale?: string): Promise<WorkMetadata[] | null> {
     try {
       const params: Record<string, string | number> = {
         q: query,
@@ -185,15 +177,10 @@ export class OpenLibraryProvider
     }
   }
 
-  async searchByIsbn(
-    isbn: string,
-    _locale?: string
-  ): Promise<WorkMetadata[] | null> {
+  async searchByIsbn(isbn: string, _locale?: string): Promise<WorkMetadata[] | null> {
     try {
       // Fetch the edition directly by ISBN
-      const edition = await this.get<OLEditionResponse>(
-        `/isbn/${isbn}.json`
-      );
+      const edition = await this.get<OLEditionResponse>(`/isbn/${isbn}.json`);
 
       if (!edition) return null;
 
@@ -234,15 +221,10 @@ export class OpenLibraryProvider
   // Work metadata
   // -----------------------------------------------------------------------
 
-  async getWork(
-    id: string,
-    _locale?: string
-  ): Promise<WorkMetadata | null> {
+  async getWork(id: string, _locale?: string): Promise<WorkMetadata | null> {
     try {
       const workId = normaliseWorkId(id);
-      const work = await this.get<OLWorkResponse>(
-        `/works/${workId}.json`
-      );
+      const work = await this.get<OLWorkResponse>(`/works/${workId}.json`);
       if (!work) return null;
       return this.workToWorkMetadata(work);
     } catch (e: unknown) {
@@ -256,15 +238,10 @@ export class OpenLibraryProvider
     }
   }
 
-  async getDescription(
-    id: string,
-    _locale?: string
-  ): Promise<string | null> {
+  async getDescription(id: string, _locale?: string): Promise<string | null> {
     try {
       const workId = normaliseWorkId(id);
-      const work = await this.get<OLWorkResponse>(
-        `/works/${workId}.json`
-      );
+      const work = await this.get<OLWorkResponse>(`/works/${workId}.json`);
       if (!work) return null;
       return extractDescription(work.description) ?? null;
     } catch (e: unknown) {
@@ -281,9 +258,7 @@ export class OpenLibraryProvider
   async getCover(id: string): Promise<string | null> {
     try {
       const workId = normaliseWorkId(id);
-      const work = await this.get<OLWorkResponse>(
-        `/works/${workId}.json`
-      );
+      const work = await this.get<OLWorkResponse>(`/works/${workId}.json`);
       if (!work?.covers?.[0]) return null;
       return `https://covers.openlibrary.org/b/id/${work.covers[0]}-L.jpg`;
     } catch (e: unknown) {
@@ -318,10 +293,7 @@ export class OpenLibraryProvider
 
     try {
       const workId = normaliseWorkId(id);
-      const data = await this.get<OLEditionsListResponse>(
-        `/works/${workId}/editions.json`,
-        { params: { limit: 50 } }
-      );
+      const data = await this.get<OLEditionsListResponse>(`/works/${workId}/editions.json`, { params: { limit: 50 } });
 
       if (!data.entries || data.entries.length === 0) return [];
 
@@ -352,9 +324,7 @@ export class OpenLibraryProvider
       title: doc.title,
       authors: doc.author_name?.map((name) => ({ name })),
       publishedDate: doc.first_publish_year?.toString(),
-      coverUrl: doc.cover_i
-        ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg`
-        : undefined,
+      coverUrl: doc.cover_i ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg` : undefined,
       pageCount: doc.number_of_pages_median,
       genres: doc.subject?.slice(0, 10),
       sourceUrl: `https://openlibrary.org${doc.key}`,
@@ -371,9 +341,7 @@ export class OpenLibraryProvider
       openLibraryWorkId: workId,
       title: work.title,
       description: extractDescription(work.description),
-      coverUrl: work.covers?.[0]
-        ? `https://covers.openlibrary.org/b/id/${work.covers[0]}-L.jpg`
-        : undefined,
+      coverUrl: work.covers?.[0] ? `https://covers.openlibrary.org/b/id/${work.covers[0]}-L.jpg` : undefined,
       genres: work.subjects?.slice(0, 10),
       sourceUrl: `https://openlibrary.org${work.key}`,
       source: 'openlibrary',
@@ -386,14 +354,9 @@ export class OpenLibraryProvider
    */
   private editionToWorkMetadata(edition: OLEditionResponse): WorkMetadata {
     return {
-      openLibraryWorkId: edition.works?.[0]?.key?.replace(
-        /^\/works\//,
-        ''
-      ),
+      openLibraryWorkId: edition.works?.[0]?.key?.replace(/^\/works\//, ''),
       title: edition.title ?? 'Unknown Title',
-      coverUrl: edition.covers?.[0]
-        ? `https://covers.openlibrary.org/b/id/${edition.covers[0]}-L.jpg`
-        : undefined,
+      coverUrl: edition.covers?.[0] ? `https://covers.openlibrary.org/b/id/${edition.covers[0]}-L.jpg` : undefined,
       pageCount: edition.number_of_pages,
       sourceUrl: `https://openlibrary.org${edition.key}`,
       source: 'openlibrary',
@@ -413,9 +376,7 @@ export class OpenLibraryProvider
       language: olLangToLocale(entry.languages?.[0]?.key),
       format: classifyOLFormat(entry.physical_format),
       pageCount: entry.number_of_pages,
-      coverUrl: entry.covers?.[0]
-        ? `https://covers.openlibrary.org/b/id/${entry.covers[0]}-L.jpg`
-        : undefined,
+      coverUrl: entry.covers?.[0] ? `https://covers.openlibrary.org/b/id/${entry.covers[0]}-L.jpg` : undefined,
       source: 'openlibrary',
     };
   }

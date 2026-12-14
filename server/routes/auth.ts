@@ -40,7 +40,9 @@ const accountLimiter = rateLimit({
   max: 10,
   keyGenerator: (req: Request) => {
     const email = req.body?.email;
-    return typeof email === 'string' ? `account:${email.toLowerCase().trim()}` : ipKeyGenerator(req.ip ?? '127.0.0.1', 56);
+    return typeof email === 'string'
+      ? `account:${email.toLowerCase().trim()}`
+      : ipKeyGenerator(req.ip ?? '127.0.0.1', 56);
   },
   message: { error: 'Too many login attempts for this account, please try again later' },
   standardHeaders: true,
@@ -165,7 +167,9 @@ router.post('/reset-password', resetLimiter, async (req: Request, res: Response)
         const resetUrl = `${baseUrl}/login/reset-password/${user.resetPasswordGuid}`;
         await emailAgent.sendPasswordReset(user.email, resetUrl, settings.main.appTitle);
       } else if (!baseUrl) {
-        logger.warn('Password reset requested but applicationUrl is not configured — email not sent', { userId: user.id });
+        logger.warn('Password reset requested but applicationUrl is not configured — email not sent', {
+          userId: user.id,
+        });
       }
     }
 

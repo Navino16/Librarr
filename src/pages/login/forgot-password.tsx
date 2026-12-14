@@ -41,14 +41,14 @@ export default function ForgotPasswordPage() {
   return (
     <>
       <Head>
-        <title>{t('forgotPassword')} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {t('forgotPassword')} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div className="min-h-screen bg-librarr-bg flex items-center justify-center px-4">
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-librarr-primary mb-2">
-              {settings?.appTitle || 'Librarr'}
-            </h1>
+            <h1 className="text-4xl font-bold text-librarr-primary mb-2">{settings?.appTitle || 'Librarr'}</h1>
             <p className="text-librarr-text-muted">{t('forgotPasswordDescription')}</p>
           </div>
 
@@ -91,11 +91,7 @@ export default function ForgotPasswordPage() {
                       required
                     />
                   </div>
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="btn-primary w-full disabled:opacity-50"
-                  >
+                  <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-50">
                     {loading ? t('sending') : t('sendResetLink')}
                   </button>
                 </form>

@@ -1,11 +1,4 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  CreateDateColumn,
-  ManyToOne,
-  Index,
-} from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, Index } from 'typeorm';
 import { Work } from './Work';
 import { Edition } from './Edition';
 
@@ -15,9 +8,13 @@ export class WorkAvailability {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => Work, (work) => work.availability, {
-    onDelete: 'CASCADE',
-  })
+  @ManyToOne(
+    () => Work,
+    (work) => work.availability,
+    {
+      onDelete: 'CASCADE',
+    }
+  )
   work: Work;
 
   // 'ebook' | 'audiobook'

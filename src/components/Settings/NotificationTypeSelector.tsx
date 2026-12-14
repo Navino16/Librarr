@@ -21,20 +21,17 @@ interface NotificationTypeSelectorProps {
   allowedTypes?: number;
 }
 
-export default function NotificationTypeSelector({
-  value,
-  onChange,
-  allowedTypes,
-}: NotificationTypeSelectorProps) {
+export default function NotificationTypeSelector({ value, onChange, allowedTypes }: NotificationTypeSelectorProps) {
   const t = useTranslations('notification');
 
   const toggle = (bitValue: number) => {
     onChange(value ^ bitValue);
   };
 
-  const visibleTypes = allowedTypes != null
-    ? NOTIFICATION_TYPES.filter((nt) => (allowedTypes & nt.value) === nt.value)
-    : NOTIFICATION_TYPES;
+  const visibleTypes =
+    allowedTypes != null
+      ? NOTIFICATION_TYPES.filter((nt) => (allowedTypes & nt.value) === nt.value)
+      : NOTIFICATION_TYPES;
 
   const requestTypes = visibleTypes.filter((nt) => nt.group === 'requests');
   const issueTypes = visibleTypes.filter((nt) => nt.group === 'issues');
@@ -43,9 +40,7 @@ export default function NotificationTypeSelector({
     <div className="space-y-4">
       {requestTypes.length > 0 && (
         <div>
-          <h4 className="text-sm font-medium text-librarr-text-muted mb-2">
-            {t('typeGroupRequests')}
-          </h4>
+          <h4 className="text-sm font-medium text-librarr-text-muted mb-2">{t('typeGroupRequests')}</h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {requestTypes.map((nt) => (
               <label key={nt.key} className="flex items-center gap-2 text-sm">
@@ -63,9 +58,7 @@ export default function NotificationTypeSelector({
       )}
       {issueTypes.length > 0 && (
         <div>
-          <h4 className="text-sm font-medium text-librarr-text-muted mb-2">
-            {t('typeGroupIssues')}
-          </h4>
+          <h4 className="text-sm font-medium text-librarr-text-muted mb-2">{t('typeGroupIssues')}</h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {issueTypes.map((nt) => (
               <label key={nt.key} className="flex items-center gap-2 text-sm">

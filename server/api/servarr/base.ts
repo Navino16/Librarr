@@ -1,10 +1,5 @@
 import ExternalApi from '../externalapi';
-import type {
-  ServarrProfile,
-  ServarrRootFolder,
-  ServarrTag,
-  ServarrQueueItem,
-} from '@server/types/servarr';
+import type { ServarrProfile, ServarrRootFolder, ServarrTag, ServarrQueueItem } from '@server/types/servarr';
 
 export type {
   ServarrProfile,

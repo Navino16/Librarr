@@ -45,10 +45,7 @@ setup('seed database and create auth states', async () => {
 
   // Save admin storage state
   const adminState = await adminContext.storageState();
-  fs.writeFileSync(
-    path.join(AUTH_DIR, 'admin.json'),
-    JSON.stringify(adminState, null, 2)
-  );
+  fs.writeFileSync(path.join(AUTH_DIR, 'admin.json'), JSON.stringify(adminState, null, 2));
   await adminContext.dispose();
 
   // --- User setup ---
@@ -64,9 +61,6 @@ setup('seed database and create auth states', async () => {
 
   // Save user storage state
   const userState = await userContext.storageState();
-  fs.writeFileSync(
-    path.join(AUTH_DIR, 'user.json'),
-    JSON.stringify(userState, null, 2)
-  );
+  fs.writeFileSync(path.join(AUTH_DIR, 'user.json'), JSON.stringify(userState, null, 2));
   await userContext.dispose();
 });

@@ -130,10 +130,7 @@ class CacheRegistry {
 // Default global cache (legacy — used by bookinfo & musicbrainz APIs)
 // ---------------------------------------------------------------------------
 
-const cacheManager = CacheRegistry.register(
-  'global',
-  new CacheManager()
-);
+const cacheManager = CacheRegistry.register('global', new CacheManager());
 
 export { CacheManager, CacheRegistry };
 export default cacheManager;

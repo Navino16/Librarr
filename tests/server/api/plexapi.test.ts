@@ -26,9 +26,7 @@ beforeEach(() => {
     post: vi.fn(),
     interceptors: { response: { use: vi.fn() } },
   };
-  mockedAxiosCreate.mockReturnValue(
-    mockAxiosInstance as unknown as AxiosInstance
-  );
+  mockedAxiosCreate.mockReturnValue(mockAxiosInstance as unknown as AxiosInstance);
 });
 
 describe('PlexApi — constructor', () => {
@@ -54,10 +52,7 @@ describe('PlexApi — testConnection()', () => {
     const api = new PlexApi('http://plex:32400', 'token');
     const result = await api.testConnection();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/identity',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/identity', undefined);
     expect(result).toBe(true);
   });
 
@@ -68,10 +63,7 @@ describe('PlexApi — testConnection()', () => {
     const result = await api.testConnection();
 
     expect(result).toBe(false);
-    expect(logger.warn).toHaveBeenCalledWith(
-      'Plex connection test failed',
-      expect.any(Object)
-    );
+    expect(logger.warn).toHaveBeenCalledWith('Plex connection test failed', expect.any(Object));
   });
 });
 
@@ -88,10 +80,7 @@ describe('PlexApi — getLibraries()', () => {
     const api = new PlexApi('http://plex:32400', 'token');
     const result = await api.getLibraries();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/library/sections',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/library/sections', undefined);
     expect(result).toEqual(directories);
   });
 
@@ -113,10 +102,7 @@ describe('PlexApi — getLibraries()', () => {
     const result = await api.getLibraries();
 
     expect(result).toEqual([]);
-    expect(logger.error).toHaveBeenCalledWith(
-      'Plex get libraries error',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Plex get libraries error', expect.any(Object));
   });
 });
 
@@ -133,10 +119,7 @@ describe('PlexApi — getLibraryItems()', () => {
     const api = new PlexApi('http://plex:32400', 'token');
     const result = await api.getLibraryItems('3');
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/library/sections/3/all',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/library/sections/3/all', undefined);
     expect(result).toEqual(metadata);
   });
 
@@ -158,9 +141,6 @@ describe('PlexApi — getLibraryItems()', () => {
     const result = await api.getLibraryItems('3');
 
     expect(result).toEqual([]);
-    expect(logger.error).toHaveBeenCalledWith(
-      'Plex get library items error',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Plex get library items error', expect.any(Object));
   });
 });

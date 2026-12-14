@@ -39,9 +39,7 @@ test.describe('Jobs Settings Page', () => {
     await setupRoutes(page);
     await page.goto('/settings/jobs');
 
-    await expect(
-      page.getByRole('heading', { name: 'Jobs & Cache' })
-    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Jobs & Cache' })).toBeVisible();
 
     // All job names visible
     await expect(page.getByText('Download Sync')).toBeVisible();

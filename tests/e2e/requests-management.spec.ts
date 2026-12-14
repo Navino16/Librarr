@@ -86,9 +86,7 @@ test.describe('Requests Management - Admin', () => {
         const statusParam = url.searchParams.get('status');
 
         if (statusParam) {
-          const filtered = mockRequests.results.filter(
-            (r) => r.status === Number(statusParam)
-          );
+          const filtered = mockRequests.results.filter((r) => r.status === Number(statusParam));
           route.fulfill({
             status: 200,
             contentType: 'application/json',

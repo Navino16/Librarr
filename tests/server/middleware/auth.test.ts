@@ -21,7 +21,13 @@ vi.mock('@server/lib/settings', () => ({
   },
 }));
 
-import { isAuthenticated, requirePermission, authOrSetup, checkUser, invalidateUserCache } from '@server/middleware/auth';
+import {
+  isAuthenticated,
+  requirePermission,
+  authOrSetup,
+  checkUser,
+  invalidateUserCache,
+} from '@server/middleware/auth';
 import Settings from '@server/lib/settings';
 import dataSource from '@server/datasource';
 

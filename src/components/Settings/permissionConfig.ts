@@ -8,9 +8,7 @@ export interface PermissionCategory {
 export const permissionCategories: PermissionCategory[] = [
   {
     labelKey: 'categoryUserManagement',
-    entries: [
-      { key: 'permManageUsers', value: Permission.MANAGE_USERS },
-    ],
+    entries: [{ key: 'permManageUsers', value: Permission.MANAGE_USERS }],
   },
   {
     labelKey: 'categoryRequestCreation',
@@ -54,9 +52,7 @@ export const permissionCategories: PermissionCategory[] = [
   },
   {
     labelKey: 'categoryQuotas',
-    entries: [
-      { key: 'permBypassQuota', value: Permission.BYPASS_QUOTA },
-    ],
+    entries: [{ key: 'permBypassQuota', value: Permission.BYPASS_QUOTA }],
   },
   {
     labelKey: 'categorySettings',

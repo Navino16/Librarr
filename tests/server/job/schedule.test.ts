@@ -76,9 +76,9 @@ describe('schedule', () => {
       initScheduler();
 
       // 7 "Scheduled job:" lines
-      const scheduledLogs = vi.mocked(logger.info).mock.calls.filter(
-        (args: unknown[]) => typeof args[0] === 'string' && args[0].startsWith('Scheduled job:')
-      );
+      const scheduledLogs = vi
+        .mocked(logger.info)
+        .mock.calls.filter((args: unknown[]) => typeof args[0] === 'string' && args[0].startsWith('Scheduled job:'));
       expect(scheduledLogs.length).toBe(7);
     });
 
@@ -200,9 +200,13 @@ describe('schedule', () => {
       resolveDownload();
       // Let microtasks settle
       await vi.waitFor(() => {
-        expect(vi.mocked(logger.info).mock.calls.some(
-          (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job download-sync completed')
-        )).toBe(true);
+        expect(
+          vi
+            .mocked(logger.info)
+            .mock.calls.some(
+              (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job download-sync completed')
+            )
+        ).toBe(true);
       });
     });
 
@@ -222,9 +226,13 @@ describe('schedule', () => {
       expect(result).toBe(true);
 
       await vi.waitFor(() => {
-        expect(vi.mocked(logger.info).mock.calls.some(
-          (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job download-sync completed')
-        )).toBe(true);
+        expect(
+          vi
+            .mocked(logger.info)
+            .mock.calls.some(
+              (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job download-sync completed')
+            )
+        ).toBe(true);
       });
     });
 
@@ -243,9 +251,13 @@ describe('schedule', () => {
       expect(runJob('availability-sync')).toBe(true);
 
       await vi.waitFor(() => {
-        expect(vi.mocked(logger.info).mock.calls.some(
-          (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job availability-sync completed')
-        )).toBe(true);
+        expect(
+          vi
+            .mocked(logger.info)
+            .mock.calls.some(
+              (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job availability-sync completed')
+            )
+        ).toBe(true);
       });
     });
 
@@ -264,9 +276,13 @@ describe('schedule', () => {
       expect(runJob('readarr-scan')).toBe(true);
 
       await vi.waitFor(() => {
-        expect(vi.mocked(logger.info).mock.calls.some(
-          (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job readarr-scan completed')
-        )).toBe(true);
+        expect(
+          vi
+            .mocked(logger.info)
+            .mock.calls.some(
+              (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job readarr-scan completed')
+            )
+        ).toBe(true);
       });
     });
 
@@ -285,9 +301,13 @@ describe('schedule', () => {
       expect(runJob('lidarr-scan')).toBe(true);
 
       await vi.waitFor(() => {
-        expect(vi.mocked(logger.info).mock.calls.some(
-          (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job lidarr-scan completed')
-        )).toBe(true);
+        expect(
+          vi
+            .mocked(logger.info)
+            .mock.calls.some(
+              (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job lidarr-scan completed')
+            )
+        ).toBe(true);
       });
     });
 
@@ -306,9 +326,13 @@ describe('schedule', () => {
       expect(runJob('media-server-sync')).toBe(true);
 
       await vi.waitFor(() => {
-        expect(vi.mocked(logger.info).mock.calls.some(
-          (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job media-server-sync completed')
-        )).toBe(true);
+        expect(
+          vi
+            .mocked(logger.info)
+            .mock.calls.some(
+              (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job media-server-sync completed')
+            )
+        ).toBe(true);
       });
     });
 
@@ -327,9 +351,13 @@ describe('schedule', () => {
       expect(runJob('download-sync-reset')).toBe(true);
 
       await vi.waitFor(() => {
-        expect(vi.mocked(logger.info).mock.calls.some(
-          (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job download-sync-reset completed')
-        )).toBe(true);
+        expect(
+          vi
+            .mocked(logger.info)
+            .mock.calls.some(
+              (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job download-sync-reset completed')
+            )
+        ).toBe(true);
       });
     });
 
@@ -348,9 +376,13 @@ describe('schedule', () => {
       runJob('download-sync');
 
       await vi.waitFor(() => {
-        expect(vi.mocked(logger.error).mock.calls.some(
-          (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job download-sync failed')
-        )).toBe(true);
+        expect(
+          vi
+            .mocked(logger.error)
+            .mock.calls.some(
+              (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Manual job download-sync failed')
+            )
+        ).toBe(true);
       });
     });
   });
@@ -370,9 +402,9 @@ describe('schedule', () => {
       // cancel called 7 times (once per job)
       expect(mockJob.cancel).toHaveBeenCalledTimes(7);
 
-      const cancelledLogs = vi.mocked(logger.info).mock.calls.filter(
-        (args: unknown[]) => typeof args[0] === 'string' && args[0].startsWith('Cancelled job:')
-      );
+      const cancelledLogs = vi
+        .mocked(logger.info)
+        .mock.calls.filter((args: unknown[]) => typeof args[0] === 'string' && args[0].startsWith('Cancelled job:'));
       expect(cancelledLogs.length).toBe(7);
     });
   });
@@ -407,9 +439,11 @@ describe('schedule', () => {
       // Call again while running
       await capturedCallback!();
 
-      expect(vi.mocked(logger.debug).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('skipped: already running')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.debug)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('skipped: already running'))
+      ).toBe(true);
 
       resolveDownload();
       await p1;
@@ -433,12 +467,12 @@ describe('schedule', () => {
 
       await capturedCallback!();
 
-      expect(vi.mocked(logger.info).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('started')
-      )).toBe(true);
-      expect(vi.mocked(logger.info).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('completed')
-      )).toBe(true);
+      expect(
+        vi.mocked(logger.info).mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('started'))
+      ).toBe(true);
+      expect(
+        vi.mocked(logger.info).mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('completed'))
+      ).toBe(true);
     });
 
     it('catches error and logs failed', async () => {
@@ -459,9 +493,9 @@ describe('schedule', () => {
 
       await capturedCallback!();
 
-      expect(vi.mocked(logger.error).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('failed')
-      )).toBe(true);
+      expect(
+        vi.mocked(logger.error).mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('failed'))
+      ).toBe(true);
     });
 
     it('image-cache-cleanup callback does nothing when cache not found', async () => {
@@ -481,9 +515,11 @@ describe('schedule', () => {
       // image-cache-cleanup is the 7th registered job (index 6)
       await callbacks[6]();
 
-      expect(vi.mocked(logger.info).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Image cache flushed')
-      )).toBe(false);
+      expect(
+        vi
+          .mocked(logger.info)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Image cache flushed'))
+      ).toBe(false);
     });
 
     it('image-cache-cleanup callback flushes cache when present', async () => {
@@ -505,9 +541,11 @@ describe('schedule', () => {
       await callbacks[6]();
 
       expect(mockFlush).toHaveBeenCalled();
-      expect(vi.mocked(logger.info).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Image cache flushed')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.info)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Image cache flushed'))
+      ).toBe(true);
     });
   });
 });

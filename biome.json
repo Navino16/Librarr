@@ -6,9 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": [
-      "**/*.{ts,tsx,js,mjs,cjs,json,css}"
-    ]
+    "includes": ["**/*.{ts,tsx,js,mjs,cjs,json,css}"]
   },
   "formatter": {
     "enabled": true,
@@ -62,11 +60,12 @@
   },
   "overrides": [
     {
-      "includes": [
-        "tests/**"
-      ],
+      "includes": ["tests/**"],
       "linter": {
         "rules": {
+          "complexity": {
+            "useArrowFunction": "off"
+          },
           "suspicious": {
             "noExplicitAny": "off"
           }

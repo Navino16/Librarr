@@ -21,8 +21,7 @@ class JellyfinApi extends ExternalApi {
     super({
       baseUrl: serverUrl,
       headers: {
-        'X-Emby-Authorization':
-          'MediaBrowser Client="Librarr", Device="Server", DeviceId="librarr", Version="0.1.0"',
+        'X-Emby-Authorization': 'MediaBrowser Client="Librarr", Device="Server", DeviceId="librarr", Version="0.1.0"',
       },
     });
     this.serverUrl = serverUrl;
@@ -33,10 +32,10 @@ class JellyfinApi extends ExternalApi {
     password: string
   ): Promise<{ userId: string; token: string; username: string; isAdmin: boolean } | null> {
     try {
-      const result = await this.post<JellyfinAuthResponse>(
-        '/Users/AuthenticateByName',
-        { Username: username, Pw: password }
-      );
+      const result = await this.post<JellyfinAuthResponse>('/Users/AuthenticateByName', {
+        Username: username,
+        Pw: password,
+      });
 
       return {
         userId: result.User.Id,
@@ -83,10 +82,9 @@ class JellyfinApi extends ExternalApi {
 
   async getLibraries(apiKey: string): Promise<JellyfinLibrary[]> {
     try {
-      const result = await this.get<JellyfinLibrary[]>(
-        '/Library/VirtualFolders',
-        { headers: { 'X-Emby-Token': apiKey } }
-      );
+      const result = await this.get<JellyfinLibrary[]>('/Library/VirtualFolders', {
+        headers: { 'X-Emby-Token': apiKey },
+      });
       return result || [];
     } catch (e) {
       logger.error('Jellyfin get libraries error', { error: e });
@@ -94,22 +92,16 @@ class JellyfinApi extends ExternalApi {
     }
   }
 
-  async getLibraryItems(
-    parentId: string,
-    apiKey: string
-  ): Promise<JellyfinLibraryItem[]> {
+  async getLibraryItems(parentId: string, apiKey: string): Promise<JellyfinLibraryItem[]> {
     try {
-      const result = await this.get<{ Items: JellyfinLibraryItem[] }>(
-        '/Items',
-        {
-          params: {
-            ParentId: parentId,
-            Recursive: 'true',
-            Fields: 'ProviderIds',
-          },
-          headers: { 'X-Emby-Token': apiKey },
-        }
-      );
+      const result = await this.get<{ Items: JellyfinLibraryItem[] }>('/Items', {
+        params: {
+          ParentId: parentId,
+          Recursive: 'true',
+          Fields: 'ProviderIds',
+        },
+        headers: { 'X-Emby-Token': apiKey },
+      });
       return result.Items || [];
     } catch (e) {
       logger.error('Jellyfin get library items error', { error: e });

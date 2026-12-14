@@ -28,7 +28,10 @@ vi.mock('winston', () => {
   formatFn.errors = () => makeFormatter();
   formatFn.json = () => makeFormatter();
   formatFn.colorize = () => makeFormatter();
-  formatFn.printf = (fn: (...args: any[]) => any) => { capturedPrintf.fn = fn; return { transform: fn }; };
+  formatFn.printf = (fn: (...args: any[]) => any) => {
+    capturedPrintf.fn = fn;
+    return { transform: fn };
+  };
 
   return {
     default: {
@@ -74,7 +77,13 @@ describe('logger', () => {
     });
 
     it('includes meta JSON when extra fields present', () => {
-      const result = getPrintf()({ timestamp: '2024-01-01', level: 'warn', message: 'test', service: 'librarr', userId: 42 });
+      const result = getPrintf()({
+        timestamp: '2024-01-01',
+        level: 'warn',
+        message: 'test',
+        service: 'librarr',
+        userId: 42,
+      });
       expect(result).toContain('2024-01-01 [warn]: test');
       expect(result).toContain('"userId":42');
     });

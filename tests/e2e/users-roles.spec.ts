@@ -3,15 +3,36 @@ import { test, expect } from './fixtures';
 test.describe('Users Page - Role Assignment & Interactions', () => {
   const mockUsers = {
     results: [
-      { id: 1, username: 'admin', email: 'admin@admin.com', userType: 3, permissions: 0xFFFFFFFF, createdAt: '2026-01-01T00:00:00Z' },
-      { id: 2, username: 'manager', email: 'manager@test.com', userType: 3, permissions: 4095, createdAt: '2026-02-01T00:00:00Z' },
-      { id: 3, username: 'basicuser', email: 'basic@test.com', userType: 3, permissions: 1, createdAt: '2026-03-01T00:00:00Z' },
+      {
+        id: 1,
+        username: 'admin',
+        email: 'admin@admin.com',
+        userType: 3,
+        permissions: 0xffffffff,
+        createdAt: '2026-01-01T00:00:00Z',
+      },
+      {
+        id: 2,
+        username: 'manager',
+        email: 'manager@test.com',
+        userType: 3,
+        permissions: 4095,
+        createdAt: '2026-02-01T00:00:00Z',
+      },
+      {
+        id: 3,
+        username: 'basicuser',
+        email: 'basic@test.com',
+        userType: 3,
+        permissions: 1,
+        createdAt: '2026-03-01T00:00:00Z',
+      },
     ],
     pageInfo: { pages: 1, page: 0, results: 3 },
   };
 
   const mockRoles = [
-    { id: 1, name: 'Admin', permissions: 0xFFFFFFFF, isDefault: false },
+    { id: 1, name: 'Admin', permissions: 0xffffffff, isDefault: false },
     { id: 2, name: 'Manager', permissions: 4095, isDefault: true },
     { id: 3, name: 'User', permissions: 1, isDefault: false },
   ];

@@ -114,7 +114,14 @@ test.describe('Home / Discover Page', () => {
             {
               request: { id: 1, format: 'ebook', status: 1 },
               requests: [{ format: 'ebook', status: 1 }],
-              work: { id: 10, title: 'Recently Requested Book', coverUrl: null, status: 2, ebookAvailable: false, audiobookAvailable: false },
+              work: {
+                id: 10,
+                title: 'Recently Requested Book',
+                coverUrl: null,
+                status: 2,
+                ebookAvailable: false,
+                audiobookAvailable: false,
+              },
             },
           ],
         }),

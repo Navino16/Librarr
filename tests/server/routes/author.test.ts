@@ -5,21 +5,15 @@ import { mockReq, mockRes } from './_testHelper';
 // Hoisted mocks
 // ---------------------------------------------------------------------------
 
-const {
-  handlers,
-  mockGetAuthor,
-  mockGetAuthorBooks,
-  mockGetInstance,
-  mockAuthorFindOne,
-  mockEnrichBookResults,
-} = vi.hoisted(() => ({
-  handlers: {} as Record<string, (...args: any[]) => any>,
-  mockGetAuthor: vi.fn(),
-  mockGetAuthorBooks: vi.fn(),
-  mockGetInstance: vi.fn(),
-  mockAuthorFindOne: vi.fn(),
-  mockEnrichBookResults: vi.fn(),
-}));
+const { handlers, mockGetAuthor, mockGetAuthorBooks, mockGetInstance, mockAuthorFindOne, mockEnrichBookResults } =
+  vi.hoisted(() => ({
+    handlers: {} as Record<string, (...args: any[]) => any>,
+    mockGetAuthor: vi.fn(),
+    mockGetAuthorBooks: vi.fn(),
+    mockGetInstance: vi.fn(),
+    mockAuthorFindOne: vi.fn(),
+    mockEnrichBookResults: vi.fn(),
+  }));
 
 // Sentinel class for getRepository dispatch
 class MockAuthor {}
@@ -114,10 +108,7 @@ function fakeLocalAuthor(overrides: Record<string, any> = {}) {
     bio: 'Local bio',
     photoUrl: 'http://local/photo.jpg',
     sourceUrl: 'http://local/source',
-    works: [
-      { work: { id: 10, title: 'Work A' } },
-      { work: { id: 20, title: 'Work B' } },
-    ],
+    works: [{ work: { id: 10, title: 'Work A' } }, { work: { id: 20, title: 'Work B' } }],
     ...overrides,
   };
 }
@@ -170,10 +161,7 @@ describe('routes/author', () => {
       mockGetAuthor.mockResolvedValue(externalAuthor);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: '1' }, user: { settings: { locale: 'fr' } } }),
-        res
-      );
+      await handler(mockReq({ params: { id: '1' }, user: { settings: { locale: 'fr' } } }), res);
 
       // Should look up local author by numeric ID
       expect(mockAuthorFindOne).toHaveBeenCalledWith(
@@ -349,10 +337,7 @@ describe('routes/author', () => {
       mockGetAuthor.mockResolvedValue(fakeExternalAuthor());
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: '1' }, user: { settings: { locale: 'de' } } }),
-        res
-      );
+      await handler(mockReq({ params: { id: '1' }, user: { settings: { locale: 'de' } } }), res);
 
       expect(mockGetAuthor).toHaveBeenCalledWith('hc-author-1', 'de');
     });
@@ -413,15 +398,10 @@ describe('routes/author', () => {
       mockEnrichBookResults.mockResolvedValue([]);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: '5' }, query: {} }),
-        res
-      );
+      await handler(mockReq({ params: { id: '5' }, query: {} }), res);
 
       // Should have resolved the local author
-      expect(mockAuthorFindOne).toHaveBeenCalledWith(
-        expect.objectContaining({ where: { id: 5 } })
-      );
+      expect(mockAuthorFindOne).toHaveBeenCalledWith(expect.objectContaining({ where: { id: 5 } }));
       // Should use the resolved hardcoverId for the API call
       expect(mockGetAuthorBooks).toHaveBeenCalledWith('resolved-hc-id', 1, 20, undefined);
     });
@@ -431,10 +411,7 @@ describe('routes/author', () => {
       mockEnrichBookResults.mockResolvedValue([]);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: 'string-hc-id' }, query: {} }),
-        res
-      );
+      await handler(mockReq({ params: { id: 'string-hc-id' }, query: {} }), res);
 
       // parseId('string-hc-id') returns null, so no DB lookup
       expect(mockAuthorFindOne).not.toHaveBeenCalled();
@@ -447,10 +424,7 @@ describe('routes/author', () => {
       mockEnrichBookResults.mockResolvedValue([]);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: '42' }, query: {} }),
-        res
-      );
+      await handler(mockReq({ params: { id: '42' }, query: {} }), res);
 
       // Local lookup returns null, so hardcoverAuthorId stays as '42'
       expect(mockGetAuthorBooks).toHaveBeenCalledWith('42', 1, 20, undefined);
@@ -461,10 +435,7 @@ describe('routes/author', () => {
       mockEnrichBookResults.mockResolvedValue([]);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: 'hc-1' }, query: { limit: '999' } }),
-        res
-      );
+      await handler(mockReq({ params: { id: 'hc-1' }, query: { limit: '999' } }), res);
 
       // Math.min(999, 100) = 100
       expect(mockGetAuthorBooks).toHaveBeenCalledWith('hc-1', 1, 100, undefined);
@@ -475,10 +446,7 @@ describe('routes/author', () => {
       mockEnrichBookResults.mockResolvedValue([]);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: 'hc-1' }, query: {} }),
-        res
-      );
+      await handler(mockReq({ params: { id: 'hc-1' }, query: {} }), res);
 
       expect(mockGetAuthorBooks).toHaveBeenCalledWith('hc-1', 1, 20, undefined);
     });
@@ -488,10 +456,7 @@ describe('routes/author', () => {
       mockEnrichBookResults.mockResolvedValue([]);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: 'hc-1' }, query: { page: '0' } }),
-        res
-      );
+      await handler(mockReq({ params: { id: 'hc-1' }, query: { page: '0' } }), res);
 
       // Math.max(1, 0) = 1 — but safeInt('0', 1) returns 0, then Math.max(1, 0) = 1
       expect(mockGetAuthorBooks).toHaveBeenCalledWith('hc-1', 1, 20, undefined);

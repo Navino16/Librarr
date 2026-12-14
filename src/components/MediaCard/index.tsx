@@ -152,11 +152,7 @@ const formatStateLabelKeys: Record<FormatState, string> = {
 
 // --- Helpers ---
 
-function getFormatState(
-  format: 'ebook' | 'audiobook',
-  isAvailable: boolean,
-  requests: RequestInfo[]
-): FormatState {
+function getFormatState(format: 'ebook' | 'audiobook', isAvailable: boolean, requests: RequestInfo[]): FormatState {
   // Available in library takes priority
   if (isAvailable) return 'available';
 
@@ -182,11 +178,7 @@ function getFormatState(
   return 'none';
 }
 
-function deriveRingClass(
-  status: number | undefined,
-  ebookState: FormatState,
-  audiobookState: FormatState
-): string {
+function deriveRingClass(status: number | undefined, ebookState: FormatState, audiobookState: FormatState): string {
   // If we have per-format info, derive a combined ring
   const states = [ebookState, audiobookState];
   const hasAvailable = states.includes('available');
@@ -239,9 +231,7 @@ export default function MediaCard({
   const ringClass = useMemo(() => {
     if (type === 'music') {
       // Music: simple status ring
-      return status && status > WorkStatus.UNKNOWN
-        ? statusRingClasses[status] || ''
-        : '';
+      return status && status > WorkStatus.UNKNOWN ? statusRingClasses[status] || '' : '';
     }
     return deriveRingClass(status, ebookState, audiobookState);
   }, [type, status, ebookState, audiobookState]);
@@ -259,10 +249,12 @@ export default function MediaCard({
   const FallbackIcon = type === 'book' ? BookFallbackIcon : MusicIcon;
 
   return (
-    <Link href={href} className="group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-librarr-primary rounded-lg" title={tooltipText}>
-      <div
-        className={`relative aspect-[2/3] rounded-lg overflow-hidden bg-librarr-bg-lighter mb-2 ${ringClass}`}
-      >
+    <Link
+      href={href}
+      className="group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-librarr-primary rounded-lg"
+      title={tooltipText}
+    >
+      <div className={`relative aspect-[2/3] rounded-lg overflow-hidden bg-librarr-bg-lighter mb-2 ${ringClass}`}>
         {coverUrl ? (
           <CoverImage
             src={coverUrl}
@@ -294,9 +286,7 @@ export default function MediaCard({
                 }`}
               >
                 <EbookIcon className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                <span
-                  className={`w-1.5 h-1.5 rounded-full ${dotColors[ebookState]}`}
-                />
+                <span className={`w-1.5 h-1.5 rounded-full ${dotColors[ebookState]}`} />
               </span>
             )}
             {showAudiobook && (
@@ -306,18 +296,14 @@ export default function MediaCard({
                 }`}
               >
                 <AudiobookIcon className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                <span
-                  className={`w-1.5 h-1.5 rounded-full ${dotColors[audiobookState]}`}
-                />
+                <span className={`w-1.5 h-1.5 rounded-full ${dotColors[audiobookState]}`} />
               </span>
             )}
           </div>
         )}
       </div>
       <h3 className="text-sm font-medium truncate">{title}</h3>
-      {subtitle && (
-        <p className="text-xs text-librarr-text-muted truncate">{subtitle}</p>
-      )}
+      {subtitle && <p className="text-xs text-librarr-text-muted truncate">{subtitle}</p>}
     </Link>
   );
 }

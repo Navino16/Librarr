@@ -232,9 +232,7 @@ describe('routes/book', () => {
           where: { work: { id: 1 } },
         })
       );
-      expect(res.json).toHaveBeenCalledWith(
-        expect.objectContaining({ title: 'Test Book', requests })
-      );
+      expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ title: 'Test Book', requests }));
     });
 
     it('fallback to hardcoverId when numeric ID not found', async () => {
@@ -249,17 +247,15 @@ describe('routes/book', () => {
       mockRequestFind.mockResolvedValue(requests);
 
       const res = mockRes();
-      await handler(mockReq({ params: { id: '42' }, user: { id: 5, permissions: 2, settings: { locale: 'en' } } }), res);
+      await handler(
+        mockReq({ params: { id: '42' }, user: { id: 5, permissions: 2, settings: { locale: 'en' } } }),
+        res
+      );
 
       // Should have called findOne twice
       expect(mockWorkFindOne).toHaveBeenCalledTimes(2);
-      expect(mockWorkFindOne).toHaveBeenNthCalledWith(
-        2,
-        expect.objectContaining({ where: { hardcoverId: '42' } })
-      );
-      expect(res.json).toHaveBeenCalledWith(
-        expect.objectContaining({ id: 7, requests })
-      );
+      expect(mockWorkFindOne).toHaveBeenNthCalledWith(2, expect.objectContaining({ where: { hardcoverId: '42' } }));
+      expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ id: 7, requests }));
     });
 
     it('fallback to external metadata when not found locally', async () => {
@@ -269,10 +265,7 @@ describe('routes/book', () => {
       mockResolveWork.mockResolvedValue(metadata);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: '999' }, user: { settings: { locale: 'fr' } } }),
-        res
-      );
+      await handler(mockReq({ params: { id: '999' }, user: { settings: { locale: 'fr' } } }), res);
 
       expect(mockResolveWork).toHaveBeenCalledWith('999', 'fr');
       expect(res.json).toHaveBeenCalledWith({ metadata, work: null });
@@ -296,17 +289,16 @@ describe('routes/book', () => {
       mockRequestFind.mockResolvedValue(requests);
 
       const res = mockRes();
-      await handler(mockReq({ params: { id: 'abc-def' }, user: { id: 5, permissions: 2, settings: { locale: 'en' } } }), res);
+      await handler(
+        mockReq({ params: { id: 'abc-def' }, user: { id: 5, permissions: 2, settings: { locale: 'en' } } }),
+        res
+      );
 
       // parseInt('abc-def', 10) is NaN → skip loadWorkWithRelations
       // Go straight to hardcoverId lookup
       expect(mockWorkFindOne).toHaveBeenCalledTimes(1);
-      expect(mockWorkFindOne).toHaveBeenCalledWith(
-        expect.objectContaining({ where: { hardcoverId: 'abc-def' } })
-      );
-      expect(res.json).toHaveBeenCalledWith(
-        expect.objectContaining({ hardcoverId: 'abc-def', requests })
-      );
+      expect(mockWorkFindOne).toHaveBeenCalledWith(expect.objectContaining({ where: { hardcoverId: 'abc-def' } }));
+      expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ hardcoverId: 'abc-def', requests }));
     });
 
     it('uses default locale "en" when user has no locale setting', async () => {
@@ -419,7 +411,13 @@ describe('routes/book', () => {
       mockResolveWork.mockResolvedValue(null);
 
       const res = mockRes();
-      await handler(mockReq({ params: { hardcoverId: 'nonexistent' }, user: { id: 5, permissions: 2, settings: { locale: 'en' } } }), res);
+      await handler(
+        mockReq({
+          params: { hardcoverId: 'nonexistent' },
+          user: { id: 5, permissions: 2, settings: { locale: 'en' } },
+        }),
+        res
+      );
 
       expect(res.status).toHaveBeenCalledWith(404);
       expect(res.json).toHaveBeenCalledWith({ error: 'Book not found' });
@@ -431,7 +429,10 @@ describe('routes/book', () => {
       mockResolveWork.mockResolvedValue(metadata);
 
       const res = mockRes();
-      await handler(mockReq({ params: { hardcoverId: 'hc-new' }, user: { id: 5, permissions: 2, settings: { locale: 'en' } } }), res);
+      await handler(
+        mockReq({ params: { hardcoverId: 'hc-new' }, user: { id: 5, permissions: 2, settings: { locale: 'en' } } }),
+        res
+      );
 
       expect(res.json).toHaveBeenCalledWith({ metadata, work: null });
     });
@@ -444,7 +445,10 @@ describe('routes/book', () => {
       mockResolveWork.mockResolvedValue(null);
 
       const res = mockRes();
-      await handler(mockReq({ params: { hardcoverId: 'hc-1' }, user: { id: 5, permissions: 2, settings: { locale: 'en' } } }), res);
+      await handler(
+        mockReq({ params: { hardcoverId: 'hc-1' }, user: { id: 5, permissions: 2, settings: { locale: 'en' } } }),
+        res
+      );
 
       const body = res.json.mock.calls[0][0];
       expect(body.metadata).toBeNull();
@@ -497,10 +501,7 @@ describe('routes/book', () => {
       mockGetAuthorBooks.mockResolvedValue(authorBooks);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: 'hc-target' }, user: { settings: { locale: 'en' } } }),
-        res
-      );
+      await handler(mockReq({ params: { id: 'hc-target' }, user: { settings: { locale: 'en' } } }), res);
 
       expect(mockGetAuthorBooks).toHaveBeenCalledWith('author-1', 1, 10, 'en');
       const body = res.json.mock.calls[0][0];
@@ -581,10 +582,7 @@ describe('routes/book', () => {
       mockGetSeriesBooks.mockResolvedValue(seriesBooks);
 
       const res = mockRes();
-      await handler(
-        mockReq({ params: { id: 'hc-s1' }, user: { settings: { locale: 'fr' } } }),
-        res
-      );
+      await handler(mockReq({ params: { id: 'hc-s1' }, user: { settings: { locale: 'fr' } } }), res);
 
       expect(mockGetSeriesBooks).toHaveBeenCalledWith('series-1', 'fr');
       const body = res.json.mock.calls[0][0];
@@ -654,10 +652,7 @@ describe('routes/book', () => {
       mockGetAuthorBooks.mockResolvedValue(authorBooks);
 
       const res = mockRes();
-      await handler_similar(
-        mockReq({ params: { id: 'hc-x' }, user: { settings: {} } }),
-        res
-      );
+      await handler_similar(mockReq({ params: { id: 'hc-x' }, user: { settings: {} } }), res);
 
       const body = res.json.mock.calls[0][0];
       expect(body.results).toHaveLength(1);
@@ -669,9 +664,7 @@ describe('routes/book', () => {
     it('returns unenriched on DB error', async () => {
       const book = { title: 'Book', authors: [{ id: 'a1' }] };
       const authorBooks = {
-        results: [
-          { goodreadsId: 'hc-fail', title: 'Failing Book' },
-        ],
+        results: [{ goodreadsId: 'hc-fail', title: 'Failing Book' }],
       };
 
       mockGetWork.mockResolvedValue(book);
@@ -679,10 +672,7 @@ describe('routes/book', () => {
       mockWorkQb.getMany.mockRejectedValue(new Error('DB connection lost'));
 
       const res = mockRes();
-      await handler_similar(
-        mockReq({ params: { id: 'hc-x' }, user: { settings: {} } }),
-        res
-      );
+      await handler_similar(mockReq({ params: { id: 'hc-x' }, user: { settings: {} } }), res);
 
       const body = res.json.mock.calls[0][0];
       // Should still return results, just without media enrichment
@@ -717,16 +707,11 @@ describe('routes/book', () => {
         },
       ]);
       // enrichBookResults: requestRepo.createQueryBuilder → one request for work 50
-      mockRequestQb.getMany.mockResolvedValue([
-        { id: 300, status: 2, format: 'ebook', work: { id: 50 } },
-      ]);
+      mockRequestQb.getMany.mockResolvedValue([{ id: 300, status: 2, format: 'ebook', work: { id: 50 } }]);
 
       const res = mockRes();
       // Use the series handler to exercise enrichBookResults
-      await handler_series(
-        mockReq({ params: { id: 'hc-1' }, user: { settings: { locale: 'en' } } }),
-        res
-      );
+      await handler_series(mockReq({ params: { id: 'hc-1' }, user: { settings: { locale: 'en' } } }), res);
 
       const body = res.json.mock.calls[0][0];
       expect(body.results).toHaveLength(2);

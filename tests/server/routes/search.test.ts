@@ -5,14 +5,7 @@ import { mockReq, mockRes } from './_testHelper';
 // Hoisted mocks
 // ---------------------------------------------------------------------------
 
-const {
-  handlers,
-  mockSearch,
-  mockSearchAlbums,
-  mockGetInstance,
-  mockWorkQb,
-  mockRequestQb,
-} = vi.hoisted(() => {
+const { handlers, mockSearch, mockSearchAlbums, mockGetInstance, mockWorkQb, mockRequestQb } = vi.hoisted(() => {
   const mockWorkQb: any = {};
   mockWorkQb.where = vi.fn().mockReturnValue(mockWorkQb);
   mockWorkQb.getMany = vi.fn().mockResolvedValue([]);
@@ -167,11 +160,13 @@ describe('routes/search', () => {
 
   describe('feature flags', () => {
     it('empty results when both book + music disabled', async () => {
-      mockGetInstance.mockReturnValue(defaultSettings({
-        enableEbookRequests: false,
-        enableAudiobookRequests: false,
-        enableMusicRequests: false,
-      }));
+      mockGetInstance.mockReturnValue(
+        defaultSettings({
+          enableEbookRequests: false,
+          enableAudiobookRequests: false,
+          enableMusicRequests: false,
+        })
+      );
       const res = mockRes();
       await handler(mockReq({ query: { query: 'test' }, user: { id: 1 } }), res);
 
@@ -191,10 +186,12 @@ describe('routes/search', () => {
     });
 
     it('music search only when books disabled', async () => {
-      mockGetInstance.mockReturnValue(defaultSettings({
-        enableEbookRequests: false,
-        enableAudiobookRequests: false,
-      }));
+      mockGetInstance.mockReturnValue(
+        defaultSettings({
+          enableEbookRequests: false,
+          enableAudiobookRequests: false,
+        })
+      );
       mockSearchAlbums.mockResolvedValue({ results: [{ id: 'mb1' }], totalResults: 1 });
       const res = mockRes();
       await handler(mockReq({ query: { query: 'test' }, user: { id: 1 } }), res);
@@ -218,15 +215,19 @@ describe('routes/search', () => {
 
   describe('book search', () => {
     it('returns enriched book results', async () => {
-      mockSearch.mockResolvedValue([
-        { hardcoverId: 'hc1', title: 'Book 1' },
-      ]);
+      mockSearch.mockResolvedValue([{ hardcoverId: 'hc1', title: 'Book 1' }]);
       mockWorkQb.getMany.mockResolvedValue([
-        { id: 10, hardcoverId: 'hc1', status: 1, ebookAvailable: true, audiobookAvailable: false, hasEbookEdition: true, hasAudiobookEdition: false },
+        {
+          id: 10,
+          hardcoverId: 'hc1',
+          status: 1,
+          ebookAvailable: true,
+          audiobookAvailable: false,
+          hasEbookEdition: true,
+          hasAudiobookEdition: false,
+        },
       ]);
-      mockRequestQb.getMany.mockResolvedValue([
-        { id: 100, status: 2, format: 'ebook', work: { id: 10 } },
-      ]);
+      mockRequestQb.getMany.mockResolvedValue([{ id: 100, status: 2, format: 'ebook', work: { id: 10 } }]);
 
       const res = mockRes();
       await handler(mockReq({ query: { query: 'book', type: 'book' }, user: { id: 1 } }), res);
@@ -296,9 +297,7 @@ describe('routes/search', () => {
 
   describe('combined results and enrichment', () => {
     it('mixed book + music results with correct totalResults/totalPages', async () => {
-      mockSearch.mockResolvedValue([
-        { hardcoverId: 'hc1', title: 'Book' },
-      ]);
+      mockSearch.mockResolvedValue([{ hardcoverId: 'hc1', title: 'Book' }]);
       mockSearchAlbums.mockResolvedValue({
         results: [{ id: 'mb1', title: 'Album' }],
         totalResults: 5,
@@ -325,9 +324,7 @@ describe('routes/search', () => {
     });
 
     it('enrichment returns unenriched on error', async () => {
-      mockSearch.mockResolvedValue([
-        { hardcoverId: 'hc1', title: 'Book' },
-      ]);
+      mockSearch.mockResolvedValue([{ hardcoverId: 'hc1', title: 'Book' }]);
       // Make workQb.getMany throw
       mockWorkQb.getMany.mockRejectedValue(new Error('DB error'));
       const res = mockRes();
@@ -339,9 +336,7 @@ describe('routes/search', () => {
     });
 
     it('no matching local works returns unenriched', async () => {
-      mockSearch.mockResolvedValue([
-        { hardcoverId: 'hc999', title: 'Unknown Book' },
-      ]);
+      mockSearch.mockResolvedValue([{ hardcoverId: 'hc999', title: 'Unknown Book' }]);
       mockWorkQb.getMany.mockResolvedValue([]); // no matching works
       const res = mockRes();
       await handler(mockReq({ query: { query: 'test', type: 'book' }, user: { id: 1 } }), res);

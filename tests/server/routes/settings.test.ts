@@ -147,19 +147,29 @@ vi.mock('@server/api/metadata/MetadataResolver', () => ({
 
 // Dynamic imports for test connections
 vi.mock('@server/api/servarr/readarr', () => ({
-  default: vi.fn().mockImplementation(function (this: any) { this.testConnection = mockTestConnection; }),
+  default: vi.fn().mockImplementation(function (this: any) {
+    this.testConnection = mockTestConnection;
+  }),
 }));
 vi.mock('@server/api/servarr/lidarr', () => ({
-  default: vi.fn().mockImplementation(function (this: any) { this.testConnection = mockTestConnection; }),
+  default: vi.fn().mockImplementation(function (this: any) {
+    this.testConnection = mockTestConnection;
+  }),
 }));
 vi.mock('@server/api/audiobookshelf', () => ({
-  default: vi.fn().mockImplementation(function (this: any) { this.testConnection = mockTestConnection; }),
+  default: vi.fn().mockImplementation(function (this: any) {
+    this.testConnection = mockTestConnection;
+  }),
 }));
 vi.mock('@server/api/jellyfin', () => ({
-  default: vi.fn().mockImplementation(function (this: any) { this.testConnection = mockTestConnection; }),
+  default: vi.fn().mockImplementation(function (this: any) {
+    this.testConnection = mockTestConnection;
+  }),
 }));
 vi.mock('@server/api/plexapi', () => ({
-  default: vi.fn().mockImplementation(function (this: any) { this.testConnection = mockTestConnection; }),
+  default: vi.fn().mockImplementation(function (this: any) {
+    this.testConnection = mockTestConnection;
+  }),
 }));
 
 vi.mock('@server/job/schedule', () => ({
@@ -281,10 +291,13 @@ describe('routes/settings', () => {
       mockGetInstance.mockReturnValue(settings);
       const regenerate = vi.fn((cb: (err?: Error) => void) => cb());
       const res = mockRes();
-      await handler(mockReq({
-        body: { email: 'admin@test.com', username: 'admin', password: 'password123' },
-        session: { regenerate },
-      }), res);
+      await handler(
+        mockReq({
+          body: { email: 'admin@test.com', username: 'admin', password: 'password123' },
+          session: { regenerate },
+        }),
+        res
+      );
 
       expect(mockBcryptHash).toHaveBeenCalledWith('password123', 12);
       expect(mockUserRepo.create).toHaveBeenCalled();
@@ -782,7 +795,9 @@ describe('routes/settings', () => {
     const handler = handlers['GET /audiobookshelf'];
 
     it('returns audiobookshelf settings with apiKey masked', () => {
-      const settings = settingsObj({ audiobookshelf: { hostname: 'abs', apiKey: 'secret', port: 443, useSsl: true, baseUrl: '' } });
+      const settings = settingsObj({
+        audiobookshelf: { hostname: 'abs', apiKey: 'secret', port: 443, useSsl: true, baseUrl: '' },
+      });
       mockGetInstance.mockReturnValue(settings);
       const res = mockRes();
       handler(mockReq(), res);
@@ -809,7 +824,9 @@ describe('routes/settings', () => {
     const handler = handlers['GET /jellyfin'];
 
     it('returns jellyfin settings with apiKey masked', () => {
-      const settings = settingsObj({ jellyfin: { hostname: 'jf', apiKey: 'secret', port: 8096, useSsl: false, baseUrl: '', serverId: '' } });
+      const settings = settingsObj({
+        jellyfin: { hostname: 'jf', apiKey: 'secret', port: 8096, useSsl: false, baseUrl: '', serverId: '' },
+      });
       mockGetInstance.mockReturnValue(settings);
       const res = mockRes();
       handler(mockReq(), res);
@@ -835,7 +852,9 @@ describe('routes/settings', () => {
     const handler = handlers['GET /plex'];
 
     it('returns plex settings with token masked', () => {
-      const settings = settingsObj({ plex: { hostname: 'plex', token: 'secret', port: 32400, useSsl: false, machineId: '' } });
+      const settings = settingsObj({
+        plex: { hostname: 'plex', token: 'secret', port: 32400, useSsl: false, machineId: '' },
+      });
       mockGetInstance.mockReturnValue(settings);
       const res = mockRes();
       handler(mockReq(), res);
@@ -1101,14 +1120,17 @@ describe('routes/settings', () => {
       const settings = settingsObj();
       mockGetInstance.mockReturnValue(settings);
       const res = mockRes();
-      handler(mockReq({
-        body: {
-          hardcover: { enabled: false },
-          openlibrary: { enabled: false },
-          googlebooks: { enabled: false },
-        },
-        user: { id: 1 },
-      }), res);
+      handler(
+        mockReq({
+          body: {
+            hardcover: { enabled: false },
+            openlibrary: { enabled: false },
+            googlebooks: { enabled: false },
+          },
+          user: { id: 1 },
+        }),
+        res
+      );
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({ error: 'At least one metadata provider must be enabled' });
     });
@@ -1117,10 +1139,13 @@ describe('routes/settings', () => {
       const settings = settingsObj();
       mockGetInstance.mockReturnValue(settings);
       const res = mockRes();
-      handler(mockReq({
-        body: { priority: { search: ['openlibrary', 'hardcover'] } },
-        user: { id: 1 },
-      }), res);
+      handler(
+        mockReq({
+          body: { priority: { search: ['openlibrary', 'hardcover'] } },
+          user: { id: 1 },
+        }),
+        res
+      );
       expect(settings.metadataProviders.priority.search).toEqual(['openlibrary', 'hardcover']);
     });
   });
@@ -1162,9 +1187,7 @@ describe('routes/settings', () => {
       mockUnmatchedRepo.findAndCount.mockResolvedValue([[], 0]);
       const res = mockRes();
       await handler(mockReq({ query: { take: '999' } }), res);
-      expect(mockUnmatchedRepo.findAndCount).toHaveBeenCalledWith(
-        expect.objectContaining({ take: 100 }),
-      );
+      expect(mockUnmatchedRepo.findAndCount).toHaveBeenCalledWith(expect.objectContaining({ take: 100 }));
     });
   });
 
