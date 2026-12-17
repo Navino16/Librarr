@@ -88,7 +88,7 @@ cd librarr
 docker compose up -d --build
 ```
 
-The Dockerfile uses a multi-stage build (Node 24 Alpine) that produces a minimal production image.
+The Dockerfile uses a multi-stage build (Node 26 Alpine) that produces a minimal production image.
 
 ---
 
@@ -96,7 +96,7 @@ The Dockerfile uses a multi-stage build (Node 24 Alpine) that produces a minimal
 
 ### Requirements
 
-- Node.js 24+
+- Node.js 26+
 - npm
 
 ### 1. Clone and install
