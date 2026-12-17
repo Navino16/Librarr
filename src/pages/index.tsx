@@ -1,4 +1,3 @@
-import React from 'react';
 import Head from 'next/head';
 import useSWR from 'swr';
 import { useTranslations } from 'next-intl';
@@ -77,24 +76,23 @@ export default function HomePage() {
 
         <div className="space-y-8">
           {/* Skeleton loading */}
-          {!recentData && books.items.length === 0 && music.items.length === 0 && (
-            <>
-              {[1, 2].map((section) => (
-                <div key={section} className="mb-8">
-                  <div className="h-6 w-48 bg-librarr-bg-lighter rounded animate-pulse mb-4" />
-                  <div className="flex gap-4 overflow-hidden">
-                    {Array.from({ length: 8 }).map((_, i) => (
-                      <div key={i} className="shrink-0 w-36 sm:w-40">
-                        <div className="aspect-[2/3] bg-librarr-bg-lighter rounded-lg animate-pulse mb-2" />
-                        <div className="h-4 bg-librarr-bg-lighter rounded animate-pulse mb-1 w-3/4" />
-                        <div className="h-3 bg-librarr-bg-lighter rounded animate-pulse w-1/2" />
-                      </div>
-                    ))}
-                  </div>
+          {!recentData &&
+            books.items.length === 0 &&
+            music.items.length === 0 &&
+            [1, 2].map((section) => (
+              <div key={section} className="mb-8">
+                <div className="h-6 w-48 bg-librarr-bg-lighter rounded animate-pulse mb-4" />
+                <div className="flex gap-4 overflow-hidden">
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <div key={i} className="shrink-0 w-36 sm:w-40">
+                      <div className="aspect-[2/3] bg-librarr-bg-lighter rounded-lg animate-pulse mb-2" />
+                      <div className="h-4 bg-librarr-bg-lighter rounded animate-pulse mb-1 w-3/4" />
+                      <div className="h-3 bg-librarr-bg-lighter rounded animate-pulse w-1/2" />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </>
-          )}
+              </div>
+            ))}
 
           {/* Empty state when no sliders have content */}
           {recentData &&

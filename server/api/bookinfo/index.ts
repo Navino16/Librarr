@@ -365,7 +365,7 @@ class BookInfoApi extends ExternalApi {
         if (cached) result.set(id, cached);
       } else {
         const parsed = parseInt(id, 10);
-        if (!isNaN(parsed)) missingIds.push(parsed);
+        if (!Number.isNaN(parsed)) missingIds.push(parsed);
       }
     }
 
@@ -511,7 +511,7 @@ class BookInfoApi extends ExternalApi {
 
   async getWork(bookId: string, locale?: string): Promise<BookResult | null> {
     const lang = locale || 'en';
-    const hardcoverLang = localeToHardcoverLang[lang] || localeToHardcoverLang['en'];
+    const hardcoverLang = localeToHardcoverLang[lang] || localeToHardcoverLang.en;
     const cacheKey = `hc-work:${bookId}:${lang}`;
     const cached = cacheManager.get<BookResult>(cacheKey);
     if (cached) return cached;
@@ -791,7 +791,7 @@ class BookInfoApi extends ExternalApi {
       const series = data.data.series_by_pk;
       if (!series) return [];
 
-      const targetLang = localeToHardcoverLang[locale || 'en'] || localeToHardcoverLang['en'];
+      const targetLang = localeToHardcoverLang[locale || 'en'] || localeToHardcoverLang.en;
 
       // Deduplicate by position: multiple editions/translations share the
       // same position number. Priority: user's locale > has cover > most ratings.

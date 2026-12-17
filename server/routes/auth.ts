@@ -77,7 +77,7 @@ router.post('/local', authLimiter, accountLimiter, async (req: Request, res: Res
       select: ['id', 'email', 'username', 'password', 'permissions', 'userType', 'avatar'],
     });
 
-    if (!user || !user.password) {
+    if (!user?.password) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 

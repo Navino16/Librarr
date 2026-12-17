@@ -1,12 +1,12 @@
 import 'reflect-metadata';
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import express from 'express';
 import session from 'express-session';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import next from 'next';
-import path from 'path';
-import fs from 'fs';
+import path from 'node:path';
+import fs from 'node:fs';
 import { TypeormStore } from 'connect-typeorm';
 import dataSource from './datasource';
 import { Session } from './entity/Session';

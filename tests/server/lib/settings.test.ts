@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import fs from 'fs';
-import { writeFile } from 'fs/promises';
+import fs from 'node:fs';
+import { writeFile } from 'node:fs/promises';
 
 vi.mock('fs');
 vi.mock('fs/promises');
@@ -31,7 +31,7 @@ const mockedMkdirSync = vi.mocked(fs.mkdirSync);
 const mockedWriteFile = vi.mocked(writeFile);
 
 function resetSingleton() {
-  (Settings as any)['instance'] = undefined;
+  (Settings as any).instance = undefined;
 }
 
 beforeEach(() => {

@@ -1,6 +1,6 @@
 import { test as setup, expect, request as playwrightRequest } from '@playwright/test';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const BASE_URL = 'http://localhost:5156';
 const AUTH_DIR = path.join(__dirname, '.auth');

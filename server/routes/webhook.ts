@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import { In } from 'typeorm';
 import dataSource from '../datasource';
 import { BookRequest } from '../entity/BookRequest';

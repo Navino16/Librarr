@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import path from 'path';
+import path from 'node:path';
 
 const TEST_CONFIG_DIR = path.join(__dirname, 'tests', 'e2e', '.test-config');
 const SETUP_CONFIG_DIR = path.join(__dirname, 'tests', 'e2e', '.test-config-setup');

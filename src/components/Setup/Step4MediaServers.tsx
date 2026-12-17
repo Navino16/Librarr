@@ -228,7 +228,7 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
                       : absForm.port
                 }
                 onChange={(e) => {
-                  const port = parseInt(e.target.value);
+                  const port = parseInt(e.target.value, 10);
                   if (mediaServerType === 'jellyfin') setJellyfinForm({ ...jellyfinForm, port });
                   else if (mediaServerType === 'plex') setPlexForm({ ...plexForm, port });
                   else setAbsForm({ ...absForm, port });

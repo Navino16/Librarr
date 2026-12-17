@@ -33,7 +33,7 @@ export async function handleImageProxy(req: Request, res: Response) {
     ];
 
     // M4: Exact match or proper suffix check to prevent subdomain bypass
-    if (!allowedHosts.some((h) => parsedUrl.hostname === h || parsedUrl.hostname.endsWith('.' + h))) {
+    if (!allowedHosts.some((h) => parsedUrl.hostname === h || parsedUrl.hostname.endsWith(`.${h}`))) {
       return res.status(403).json({ error: 'Domain not allowed' });
     }
 

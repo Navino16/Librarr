@@ -12,7 +12,7 @@ export function param(value: string | string[] | undefined): string {
  */
 export function parseId(value: string): number | null {
   const id = parseInt(value, 10);
-  return isNaN(id) || id < 1 ? null : id;
+  return Number.isNaN(id) || id < 1 ? null : id;
 }
 
 /**
@@ -22,5 +22,5 @@ export function parseId(value: string): number | null {
 export function safeInt(value: string | undefined, defaultValue: number): number {
   if (!value) return defaultValue;
   const parsed = parseInt(value, 10);
-  return isNaN(parsed) || parsed < 0 ? defaultValue : parsed;
+  return Number.isNaN(parsed) || parsed < 0 ? defaultValue : parsed;
 }
