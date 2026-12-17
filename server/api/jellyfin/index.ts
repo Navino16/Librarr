@@ -15,8 +15,6 @@ export type {
 } from '@server/types/mediaserver';
 
 class JellyfinApi extends ExternalApi {
-  private serverUrl: string;
-
   constructor(serverUrl: string) {
     super({
       baseUrl: serverUrl,
@@ -24,7 +22,6 @@ class JellyfinApi extends ExternalApi {
         'X-Emby-Authorization': 'MediaBrowser Client="Librarr", Device="Server", DeviceId="librarr", Version="0.1.0"',
       },
     });
-    this.serverUrl = serverUrl;
   }
 
   async authenticate(

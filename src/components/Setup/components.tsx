@@ -1,5 +1,3 @@
-import React from 'react';
-
 // Hostname input with protocol prefix
 export const HostnameField = ({
   value,

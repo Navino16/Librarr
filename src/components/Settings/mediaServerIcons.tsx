@@ -1,5 +1,3 @@
-import React from 'react';
-
 export const ServerIcon = () => (
   <svg
     className="w-5 h-5"

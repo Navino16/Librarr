@@ -84,47 +84,47 @@ class CacheManager {
 // CacheRegistry — central registry of named cache instances
 // ---------------------------------------------------------------------------
 
-class CacheRegistry {
-  private static instances = new Map<string, CacheManager>();
+const instances = new Map<string, CacheManager>();
 
+const CacheRegistry = {
   /**
    * Register a cache instance under a descriptive name.
    * Returns the same CacheManager for convenient inline usage:
    *   const myCache = CacheRegistry.register('my-cache', new CacheManager(3600));
    */
-  static register(name: string, cache: CacheManager): CacheManager {
-    this.instances.set(name, cache);
+  register(name: string, cache: CacheManager): CacheManager {
+    instances.set(name, cache);
     return cache;
-  }
+  },
 
   /** Retrieve a registered cache by name. */
-  static get(name: string): CacheManager | undefined {
-    return this.instances.get(name);
-  }
+  get(name: string): CacheManager | undefined {
+    return instances.get(name);
+  },
 
   /** List every registered cache instance with its name. */
-  static getAll(): Array<{ name: string; cache: CacheManager }> {
-    return Array.from(this.instances.entries()).map(([name, cache]) => ({
+  getAll(): Array<{ name: string; cache: CacheManager }> {
+    return Array.from(instances.entries()).map(([name, cache]) => ({
       name,
       cache,
     }));
-  }
+  },
 
   /** Flush a single cache by name. Returns false if the name is unknown. */
-  static flush(name: string): boolean {
-    const cache = this.instances.get(name);
+  flush(name: string): boolean {
+    const cache = instances.get(name);
     if (!cache) return false;
     cache.flush();
     return true;
-  }
+  },
 
   /** Flush every registered cache. */
-  static flushAll(): void {
-    for (const cache of this.instances.values()) {
+  flushAll(): void {
+    for (const cache of instances.values()) {
       cache.flush();
     }
-  }
-}
+  },
+};
 
 // ---------------------------------------------------------------------------
 // Default global cache (legacy — used by bookinfo & musicbrainz APIs)

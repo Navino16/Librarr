@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcrypt';
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import rateLimit from 'express-rate-limit';
 import dataSource from '../../datasource';
 import { User } from '../../entity/User';

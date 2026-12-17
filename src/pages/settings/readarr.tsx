@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Head from 'next/head';
 import useSWR from 'swr';
 import { useTranslations } from 'next-intl';
@@ -161,7 +161,7 @@ export default function ReadarrSettingsPage() {
             type="number"
             className="input-field"
             value={form.port}
-            onChange={(e) => setForm({ ...form, port: parseInt(e.target.value) })}
+            onChange={(e) => setForm({ ...form, port: parseInt(e.target.value, 10) })}
           />
         </div>
         <div>
@@ -236,7 +236,7 @@ export default function ReadarrSettingsPage() {
                 <select
                   className="input-field"
                   value={form.activeProfileId}
-                  onChange={(e) => setForm({ ...form, activeProfileId: parseInt(e.target.value) })}
+                  onChange={(e) => setForm({ ...form, activeProfileId: parseInt(e.target.value, 10) })}
                 >
                   <option value={0} disabled>
                     —
@@ -255,7 +255,7 @@ export default function ReadarrSettingsPage() {
                 <select
                   className="input-field"
                   value={form.metadataProfileId}
-                  onChange={(e) => setForm({ ...form, metadataProfileId: parseInt(e.target.value) })}
+                  onChange={(e) => setForm({ ...form, metadataProfileId: parseInt(e.target.value, 10) })}
                 >
                   <option value={0} disabled>
                     —

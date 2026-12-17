@@ -125,7 +125,7 @@ export const Step5Readarr: React.FC<Step5ReadarrProps> = ({
                 type="number"
                 className="input-field"
                 value={form.port}
-                onChange={(e) => setForm({ ...form, port: parseInt(e.target.value) })}
+                onChange={(e) => setForm({ ...form, port: parseInt(e.target.value, 10) })}
               />
             </div>
             <div>

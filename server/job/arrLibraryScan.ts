@@ -140,7 +140,7 @@ async function scanReadarrServer(serverSettings: {
       if (book.authorTitle) {
         const matchingAuthor = readarrAuthorByName.get(book.authorTitle);
 
-        if (matchingAuthor && matchingAuthor.foreignAuthorId) {
+        if (matchingAuthor?.foreignAuthorId) {
           let author = authorsByHardcoverId.get(matchingAuthor.foreignAuthorId);
 
           if (!author) {
@@ -237,7 +237,7 @@ async function scanReadarrServer(serverSettings: {
       if (worksWithRequests.has(book.foreignBookId)) continue;
 
       const work = worksByHardcoverId.get(book.foreignBookId);
-      if (!work || !work.id) continue;
+      if (!work?.id) continue;
 
       const request = bookRequestRepo.create({
         work,

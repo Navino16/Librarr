@@ -139,7 +139,7 @@ router.get(
     const idStr = param(req.params.id);
     const id = parseInt(idStr, 10);
 
-    if (isNaN(id) || id < 1) {
+    if (Number.isNaN(id) || id < 1) {
       return res.status(400).json({ error: 'Invalid work ID' });
     }
 
@@ -250,7 +250,7 @@ router.get(
     const numId = parseInt(idStr, 10);
     let hardcoverId: string | undefined;
 
-    if (!isNaN(numId) && numId > 0) {
+    if (!Number.isNaN(numId) && numId > 0) {
       const workRepo = dataSource.getRepository(Work);
       // Try local Work ID first
       let work = await workRepo.findOne({
@@ -306,7 +306,7 @@ router.get(
     const numId = parseInt(idStr, 10);
     let hardcoverId: string;
 
-    if (!isNaN(numId) && numId > 0) {
+    if (!Number.isNaN(numId) && numId > 0) {
       const workRepo = dataSource.getRepository(Work);
       let work = await workRepo.findOne({ where: { id: numId } });
       if (!work) {

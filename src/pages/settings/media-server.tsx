@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Head from 'next/head';
 import useSWR from 'swr';
 import { useTranslations } from 'next-intl';
@@ -272,7 +272,7 @@ export default function MediaServerSettingsPage() {
             type="number"
             className="input-field"
             value={currentPort}
-            onChange={(e) => setPort(parseInt(e.target.value))}
+            onChange={(e) => setPort(parseInt(e.target.value, 10))}
           />
         </div>
         {serverType === 'plex' && (

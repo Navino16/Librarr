@@ -1,5 +1,5 @@
 import winston from 'winston';
-import path from 'path';
+import path from 'node:path';
 
 const CONFIG_DIR = path.join(process.cwd(), 'config');
 

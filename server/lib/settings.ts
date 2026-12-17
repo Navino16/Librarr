@@ -1,6 +1,6 @@
-import fs from 'fs';
-import { writeFile } from 'fs/promises';
-import path from 'path';
+import fs from 'node:fs';
+import { writeFile } from 'node:fs/promises';
+import path from 'node:path';
 import logger from '../logger';
 import { Permission } from './permissions';
 import { DEFAULT_METADATA_PROVIDERS } from '../api/metadata/MetadataResolver';

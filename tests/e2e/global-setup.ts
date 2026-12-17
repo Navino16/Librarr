@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const TEST_CONFIG_DIR = path.join(__dirname, '.test-config');
 const SETUP_CONFIG_DIR = path.join(__dirname, '.test-config-setup');
