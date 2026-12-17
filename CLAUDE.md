@@ -80,7 +80,7 @@ Full-stack TypeScript app: **Express 5 backend** (port 5055) + **Next.js 16 / Re
 | `/issue` | `issue.ts` | Issue CRUD |
 | `/issue-comment` | `issueComment.ts` | Issue comment CRUD |
 | `/cache` | `cache.ts` | Cache inspection and clearing |
-| `/webhook` | `webhook.ts` | Webhooks for Readarr, Lidarr, Jellyfin, Plex, Audiobookshelf |
+| `/webhook` | `webhook.ts` | Readarr webhook (`POST /readarr`), token-authenticated (`x-webhook-token` header, or legacy `token` query param) |
 | `/imageproxy` | `server/lib/imageproxy.ts` | Image proxy for media covers |
 
 ### Background Jobs (`server/job/schedule.ts`)
