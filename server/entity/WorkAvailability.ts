@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, Index } from 'typeorm';
-import { Work } from './Work';
-import { Edition } from './Edition';
+import { Work } from './Work.js';
+import { Edition } from './Edition.js';
 
 @Entity()
 @Index(['work', 'format', 'source'])

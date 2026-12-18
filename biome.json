@@ -45,8 +45,7 @@
         "noArrayIndexKey": "off"
       },
       "style": {
-        "noNonNullAssertion": "off",
-        "useImportType": "off"
+        "noNonNullAssertion": "off"
       },
       "a11y": {
         "noLabelWithoutControl": "off",

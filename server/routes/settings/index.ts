@@ -1,27 +1,27 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import bcrypt from 'bcrypt';
 import crypto from 'node:crypto';
-import rateLimit from 'express-rate-limit';
-import dataSource from '../../datasource';
-import { User } from '../../entity/User';
-import { UserType } from '../../constants/user';
-import { Permission } from '../../lib/permissions';
-import Settings from '../../lib/settings';
-import { isAuthenticated, requirePermission, authOrSetup } from '../../middleware/auth';
-import { asyncHandler } from '../../middleware/asyncHandler';
-import logger from '../../logger';
-import { param, parseId, safeInt } from '../../utils/params';
-import { validateConnectionTarget } from '../../utils/validateHostname';
-import { DEFAULT_METADATA_PROVIDERS } from '../../api/metadata/MetadataResolver';
-import type { MetadataProviderSettings } from '@server/types/settings';
-import type { MetadataSource } from '../../api/metadata/types';
-import { buildServerUrl } from '../../lib/serverUrl';
-import { CacheRegistry } from '../../lib/cache';
-import { resetMetadataResolver } from '../../lib/metadataResolverInstance';
-import { UnmatchedMediaItem } from '../../entity/UnmatchedMediaItem';
-import notificationManager from '../../lib/notifications';
-import emailAgent from '../../lib/notifications/agents/email';
-import type { SmtpSettings } from '@server/types/settings';
+import { rateLimit } from 'express-rate-limit';
+import dataSource from '../../datasource.js';
+import { User } from '../../entity/User.js';
+import { UserType } from '../../constants/user.js';
+import { Permission } from '../../lib/permissions.js';
+import Settings from '../../lib/settings.js';
+import { isAuthenticated, requirePermission, authOrSetup } from '../../middleware/auth.js';
+import { asyncHandler } from '../../middleware/asyncHandler.js';
+import logger from '../../logger.js';
+import { param, parseId, safeInt } from '../../utils/params.js';
+import { validateConnectionTarget } from '../../utils/validateHostname.js';
+import { DEFAULT_METADATA_PROVIDERS } from '../../api/metadata/MetadataResolver.js';
+import type { MetadataProviderSettings } from '../../types/settings.js';
+import type { MetadataSource } from '../../api/metadata/types.js';
+import { buildServerUrl } from '../../lib/serverUrl.js';
+import { CacheRegistry } from '../../lib/cache.js';
+import { resetMetadataResolver } from '../../lib/metadataResolverInstance.js';
+import { UnmatchedMediaItem } from '../../entity/UnmatchedMediaItem.js';
+import notificationManager from '../../lib/notifications/index.js';
+import emailAgent from '../../lib/notifications/agents/email.js';
+import type { SmtpSettings } from '../../types/settings.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
@@ -865,7 +865,7 @@ router.post(
       const resolvedKey = apiKey || (serverId && s.readarr.find((r) => r.id === serverId)?.apiKey);
       if (!resolvedKey) return res.status(400).json({ error: 'API key is required' });
       const url = buildServerUrl(hostname, port, useSsl, baseUrl);
-      const { default: ReadarrApi } = await import('../../api/servarr/readarr');
+      const { default: ReadarrApi } = await import('../../api/servarr/readarr.js');
       const api = new ReadarrApi(url, resolvedKey);
       const success = await api.testConnection();
       return res.json({ success });
@@ -889,7 +889,7 @@ router.post(
       const resolvedKey = apiKey || (serverId && s.lidarr.find((l) => l.id === serverId)?.apiKey);
       if (!resolvedKey) return res.status(400).json({ error: 'API key is required' });
       const url = buildServerUrl(hostname, port, useSsl, baseUrl);
-      const { default: LidarrApi } = await import('../../api/servarr/lidarr');
+      const { default: LidarrApi } = await import('../../api/servarr/lidarr.js');
       const api = new LidarrApi(url, resolvedKey);
       const success = await api.testConnection();
       return res.json({ success });
@@ -913,7 +913,7 @@ router.post(
       const resolvedKey = apiKey || s.audiobookshelf.apiKey;
       if (!resolvedKey) return res.status(400).json({ error: 'API key is required' });
       const url = buildServerUrl(hostname, port, useSsl, baseUrl);
-      const { default: AudiobookshelfApi } = await import('../../api/audiobookshelf');
+      const { default: AudiobookshelfApi } = await import('../../api/audiobookshelf.js');
       const api = new AudiobookshelfApi(url, resolvedKey);
       const success = await api.testConnection();
       return res.json({ success });
@@ -934,7 +934,7 @@ router.post(
       const hostError = await validateConnectionTarget(hostname, port);
       if (hostError) return res.status(400).json({ error: hostError });
       const url = buildServerUrl(hostname, port, useSsl, baseUrl);
-      const { default: JellyfinApi } = await import('../../api/jellyfin');
+      const { default: JellyfinApi } = await import('../../api/jellyfin/index.js');
       const api = new JellyfinApi(url);
       const success = await api.testConnection();
       return res.json({ success });
@@ -959,7 +959,7 @@ router.post(
       if (hostError) return res.status(400).json({ error: hostError });
       const protocol = useSsl ? 'https' : 'http';
       const url = `${protocol}://${hostname}:${port}`;
-      const { default: PlexApi } = await import('../../api/plexapi');
+      const { default: PlexApi } = await import('../../api/plexapi.js');
       const api = new PlexApi(url, token);
       const success = await api.testConnection();
       return res.json({ success });
@@ -976,7 +976,7 @@ router.get(
   isAuthenticated,
   requirePermission(Permission.MANAGE_SETTINGS_JOBS),
   async (_req: Request, res: Response) => {
-    const { getJobs } = await import('../../job/schedule');
+    const { getJobs } = await import('../../job/schedule.js');
     return res.json(getJobs());
   }
 );
@@ -986,7 +986,7 @@ router.post(
   isAuthenticated,
   requirePermission(Permission.MANAGE_SETTINGS_JOBS),
   async (req: Request, res: Response) => {
-    const { runJob } = await import('../../job/schedule');
+    const { runJob } = await import('../../job/schedule.js');
     const success = runJob(param(req.params.id));
     return res.json({ success });
   }

@@ -1,21 +1,22 @@
 import 'reflect-metadata';
 import path from 'node:path';
 import { DataSource } from 'typeorm';
-import { User } from './entity/User';
-import { UserSettings } from './entity/UserSettings';
-import { Work } from './entity/Work';
-import { Edition } from './entity/Edition';
-import { WorkAvailability } from './entity/WorkAvailability';
-import { Author } from './entity/Author';
-import { WorkAuthor } from './entity/WorkAuthor';
-import { Series } from './entity/Series';
-import { BookRequest } from './entity/BookRequest';
-import { MusicAlbum } from './entity/MusicAlbum';
-import { MusicRequest } from './entity/MusicRequest';
-import { Issue } from './entity/Issue';
-import { IssueComment } from './entity/IssueComment';
-import { Session } from './entity/Session';
-import { UnmatchedMediaItem } from './entity/UnmatchedMediaItem';
+import { User } from './entity/User.js';
+import { UserSettings } from './entity/UserSettings.js';
+import { Work } from './entity/Work.js';
+import { Edition } from './entity/Edition.js';
+import { WorkAvailability } from './entity/WorkAvailability.js';
+import { Author } from './entity/Author.js';
+import { WorkAuthor } from './entity/WorkAuthor.js';
+import { Series } from './entity/Series.js';
+import { BookRequest } from './entity/BookRequest.js';
+import { MusicAlbum } from './entity/MusicAlbum.js';
+import { MusicRequest } from './entity/MusicRequest.js';
+import { Issue } from './entity/Issue.js';
+import { IssueComment } from './entity/IssueComment.js';
+import { Session } from './entity/Session.js';
+import { UnmatchedMediaItem } from './entity/UnmatchedMediaItem.js';
+import { InitialSchema1774351432650 } from './migration/1774351432650-InitialSchema.js';
 
 const CONFIG_DIR = process.env.CONFIG_DIR || path.join(process.cwd(), 'config');
 
@@ -53,8 +54,8 @@ const dataSource = new DataSource({
     Session,
     UnmatchedMediaItem,
   ],
-  migrations: [path.join(__dirname, 'migration', '*.{ts,js}')],
-  subscribers: [path.join(__dirname, 'subscriber', '*.{ts,js}')],
+  // Listed explicitly: a glob matching nothing skips migrations silently (see docs/03-development.md)
+  migrations: [InitialSchema1774351432650],
 });
 
 export default dataSource;

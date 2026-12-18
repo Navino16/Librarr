@@ -1,5 +1,5 @@
-import { BookResult } from './Book';
-import { AlbumResult } from './Music';
+import type { BookResult } from './Book.js';
+import type { AlbumResult } from './Music.js';
 
 export interface SearchResult {
   type: 'book' | 'music';

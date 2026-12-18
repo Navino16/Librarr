@@ -1,19 +1,19 @@
-import dataSource from '../datasource';
-import { BookRequest } from '../entity/BookRequest';
-import { Edition } from '../entity/Edition';
-import { Work } from '../entity/Work';
-import { MusicRequest } from '../entity/MusicRequest';
-import { RequestStatus, WorkStatus } from '../constants/work';
-import { getMetadataResolver } from './metadataResolverInstance';
-import { EditionData } from '../api/metadata/types';
-import ReadarrApi from '../api/servarr/readarr';
-import type { ReadarrAddOptions } from '@server/types/servarr';
-import type { ReadarrSettings } from '@server/types/settings';
-import Settings from '../lib/settings';
-import { buildServerUrl } from '../lib/serverUrl';
-import { notifyEvent } from '../lib/notifications/router';
-import { NotificationType } from '../lib/notifications';
-import logger from '../logger';
+import dataSource from '../datasource.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { Edition } from '../entity/Edition.js';
+import { Work } from '../entity/Work.js';
+import type { MusicRequest } from '../entity/MusicRequest.js';
+import { RequestStatus, WorkStatus } from '../constants/work.js';
+import { getMetadataResolver } from './metadataResolverInstance.js';
+import type { EditionData } from '../api/metadata/types.js';
+import ReadarrApi from '../api/servarr/readarr.js';
+import type { ReadarrAddOptions } from '../types/servarr.js';
+import type { ReadarrSettings } from '../types/settings.js';
+import Settings from '../lib/settings.js';
+import { buildServerUrl } from '../lib/serverUrl.js';
+import { notifyEvent } from '../lib/notifications/router.js';
+import { NotificationType } from '../lib/notifications/index.js';
+import logger from '../logger.js';
 
 /**
  * Select the Readarr server configured for the given content type.

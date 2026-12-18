@@ -1,5 +1,5 @@
-import ExternalApi from '../externalapi';
-import logger from '../../logger';
+import ExternalApi from '../externalapi.js';
+import logger from '../../logger.js';
 
 export interface ABSLibrary {
   id: string;

@@ -1,8 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 import path from 'node:path';
 
-const TEST_CONFIG_DIR = path.join(__dirname, 'tests', 'e2e', '.test-config');
-const SETUP_CONFIG_DIR = path.join(__dirname, 'tests', 'e2e', '.test-config-setup');
+const TEST_CONFIG_DIR = path.join(import.meta.dirname, 'tests', 'e2e', '.test-config');
+const SETUP_CONFIG_DIR = path.join(import.meta.dirname, 'tests', 'e2e', '.test-config-setup');
 const reuseServer = process.env.E2E_REUSE_SERVER === 'true';
 
 export default defineConfig({
@@ -30,7 +30,7 @@ export default defineConfig({
             // "webpack-internal:///(pages-dir-browser)/./src/pages/setup.tsx" → absolute src path
             const match = filePath.match(/webpack-internal:\/\/[^/]*\/\.\/(src\/.+)/);
             if (match) {
-              return path.resolve(__dirname, match[1]);
+              return path.resolve(import.meta.dirname, match[1]);
             }
             return filePath;
           },

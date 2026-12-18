@@ -1,12 +1,12 @@
-import logger from '../../logger';
-import { MetadataProvider } from './MetadataProvider';
-import { WorkMetadata, EditionData, MetadataSource } from './types';
-import { HardcoverProvider } from './HardcoverProvider';
-import { OpenLibraryProvider } from './OpenLibraryProvider';
-import { GoogleBooksProvider } from './GoogleBooksProvider';
-import type { MetadataProviderSettings } from '@server/types/settings';
+import logger from '../../logger.js';
+import type { MetadataProvider } from './MetadataProvider.js';
+import type { WorkMetadata, EditionData, MetadataSource } from './types.js';
+import { HardcoverProvider } from './HardcoverProvider.js';
+import { OpenLibraryProvider } from './OpenLibraryProvider.js';
+import { GoogleBooksProvider } from './GoogleBooksProvider.js';
+import type { MetadataProviderSettings } from '../../types/settings.js';
 
-export type { MetadataProviderSettings } from '@server/types/settings';
+export type { MetadataProviderSettings } from '../../types/settings.js';
 
 export const DEFAULT_METADATA_PROVIDERS: MetadataProviderSettings = {
   hardcover: { enabled: true },

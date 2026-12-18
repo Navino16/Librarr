@@ -5,18 +5,14 @@ import dataSource from '@server/datasource';
 
 const nameOf = (target: unknown) => (target as { name: string }).name;
 
-// tsx (esbuild) does not emit decorator metadata, so every column needs an explicit type (docs/03-development.md).
+// No decorator metadata is emitted, so a @Column without a type throws ColumnTypeUndefinedError
+// while the import above evaluates the entities (docs/03-development.md).
 describe('entity columns', () => {
-  it('declare an explicit type instead of relying on emitDecoratorMetadata', () => {
-    const storage = getMetadataArgsStorage();
-    const entities = new Set((dataSource.options.entities as unknown[]).map(nameOf));
-    const generated = new Set(storage.generations.map((g) => `${nameOf(g.target)}.${g.propertyName}`));
+  it('load every registered entity', () => {
+    const entities = (dataSource.options.entities as unknown[]).map(nameOf).sort();
+    const tables = new Set(getMetadataArgsStorage().tables.map((t) => nameOf(t.target)));
 
-    const inferred = storage.columns
-      .filter((c) => entities.has(nameOf(c.target)) && typeof c.options.type === 'function')
-      .map((c) => `${nameOf(c.target)}.${c.propertyName}`)
-      .filter((name) => !generated.has(name));
-
-    expect(inferred).toEqual([]);
+    expect(entities).toHaveLength(15);
+    expect(entities.filter((name) => !tables.has(name))).toEqual([]);
   });
 });

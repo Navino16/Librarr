@@ -8,11 +8,11 @@ import {
   ManyToOne,
   Index,
 } from 'typeorm';
-import { WorkStatus } from '../constants/work';
-import { WorkAuthor } from './WorkAuthor';
-import { Edition } from './Edition';
-import { WorkAvailability } from './WorkAvailability';
-import { Series } from './Series';
+import { WorkStatus } from '../constants/work.js';
+import { WorkAuthor } from './WorkAuthor.js';
+import { Edition } from './Edition.js';
+import { WorkAvailability } from './WorkAvailability.js';
+import { Series } from './Series.js';
 
 @Entity()
 export class Work {

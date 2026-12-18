@@ -1,17 +1,17 @@
-import { Router, Request, Response } from 'express';
-import { getBookInfo } from '../lib/search';
-import { isAuthenticated } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { Permission, hasPermission } from '../lib/permissions';
-import { param, parseId } from '../utils/params';
-import Settings from '../lib/settings';
-import dataSource from '../datasource';
-import { Work } from '../entity/Work';
-import { Edition } from '../entity/Edition';
-import { BookRequest } from '../entity/BookRequest';
-import { User } from '../entity/User';
-import { getMetadataResolver } from '../lib/metadataResolverInstance';
-import logger from '../logger';
+import { Router, type Request, type Response } from 'express';
+import { getBookInfo } from '../lib/search.js';
+import { isAuthenticated } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { Permission, hasPermission } from '../lib/permissions.js';
+import { param, parseId } from '../utils/params.js';
+import Settings from '../lib/settings.js';
+import dataSource from '../datasource.js';
+import { Work } from '../entity/Work.js';
+import { Edition } from '../entity/Edition.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import type { User } from '../entity/User.js';
+import { getMetadataResolver } from '../lib/metadataResolverInstance.js';
+import logger from '../logger.js';
 
 const router = Router();
 

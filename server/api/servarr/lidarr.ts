@@ -1,12 +1,12 @@
-import ServarrApi, { ServarrProfile } from './base';
-import logger from '../../logger';
-import type { LidarrAlbum, LidarrArtist, LidarrAddOptions } from '@server/types/servarr';
+import ServarrApi, { type ServarrProfile } from './base.js';
+import logger from '../../logger.js';
+import type { LidarrAlbum, LidarrArtist, LidarrAddOptions } from '../../types/servarr.js';
 
 export type {
   LidarrAlbum,
   LidarrArtist,
   LidarrAddOptions,
-} from '@server/types/servarr';
+} from '../../types/servarr.js';
 
 class LidarrApi extends ServarrApi {
   constructor(baseUrl: string, apiKey: string) {

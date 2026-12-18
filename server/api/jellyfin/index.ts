@@ -1,18 +1,18 @@
-import ExternalApi from '../externalapi';
-import logger from '../../logger';
+import ExternalApi from '../externalapi.js';
+import logger from '../../logger.js';
 import type {
   JellyfinAuthResponse,
   JellyfinUser,
   JellyfinLibrary,
   JellyfinLibraryItem,
-} from '@server/types/mediaserver';
+} from '../../types/mediaserver.js';
 
 export type {
   JellyfinAuthResponse,
   JellyfinUser,
   JellyfinLibrary,
   JellyfinLibraryItem,
-} from '@server/types/mediaserver';
+} from '../../types/mediaserver.js';
 
 class JellyfinApi extends ExternalApi {
   constructor(serverUrl: string) {

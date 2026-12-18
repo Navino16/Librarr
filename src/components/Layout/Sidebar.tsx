@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import type React from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';

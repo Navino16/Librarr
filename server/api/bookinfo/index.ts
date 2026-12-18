@@ -1,7 +1,7 @@
-import ExternalApi from '../externalapi';
-import { BookResult, AuthorResult, AuthorSummary, SeriesSummary } from '../../models/Book';
-import cacheManager from '../../lib/cache';
-import logger from '../../logger';
+import ExternalApi from '../externalapi.js';
+import type { BookResult, AuthorResult, AuthorSummary, SeriesSummary } from '../../models/Book.js';
+import cacheManager from '../../lib/cache.js';
+import logger from '../../logger.js';
 
 // ---------------------------------------------------------------------------
 // Hardcover GraphQL response types

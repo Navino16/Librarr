@@ -1,16 +1,16 @@
-import { Router, Request, Response } from 'express';
-import dataSource from '../datasource';
-import { Issue } from '../entity/Issue';
-import { IssueComment } from '../entity/IssueComment';
-import { Work } from '../entity/Work';
-import { MusicAlbum } from '../entity/MusicAlbum';
-import { IssueStatus, IssueType } from '../constants/issue';
-import { Permission, hasPermission } from '../lib/permissions';
-import { isAuthenticated, requirePermission } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { param, parseId, safeInt } from '../utils/params';
-import { notifyEvent } from '../lib/notifications/router';
-import { NotificationType } from '../lib/notifications';
+import { Router, type Request, type Response } from 'express';
+import dataSource from '../datasource.js';
+import { Issue } from '../entity/Issue.js';
+import { IssueComment } from '../entity/IssueComment.js';
+import { Work } from '../entity/Work.js';
+import { MusicAlbum } from '../entity/MusicAlbum.js';
+import { IssueStatus, IssueType } from '../constants/issue.js';
+import { Permission, hasPermission } from '../lib/permissions.js';
+import { isAuthenticated, requirePermission } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { param, parseId, safeInt } from '../utils/params.js';
+import { notifyEvent } from '../lib/notifications/router.js';
+import { NotificationType } from '../lib/notifications/index.js';
 
 const router = Router();
 

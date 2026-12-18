@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn } from 'typeorm';
-import { User } from './User';
-import { Issue } from './Issue';
+import { User } from './User.js';
+import { Issue } from './Issue.js';
 
 @Entity()
 export class IssueComment {

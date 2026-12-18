@@ -1,10 +1,10 @@
-import { Router, Request, Response } from 'express';
-import { musicBrainz } from '../lib/search';
-import { isAuthenticated } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import dataSource from '../datasource';
-import { MusicAlbum } from '../entity/MusicAlbum';
-import { param } from '../utils/params';
+import { Router, type Request, type Response } from 'express';
+import { musicBrainz } from '../lib/search.js';
+import { isAuthenticated } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import dataSource from '../datasource.js';
+import { MusicAlbum } from '../entity/MusicAlbum.js';
+import { param } from '../utils/params.js';
 
 const router = Router();
 

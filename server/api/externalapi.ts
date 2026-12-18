@@ -1,5 +1,5 @@
-import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
-import logger from '../logger';
+import axios, { type AxiosInstance, type AxiosRequestConfig } from 'axios';
+import logger from '../logger.js';
 
 interface ExternalApiOptions {
   baseUrl: string;

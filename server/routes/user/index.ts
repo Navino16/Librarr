@@ -1,18 +1,18 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import bcrypt from 'bcrypt';
-import rateLimit from 'express-rate-limit';
-import dataSource from '../../datasource';
-import { User } from '../../entity/User';
-import { UserSettings } from '../../entity/UserSettings';
-import { Permission, hasPermission, getAllowedNotificationTypes } from '../../lib/permissions';
-import { isAuthenticated, requirePermission, invalidateUserCache } from '../../middleware/auth';
-import { asyncHandler } from '../../middleware/asyncHandler';
-import { param, parseId, safeInt } from '../../utils/params';
-import { UserType } from '../../constants/user';
-import { BookRequest } from '../../entity/BookRequest';
-import { MusicRequest } from '../../entity/MusicRequest';
-import Settings from '../../lib/settings';
-import { resolveEffectiveQuota, getQuotaUsage } from '../../lib/quota';
+import { rateLimit } from 'express-rate-limit';
+import dataSource from '../../datasource.js';
+import { User } from '../../entity/User.js';
+import { UserSettings } from '../../entity/UserSettings.js';
+import { Permission, hasPermission, getAllowedNotificationTypes } from '../../lib/permissions.js';
+import { isAuthenticated, requirePermission, invalidateUserCache } from '../../middleware/auth.js';
+import { asyncHandler } from '../../middleware/asyncHandler.js';
+import { param, parseId, safeInt } from '../../utils/params.js';
+import { UserType } from '../../constants/user.js';
+import { BookRequest } from '../../entity/BookRequest.js';
+import { MusicRequest } from '../../entity/MusicRequest.js';
+import Settings from '../../lib/settings.js';
+import { resolveEffectiveQuota, getQuotaUsage } from '../../lib/quota.js';
 
 const router = Router();
 

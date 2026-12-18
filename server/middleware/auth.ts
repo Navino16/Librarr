@@ -1,8 +1,8 @@
-import { Request, Response, NextFunction } from 'express';
-import dataSource from '../datasource';
-import { User } from '../entity/User';
-import { Permission, hasPermission } from '../lib/permissions';
-import Settings from '../lib/settings';
+import type { Request, Response, NextFunction } from 'express';
+import dataSource from '../datasource.js';
+import { User } from '../entity/User.js';
+import { type Permission, hasPermission } from '../lib/permissions.js';
+import Settings from '../lib/settings.js';
 
 // In-memory user cache with short TTL to reduce DB queries
 const userCache = new Map<number, { user: User; expiresAt: number }>();

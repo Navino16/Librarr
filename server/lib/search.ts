@@ -1,12 +1,12 @@
-import BookInfoApi from '../api/bookinfo';
-import MusicBrainzApi from '../api/musicbrainz';
-import { SearchResult, SearchResponse } from '../models/Search';
-import { BookResult } from '../models/Book';
-import { AlbumResult } from '../models/Music';
-import Settings from './settings';
-import logger from '../logger';
-import { enrichWithMedia, type EnrichedMedia } from './enrichMedia';
-import { isBookFullyAvailable, isMusicFullyAvailable } from './availability';
+import BookInfoApi from '../api/bookinfo/index.js';
+import MusicBrainzApi from '../api/musicbrainz/index.js';
+import type { SearchResult, SearchResponse } from '../models/Search.js';
+import type { BookResult } from '../models/Book.js';
+import type { AlbumResult } from '../models/Music.js';
+import Settings from './settings.js';
+import logger from '../logger.js';
+import { enrichWithMedia, type EnrichedMedia } from './enrichMedia.js';
+import { isBookFullyAvailable, isMusicFullyAvailable } from './availability.js';
 
 const musicBrainz = new MusicBrainzApi();
 

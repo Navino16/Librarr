@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, OneToMany, Index } from 'typeorm';
-import { WorkAuthor } from './WorkAuthor';
+import { WorkAuthor } from './WorkAuthor.js';
 
 @Entity()
 export class Author {

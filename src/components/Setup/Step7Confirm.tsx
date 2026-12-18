@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import type { SavedMediaServer, SavedReadarr, SavedLidarr } from './constants';
 
 interface Step7ConfirmProps {

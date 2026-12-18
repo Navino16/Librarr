@@ -1,5 +1,5 @@
-import logger from '../logger';
-import type { OidcProviderSettings } from '../types/settings';
+import logger from '../logger.js';
+import type { OidcProviderSettings } from '../types/settings.js';
 
 // openid-client v6 is ESM-only, use dynamic import
 type OidcClientModule = typeof import('openid-client');

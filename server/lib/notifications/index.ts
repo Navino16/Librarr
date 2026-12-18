@@ -1,7 +1,7 @@
-import type { User } from '../../entity/User';
-import type { UserSettings } from '../../entity/UserSettings';
-import logger from '../../logger';
-import Settings from '../settings';
+import type { User } from '../../entity/User.js';
+import type { UserSettings } from '../../entity/UserSettings.js';
+import logger from '../../logger.js';
+import Settings from '../settings.js';
 
 export enum NotificationType {
   MEDIA_PENDING = 1,

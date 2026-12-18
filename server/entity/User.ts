@@ -7,11 +7,11 @@ import {
   OneToMany,
   OneToOne,
 } from 'typeorm';
-import { UserType } from '../constants/user';
-import { BookRequest } from './BookRequest';
-import { MusicRequest } from './MusicRequest';
-import { Issue } from './Issue';
-import { UserSettings } from './UserSettings';
+import { UserType } from '../constants/user.js';
+import { BookRequest } from './BookRequest.js';
+import { MusicRequest } from './MusicRequest.js';
+import { Issue } from './Issue.js';
+import { UserSettings } from './UserSettings.js';
 
 @Entity()
 export class User {

@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, Index } from 'typeorm';
-import { Work } from './Work';
+import { Work } from './Work.js';
 
 @Entity()
 export class Edition {

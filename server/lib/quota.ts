@@ -1,9 +1,9 @@
-import dataSource from '../datasource';
-import { BookRequest } from '../entity/BookRequest';
-import { MusicRequest } from '../entity/MusicRequest';
-import { User } from '../entity/User';
-import { Permission, hasPermission } from './permissions';
-import Settings from './settings';
+import dataSource from '../datasource.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { MusicRequest } from '../entity/MusicRequest.js';
+import type { User } from '../entity/User.js';
+import { Permission, hasPermission } from './permissions.js';
+import Settings from './settings.js';
 import { MoreThanOrEqual } from 'typeorm';
 
 export const QUOTA_WINDOW_DAYS = 7;

@@ -2,6 +2,7 @@
   "name": "librarr",
   "version": "0.1.5",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "nodemon",
     "build:server": "tsc --project server/tsconfig.json",

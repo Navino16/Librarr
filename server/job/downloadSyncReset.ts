@@ -1,9 +1,9 @@
 import { IsNull, LessThan, Not } from 'typeorm';
-import dataSource from '../datasource';
-import { BookRequest } from '../entity/BookRequest';
-import { MusicRequest } from '../entity/MusicRequest';
-import { RequestStatus } from '../constants/work';
-import logger from '../logger';
+import dataSource from '../datasource.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { MusicRequest } from '../entity/MusicRequest.js';
+import { RequestStatus } from '../constants/work.js';
+import logger from '../logger.js';
 
 // Requests with stale download data older than this many hours are reset
 const STALE_HOURS = 6;

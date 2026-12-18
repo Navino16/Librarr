@@ -1,8 +1,8 @@
-import notificationManager from './index';
-import DiscordAgent from './agents/discord';
-import WebhookAgent from './agents/webhook';
-import emailAgent from './agents/email';
-import logger from '../../logger';
+import notificationManager from './index.js';
+import DiscordAgent from './agents/discord.js';
+import WebhookAgent from './agents/webhook.js';
+import emailAgent from './agents/email.js';
+import logger from '../../logger.js';
 
 export function initNotifications(): void {
   // Global agents (broadcast, filtered by notification type only)

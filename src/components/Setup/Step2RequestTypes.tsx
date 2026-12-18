@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { StepNavigation } from './StepNavigation';
 
 interface Step2RequestTypesProps {

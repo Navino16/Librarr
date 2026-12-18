@@ -1,7 +1,7 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn, Index } from 'typeorm';
-import { RequestStatus, BookFormat } from '../constants/work';
-import { Work } from './Work';
-import { User } from './User';
+import { RequestStatus, type BookFormat } from '../constants/work.js';
+import { Work } from './Work.js';
+import { User } from './User.js';
 
 @Entity()
 @Index(['work', 'format', 'status'])

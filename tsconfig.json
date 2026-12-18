@@ -15,7 +15,6 @@
     "jsx": "react-jsx",
     "incremental": true,
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
     "paths": {
       "@server/*": ["./server/*"],
       "@/*": ["./src/*"]

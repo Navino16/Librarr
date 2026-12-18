@@ -1,8 +1,9 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import type React from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
-import { User } from '../../context/UserContext';
+import type { User } from '../../context/UserContext';
 import { apiPost } from '../../hooks/useApi';
 
 interface UserDropdownProps {

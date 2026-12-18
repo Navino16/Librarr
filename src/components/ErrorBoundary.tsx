@@ -1,4 +1,5 @@
-import React, { Component } from 'react';
+import type React from 'react';
+import { Component } from 'react';
 import { useTranslations } from 'next-intl';
 
 interface Props {

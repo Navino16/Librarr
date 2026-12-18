@@ -1,4 +1,4 @@
-import Document, { DocumentContext, Html, Head, Main, NextScript } from 'next/document';
+import Document, { type DocumentContext, Html, Head, Main, NextScript } from 'next/document';
 
 interface MyDocumentProps {
   nonce?: string;

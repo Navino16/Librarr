@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const BASE_URL = 'http://localhost:5156';
-const AUTH_DIR = path.join(__dirname, '.auth');
+const AUTH_DIR = path.join(import.meta.dirname, '.auth');
 
 setup('seed database and create auth states', async () => {
   if (!fs.existsSync(AUTH_DIR)) {

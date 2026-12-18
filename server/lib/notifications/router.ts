@@ -1,9 +1,9 @@
-import dataSource from '../../datasource';
-import { User } from '../../entity/User';
-import { UserSettings } from '../../entity/UserSettings';
-import { Permission, getAllowedNotificationTypes } from '../permissions';
-import notificationManager, { NotificationPayload, NotificationType } from './index';
-import logger from '../../logger';
+import dataSource from '../../datasource.js';
+import { User } from '../../entity/User.js';
+import { UserSettings } from '../../entity/UserSettings.js';
+import { Permission, getAllowedNotificationTypes } from '../permissions.js';
+import notificationManager, { type NotificationPayload, NotificationType } from './index.js';
+import logger from '../../logger.js';
 
 /**
  * Resolve which users should receive a notification based on event type.

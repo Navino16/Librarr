@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
-import { Work } from './Work';
-import { Author } from './Author';
+import { Work } from './Work.js';
+import { Author } from './Author.js';
 
 @Entity()
 export class WorkAuthor {

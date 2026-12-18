@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 // Step icons (feather-style inline SVG)
 export const STEP_ICONS: Record<number, React.ReactNode> = {
