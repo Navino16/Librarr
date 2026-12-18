@@ -1,19 +1,19 @@
-import dataSource from '../datasource';
-import { Work } from '../entity/Work';
-import { Author } from '../entity/Author';
-import { WorkAuthor } from '../entity/WorkAuthor';
-import { BookRequest } from '../entity/BookRequest';
-import { User } from '../entity/User';
-import { MusicAlbum } from '../entity/MusicAlbum';
-import ReadarrApi from '../api/servarr/readarr';
-import type { ReadarrBook, ReadarrAuthor } from '@server/types/servarr';
-import LidarrApi from '../api/servarr/lidarr';
-import type { LidarrAlbum } from '@server/types/servarr';
-import Settings from '../lib/settings';
-import { buildServerUrl } from '../lib/serverUrl';
-import { RequestStatus, WorkStatus } from '../constants/work';
-import { Permission } from '../lib/permissions';
-import logger from '../logger';
+import dataSource from '../datasource.js';
+import { Work } from '../entity/Work.js';
+import { Author } from '../entity/Author.js';
+import { WorkAuthor } from '../entity/WorkAuthor.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { User } from '../entity/User.js';
+import { MusicAlbum } from '../entity/MusicAlbum.js';
+import ReadarrApi from '../api/servarr/readarr.js';
+import type { ReadarrBook, ReadarrAuthor } from '../types/servarr.js';
+import LidarrApi from '../api/servarr/lidarr.js';
+import type { LidarrAlbum } from '../types/servarr.js';
+import Settings from '../lib/settings.js';
+import { buildServerUrl } from '../lib/serverUrl.js';
+import { RequestStatus, WorkStatus } from '../constants/work.js';
+import { Permission } from '../lib/permissions.js';
+import logger from '../logger.js';
 
 /**
  * Scan a single Readarr server's library and sync Works + Authors.

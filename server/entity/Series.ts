@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
-import { Work } from './Work';
+import { Work } from './Work.js';
 
 @Entity()
 export class Series {

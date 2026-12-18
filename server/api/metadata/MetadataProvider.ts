@@ -1,4 +1,4 @@
-import { WorkMetadata, EditionData, MetadataSource } from './types';
+import { WorkMetadata, EditionData, MetadataSource } from './types.js';
 
 export interface MetadataProvider {
   readonly source: MetadataSource;

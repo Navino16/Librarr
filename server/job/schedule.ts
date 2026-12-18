@@ -1,11 +1,11 @@
 import schedule from 'node-schedule';
-import logger from '../logger';
-import { downloadSync } from './downloadSync';
-import { availabilitySync } from './availabilitySync';
-import { arrLibraryScan } from './arrLibraryScan';
-import { mediaServerSync } from './mediaServerSync';
-import { downloadSyncReset } from './downloadSyncReset';
-import { CacheRegistry } from '../lib/cache';
+import logger from '../logger.js';
+import { downloadSync } from './downloadSync.js';
+import { availabilitySync } from './availabilitySync.js';
+import { arrLibraryScan } from './arrLibraryScan.js';
+import { mediaServerSync } from './mediaServerSync.js';
+import { downloadSyncReset } from './downloadSyncReset.js';
+import { CacheRegistry } from '../lib/cache.js';
 
 interface JobDefinition {
   id: string;

@@ -1,8 +1,8 @@
-import ExternalApi from '../externalapi';
-import logger from '../../logger';
-import { MetadataProvider } from './MetadataProvider';
-import { WorkMetadata, EditionData, EditionFormat, MetadataSource } from './types';
-import { classifyFormat } from './formatClassifier';
+import ExternalApi from '../externalapi.js';
+import logger from '../../logger.js';
+import { MetadataProvider } from './MetadataProvider.js';
+import { WorkMetadata, EditionData, EditionFormat, MetadataSource } from './types.js';
+import { classifyFormat } from './formatClassifier.js';
 
 // ---------------------------------------------------------------------------
 // OpenLibrary language key to ISO 639-1 locale mapping

@@ -1,14 +1,14 @@
 // Work-centric enrichment for book results.
 // Music enrichment will be added when MusicAlbum routes are fully implemented.
 
-import dataSource from '../datasource';
-import { Work } from '../entity/Work';
-import { BookRequest } from '../entity/BookRequest';
-import { MusicAlbum } from '../entity/MusicAlbum';
-import logger from '../logger';
-import type { EnrichedMedia } from '@server/types/enrichment';
+import dataSource from '../datasource.js';
+import { Work } from '../entity/Work.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { MusicAlbum } from '../entity/MusicAlbum.js';
+import logger from '../logger.js';
+import type { EnrichedMedia } from '../types/enrichment.js';
 
-export type { EnrichedMedia } from '@server/types/enrichment';
+export type { EnrichedMedia } from '../types/enrichment.js';
 
 /**
  * Enrich search/discover results with local Work or MusicAlbum data.

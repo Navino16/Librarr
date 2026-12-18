@@ -1,20 +1,20 @@
 import { Router, Request, Response } from 'express';
-import dataSource from '../datasource';
-import { BookRequest } from '../entity/BookRequest';
-import { MusicRequest } from '../entity/MusicRequest';
-import { Work } from '../entity/Work';
-import { RequestStatus, WorkStatus } from '../constants/work';
-import { Permission, hasPermission, getManageRequestPermission, getAutoApprovePermission } from '../lib/permissions';
-import { isAuthenticated } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { param, parseId, safeInt } from '../utils/params';
-import { getMetadataResolver } from '../lib/metadataResolverInstance';
-import { processApprovedBookRequest, processApprovedMusicRequest } from '../lib/requestProcessor';
-import Settings from '../lib/settings';
-import { notifyEvent } from '../lib/notifications/router';
-import { NotificationType } from '../lib/notifications';
-import { resolveEffectiveQuota, getQuotaUsage } from '../lib/quota';
-import logger from '../logger';
+import dataSource from '../datasource.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { MusicRequest } from '../entity/MusicRequest.js';
+import { Work } from '../entity/Work.js';
+import { RequestStatus, WorkStatus } from '../constants/work.js';
+import { Permission, hasPermission, getManageRequestPermission, getAutoApprovePermission } from '../lib/permissions.js';
+import { isAuthenticated } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { param, parseId, safeInt } from '../utils/params.js';
+import { getMetadataResolver } from '../lib/metadataResolverInstance.js';
+import { processApprovedBookRequest, processApprovedMusicRequest } from '../lib/requestProcessor.js';
+import Settings from '../lib/settings.js';
+import { notifyEvent } from '../lib/notifications/router.js';
+import { NotificationType } from '../lib/notifications/index.js';
+import { resolveEffectiveQuota, getQuotaUsage } from '../lib/quota.js';
+import logger from '../logger.js';
 
 const router = Router();
 

@@ -1,13 +1,13 @@
 import { Router, Request, Response } from 'express';
-import dataSource from '../datasource';
-import { IssueComment } from '../entity/IssueComment';
-import { Issue } from '../entity/Issue';
-import { Permission, hasPermission } from '../lib/permissions';
-import { isAuthenticated } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { param, parseId } from '../utils/params';
-import { notifyEvent } from '../lib/notifications/router';
-import { NotificationType } from '../lib/notifications';
+import dataSource from '../datasource.js';
+import { IssueComment } from '../entity/IssueComment.js';
+import { Issue } from '../entity/Issue.js';
+import { Permission, hasPermission } from '../lib/permissions.js';
+import { isAuthenticated } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { param, parseId } from '../utils/params.js';
+import { notifyEvent } from '../lib/notifications/router.js';
+import { NotificationType } from '../lib/notifications/index.js';
 
 const router = Router();
 

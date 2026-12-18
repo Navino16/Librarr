@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import logger from '../logger';
-import { Permission } from './permissions';
-import { DEFAULT_METADATA_PROVIDERS } from '../api/metadata/MetadataResolver';
+import logger from '../logger.js';
+import { Permission } from './permissions.js';
+import { DEFAULT_METADATA_PROVIDERS } from '../api/metadata/MetadataResolver.js';
 import type {
   ReadarrSettings,
   LidarrSettings,
@@ -16,7 +16,7 @@ import type {
   AllSettings,
   OidcProviderSettings,
   PlexAuthSettings,
-} from '@server/types/settings';
+} from '../types/settings.js';
 
 export type {
   ReadarrSettings,
@@ -32,7 +32,7 @@ export type {
   AllSettings,
   OidcProviderSettings,
   PlexAuthSettings,
-} from '@server/types/settings';
+} from '../types/settings.js';
 
 const CONFIG_DIR = process.env.CONFIG_DIR || path.join(process.cwd(), 'config');
 const SETTINGS_PATH = path.join(CONFIG_DIR, 'settings.json');

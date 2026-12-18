@@ -1,13 +1,13 @@
-import ExternalApi from './externalapi';
-import logger from '../logger';
-import type { AudiobookshelfLibrary, AudiobookshelfLibraryItem } from '@server/types/mediaserver';
+import ExternalApi from './externalapi.js';
+import logger from '../logger.js';
+import type { AudiobookshelfLibrary, AudiobookshelfLibraryItem } from '../types/mediaserver.js';
 
 export type {
   AudiobookshelfLibrary,
   AudiobookshelfMetadata,
   AudiobookshelfEbookFile,
   AudiobookshelfLibraryItem,
-} from '@server/types/mediaserver';
+} from '../types/mediaserver.js';
 
 class AudiobookshelfApi extends ExternalApi {
   constructor(serverUrl: string, apiKey: string) {

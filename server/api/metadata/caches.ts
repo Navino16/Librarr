@@ -5,7 +5,7 @@
  * automatically visible in the CacheRegistry (and therefore in the backoffice
  * monitoring / flush endpoints).
  */
-import { CacheManager, CacheRegistry } from '../../lib/cache';
+import { CacheManager, CacheRegistry } from '../../lib/cache.js';
 
 /** Hardcover metadata cache — 1 hour TTL */
 export const hardcoverCache = CacheRegistry.register('hardcover', new CacheManager(3600, 5000));

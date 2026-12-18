@@ -1,10 +1,10 @@
 import { Router, Request, Response } from 'express';
-import { Permission } from '../lib/permissions';
-import { CacheRegistry } from '../lib/cache';
-import { isAuthenticated, requirePermission } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { param } from '../utils/params';
-import logger from '../logger';
+import { Permission } from '../lib/permissions.js';
+import { CacheRegistry } from '../lib/cache.js';
+import { isAuthenticated, requirePermission } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { param } from '../utils/params.js';
+import logger from '../logger.js';
 
 const router = Router();
 

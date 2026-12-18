@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany, Index } from 'typeorm';
-import { MusicAlbumStatus, MusicAlbumType } from '../constants/music';
-import { MusicRequest } from './MusicRequest';
+import { MusicAlbumStatus, MusicAlbumType } from '../constants/music.js';
+import { MusicRequest } from './MusicRequest.js';
 
 @Entity()
 export class MusicAlbum {

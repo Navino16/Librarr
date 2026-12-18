@@ -6,8 +6,8 @@
 // incremental sync.
 // ---------------------------------------------------------------------------
 
-import logger from '../logger';
-import { availabilitySync } from './availabilitySync';
+import logger from '../logger.js';
+import { availabilitySync } from './availabilitySync.js';
 
 export async function mediaServerSync(): Promise<void> {
   logger.info('Media server full sync: starting daily rescan');

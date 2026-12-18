@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { v4 as uuid } from 'uuid';
-import Settings from './settings';
-import logger from '../logger';
+import Settings from './settings.js';
+import logger from '../logger.js';
 
 const PLEX_API = 'https://plex.tv/api/v2';
 

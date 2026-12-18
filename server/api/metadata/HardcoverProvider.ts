@@ -1,9 +1,9 @@
-import BookInfoApi from '../bookinfo';
-import logger from '../../logger';
-import Settings from '../../lib/settings';
-import { MetadataProvider } from './MetadataProvider';
-import { WorkMetadata, EditionData, MetadataSource } from './types';
-import { classifyFormat } from './formatClassifier';
+import BookInfoApi from '../bookinfo/index.js';
+import logger from '../../logger.js';
+import Settings from '../../lib/settings.js';
+import { MetadataProvider } from './MetadataProvider.js';
+import { WorkMetadata, EditionData, MetadataSource } from './types.js';
+import { classifyFormat } from './formatClassifier.js';
 
 // ---------------------------------------------------------------------------
 // Hardcover language name to ISO 639-1 locale mapping
@@ -52,7 +52,7 @@ function toLocale(hardcoverLang?: string): string | undefined {
  * WorkMetadata shape. This is the central adapter between the legacy API
  * client and the new metadata layer.
  */
-function bookResultToWorkMetadata(book: import('@server/models/Book').BookResult): WorkMetadata {
+function bookResultToWorkMetadata(book: import('../../models/Book.js').BookResult): WorkMetadata {
   return {
     hardcoverId: book.goodreadsId, // goodreadsId actually stores the Hardcover ID
     title: book.title,

@@ -1,14 +1,14 @@
 import { IsNull, Not } from 'typeorm';
-import dataSource from '../datasource';
-import { BookRequest } from '../entity/BookRequest';
-import { MusicRequest } from '../entity/MusicRequest';
-import { RequestStatus } from '../constants/work';
-import ReadarrApi from '../api/servarr/readarr';
-import LidarrApi from '../api/servarr/lidarr';
-import type { ServarrQueueItem } from '@server/types/servarr';
-import Settings from '../lib/settings';
-import { buildServerUrl } from '../lib/serverUrl';
-import logger from '../logger';
+import dataSource from '../datasource.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { MusicRequest } from '../entity/MusicRequest.js';
+import { RequestStatus } from '../constants/work.js';
+import ReadarrApi from '../api/servarr/readarr.js';
+import LidarrApi from '../api/servarr/lidarr.js';
+import type { ServarrQueueItem } from '../types/servarr.js';
+import Settings from '../lib/settings.js';
+import { buildServerUrl } from '../lib/serverUrl.js';
+import logger from '../logger.js';
 
 // Cached API instances (keyed by server ID) to avoid recreating per invocation
 const readarrApiCache = new Map<number, ReadarrApi>();

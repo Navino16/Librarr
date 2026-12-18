@@ -1,4 +1,4 @@
-import { RequestStatus } from '../constants/work';
+import { RequestStatus } from '../constants/work.js';
 
 interface WorkWithRequests {
   requests?: { status: number; format?: string }[];

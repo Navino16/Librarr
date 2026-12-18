@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { NotificationAgent, NotificationPayload } from '../index';
-import Settings from '../../settings';
-import logger from '../../../logger';
+import { NotificationAgent, NotificationPayload } from '../index.js';
+import Settings from '../../settings.js';
+import logger from '../../../logger.js';
 
 class DiscordAgent implements NotificationAgent {
   id = 'discord';

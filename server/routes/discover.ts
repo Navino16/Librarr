@@ -1,14 +1,14 @@
 import { Router, Request, Response } from 'express';
-import { isAuthenticated } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { Permission, hasPermission } from '../lib/permissions';
-import { safeInt } from '../utils/params';
-import { getBookInfo, musicBrainz } from '../lib/search';
-import Settings from '../lib/settings';
-import dataSource from '../datasource';
-import { BookRequest } from '../entity/BookRequest';
-import { enrichBookResults } from './book';
-import { Work } from '../entity/Work';
+import { isAuthenticated } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { Permission, hasPermission } from '../lib/permissions.js';
+import { safeInt } from '../utils/params.js';
+import { getBookInfo, musicBrainz } from '../lib/search.js';
+import Settings from '../lib/settings.js';
+import dataSource from '../datasource.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { enrichBookResults } from './book.js';
+import { Work } from '../entity/Work.js';
 
 const router = Router();
 

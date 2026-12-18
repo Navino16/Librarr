@@ -1,14 +1,14 @@
 import { Router, Request, Response } from 'express';
 import axios from 'axios';
-import { Permission } from '../lib/permissions';
-import Settings from '../lib/settings';
-import ReadarrApi from '../api/servarr/readarr';
-import LidarrApi from '../api/servarr/lidarr';
-import { isAuthenticated, requirePermission } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { buildServerUrl } from '../lib/serverUrl';
-import logger from '../logger';
-import { param, parseId } from '../utils/params';
+import { Permission } from '../lib/permissions.js';
+import Settings from '../lib/settings.js';
+import ReadarrApi from '../api/servarr/readarr.js';
+import LidarrApi from '../api/servarr/lidarr.js';
+import { isAuthenticated, requirePermission } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { buildServerUrl } from '../lib/serverUrl.js';
+import logger from '../logger.js';
+import { param, parseId } from '../utils/params.js';
 
 const router = Router();
 

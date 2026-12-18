@@ -1,16 +1,16 @@
 import { Router, Request, Response } from 'express';
-import { musicBrainz } from '../lib/search';
-import { isAuthenticated } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { safeInt } from '../utils/params';
-import type { WorkMetadata } from '../api/metadata/types';
-import Settings from '../lib/settings';
-import dataSource from '../datasource';
-import { Work } from '../entity/Work';
-import { BookRequest } from '../entity/BookRequest';
-import { AlbumResult } from '../models/Music';
-import { getMetadataResolver } from '../lib/metadataResolverInstance';
-import logger from '../logger';
+import { musicBrainz } from '../lib/search.js';
+import { isAuthenticated } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { safeInt } from '../utils/params.js';
+import type { WorkMetadata } from '../api/metadata/types.js';
+import Settings from '../lib/settings.js';
+import dataSource from '../datasource.js';
+import { Work } from '../entity/Work.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { AlbumResult } from '../models/Music.js';
+import { getMetadataResolver } from '../lib/metadataResolverInstance.js';
+import logger from '../logger.js';
 
 const router = Router();
 

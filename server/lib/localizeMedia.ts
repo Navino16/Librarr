@@ -1,7 +1,7 @@
 // TODO: Implement localization for BookRequest model
 // Localize work titles/covers using the MetadataResolver based on user locale.
 
-import { BookRequest } from '../entity/BookRequest';
+import { BookRequest } from '../entity/BookRequest.js';
 
 /**
  * Stub: returns requests as-is without localization.

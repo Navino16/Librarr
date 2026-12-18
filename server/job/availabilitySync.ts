@@ -9,25 +9,25 @@
 // ---------------------------------------------------------------------------
 
 import { IsNull, LessThan, Not, In } from 'typeorm';
-import { buildServerUrl } from '../lib/serverUrl';
-import dataSource from '../datasource';
-import logger from '../logger';
-import Settings from '../lib/settings';
-import AudiobookshelfApi from '../api/audiobookshelf';
-import type { AudiobookshelfLibraryItem } from '@server/types/mediaserver';
-import { getMetadataResolver } from '../lib/metadataResolverInstance';
-import type { MetadataResolver } from '../api/metadata';
-import type { WorkMetadata } from '../api/metadata/types';
-import { Work } from '../entity/Work';
-import { Edition } from '../entity/Edition';
-import { WorkAvailability } from '../entity/WorkAvailability';
-import { BookRequest } from '../entity/BookRequest';
-import { Author } from '../entity/Author';
-import { WorkAuthor } from '../entity/WorkAuthor';
-import { WorkStatus, RequestStatus } from '../constants/work';
-import { UnmatchedMediaItem } from '../entity/UnmatchedMediaItem';
-import { notifyEvent } from '../lib/notifications/router';
-import { NotificationType } from '../lib/notifications';
+import { buildServerUrl } from '../lib/serverUrl.js';
+import dataSource from '../datasource.js';
+import logger from '../logger.js';
+import Settings from '../lib/settings.js';
+import AudiobookshelfApi from '../api/audiobookshelf.js';
+import type { AudiobookshelfLibraryItem } from '../types/mediaserver.js';
+import { getMetadataResolver } from '../lib/metadataResolverInstance.js';
+import type { MetadataResolver } from '../api/metadata/index.js';
+import type { WorkMetadata } from '../api/metadata/types.js';
+import { Work } from '../entity/Work.js';
+import { Edition } from '../entity/Edition.js';
+import { WorkAvailability } from '../entity/WorkAvailability.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { Author } from '../entity/Author.js';
+import { WorkAuthor } from '../entity/WorkAuthor.js';
+import { WorkStatus, RequestStatus } from '../constants/work.js';
+import { UnmatchedMediaItem } from '../entity/UnmatchedMediaItem.js';
+import { notifyEvent } from '../lib/notifications/router.js';
+import { NotificationType } from '../lib/notifications/index.js';
 
 // ---------------------------------------------------------------------------
 // Types

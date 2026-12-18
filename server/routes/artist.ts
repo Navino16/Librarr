@@ -1,9 +1,9 @@
 import { Router, Request, Response } from 'express';
-import { musicBrainz } from '../lib/search';
-import { isAuthenticated } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { param, safeInt } from '../utils/params';
-import { enrichWithMedia } from '../lib/enrichMedia';
+import { musicBrainz } from '../lib/search.js';
+import { isAuthenticated } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { param, safeInt } from '../utils/params.js';
+import { enrichWithMedia } from '../lib/enrichMedia.js';
 
 const router = Router();
 

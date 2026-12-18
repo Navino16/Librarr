@@ -1,4 +1,4 @@
-import { EditionFormat } from './types';
+import { EditionFormat } from './types.js';
 
 const EBOOK_FORMATS = ['ebook', 'kindle', 'nook', 'digital', 'epub', 'pdf'];
 const AUDIOBOOK_FORMATS = ['audiobook', 'audio cd', 'audio cassette', 'audible'];

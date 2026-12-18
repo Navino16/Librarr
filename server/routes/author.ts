@@ -1,12 +1,12 @@
 import { Router, Request, Response } from 'express';
-import { getBookInfo } from '../lib/search';
-import { isAuthenticated } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { param, parseId, safeInt } from '../utils/params';
-import Settings from '../lib/settings';
-import dataSource from '../datasource';
-import { Author } from '../entity/Author';
-import { enrichBookResults } from './book';
+import { getBookInfo } from '../lib/search.js';
+import { isAuthenticated } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { param, parseId, safeInt } from '../utils/params.js';
+import Settings from '../lib/settings.js';
+import dataSource from '../datasource.js';
+import { Author } from '../entity/Author.js';
+import { enrichBookResults } from './book.js';
 
 const router = Router();
 

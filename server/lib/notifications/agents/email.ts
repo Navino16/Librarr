@@ -1,11 +1,11 @@
 import nodemailer from 'nodemailer';
 import type { Transporter } from 'nodemailer';
-import type { User } from '../../../entity/User';
-import type { UserSettings } from '../../../entity/UserSettings';
-import type { NotificationPayload, UserNotificationAgent } from '../index';
-import type { SmtpSettings } from '@server/types/settings';
-import Settings from '../../settings';
-import logger from '../../../logger';
+import type { User } from '../../../entity/User.js';
+import type { UserSettings } from '../../../entity/UserSettings.js';
+import type { NotificationPayload, UserNotificationAgent } from '../index.js';
+import type { SmtpSettings } from '../../../types/settings.js';
+import Settings from '../../settings.js';
+import logger from '../../../logger.js';
 
 function escapeHtml(str: string): string {
   return str

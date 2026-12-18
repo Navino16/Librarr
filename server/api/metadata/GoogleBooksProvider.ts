@@ -1,7 +1,7 @@
-import ExternalApi from '../externalapi';
-import logger from '../../logger';
-import { MetadataProvider } from './MetadataProvider';
-import { WorkMetadata, EditionData, MetadataSource } from './types';
+import ExternalApi from '../externalapi.js';
+import logger from '../../logger.js';
+import { MetadataProvider } from './MetadataProvider.js';
+import { WorkMetadata, EditionData, MetadataSource } from './types.js';
 
 // ---------------------------------------------------------------------------
 // Google Books API response types

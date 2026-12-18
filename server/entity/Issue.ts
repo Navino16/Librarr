@@ -8,11 +8,11 @@ import {
   UpdateDateColumn,
   Index,
 } from 'typeorm';
-import { IssueType, IssueStatus } from '../constants/issue';
-import { Work } from './Work';
-import { MusicAlbum } from './MusicAlbum';
-import { User } from './User';
-import { IssueComment } from './IssueComment';
+import { IssueType, IssueStatus } from '../constants/issue.js';
+import { Work } from './Work.js';
+import { MusicAlbum } from './MusicAlbum.js';
+import { User } from './User.js';
+import { IssueComment } from './IssueComment.js';
 
 @Entity()
 export class Issue {

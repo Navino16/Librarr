@@ -1,8 +1,8 @@
 import axios from 'axios';
-import ExternalApi from '../externalapi';
-import { AlbumResult, ArtistResult, ArtistSummary, TrackResult } from '../../models/Music';
-import cacheManager from '../../lib/cache';
-import logger from '../../logger';
+import ExternalApi from '../externalapi.js';
+import { AlbumResult, ArtistResult, ArtistSummary, TrackResult } from '../../models/Music.js';
+import cacheManager from '../../lib/cache.js';
+import logger from '../../logger.js';
 
 interface MBSearchResponse<T> {
   count: number;
