@@ -1,5 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 
+// Tests assert on calls recorded once by the module-level import below, so mock history must survive between tests
+vi.setConfig({ clearMocks: false });
+
 // ---------------------------------------------------------------------------
 // Hoisted mocks
 // ---------------------------------------------------------------------------
