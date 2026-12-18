@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev              # Dev server with hot-reload (nodemon + ts-node)
+npm run dev              # Dev server with hot-reload (nodemon + tsx)
 npm run build            # Build server (tsc) + Next.js
 npm run build:server     # TypeScript compilation only
 npm run build:next       # Next.js build only
@@ -15,7 +15,7 @@ npm start                # Production: node dist/server/index.js
 npm run lint             # Biome (lint + format check)
 npm run lint:fix         # Biome, apply safe fixes and formatting
 npm run typecheck        # TypeScript type-check (no emit)
-npm run migration:generate  # TypeORM migration generation
+npm run migration:generate -- server/migration/<Name>  # TypeORM migration generation (via tsx)
 npm run migration:run       # Run pending migrations
 npm test                    # Vitest run (unit/integration)
 npm run test:watch          # Vitest watch mode
@@ -126,6 +126,7 @@ Full-stack TypeScript app: **Express 5 backend** (port 5055) + **Next.js 16 / Re
 ## TypeScript Config
 
 - Target: ES2020, strict mode, decorators enabled (TypeORM)
+- tsx runs the server in dev and does not emit decorator metadata: every TypeORM `@Column` declares its `type` (guarded by `tests/server/entityColumnTypes.test.ts`)
 - Path aliases: `@server/*` → `server/*`, `@/*` → `src/*`
 - Server has its own tsconfig at `server/tsconfig.json`
 

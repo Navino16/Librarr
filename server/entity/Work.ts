@@ -19,26 +19,26 @@ export class Work {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ unique: true })
+  @Column({ type: 'varchar', unique: true })
   hardcoverId: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   @Index()
   openLibraryWorkId?: string;
 
-  @Column()
+  @Column({ type: 'varchar' })
   title: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   originalTitle?: string;
 
   @Column({ type: 'text', nullable: true })
   description?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   coverUrl?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   publishedDate?: string;
 
   @Column({ nullable: true, type: 'integer' })
@@ -50,7 +50,7 @@ export class Work {
   @Column({ nullable: true, type: 'integer' })
   ratingsCount?: number;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   sourceUrl?: string;
 
   @Column({ type: 'text', nullable: true })
@@ -73,10 +73,10 @@ export class Work {
   hasAudiobookEdition: boolean;
 
   // 'hardcover' | 'openlibrary' | 'googlebooks' | 'manual'
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   metadataSource?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   lastMetadataRefresh?: Date;
 
   // Relations

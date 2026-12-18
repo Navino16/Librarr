@@ -76,7 +76,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `npx ts-node --project server/tsconfig.json server/index.ts`,
+      command: `npx tsx --tsconfig server/tsconfig.json server/index.ts`,
       url: 'http://localhost:5155/api/v1/settings/public',
       reuseExistingServer: reuseServer,
       timeout: 120000,
@@ -91,7 +91,7 @@ export default defineConfig({
       },
     },
     {
-      command: `npx ts-node --project server/tsconfig.json server/index.ts`,
+      command: `npx tsx --tsconfig server/tsconfig.json server/index.ts`,
       url: 'http://localhost:5156/api/v1/settings/public',
       reuseExistingServer: reuseServer,
       timeout: 120000,

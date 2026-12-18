@@ -25,10 +25,10 @@ export class WorkAvailability {
   @Column({ type: 'varchar' })
   source: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   sourceItemId?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   sourceUrl?: string;
 
   @ManyToOne(() => Edition, { nullable: true })
@@ -37,6 +37,6 @@ export class WorkAvailability {
   @CreateDateColumn()
   addedAt: Date;
 
-  @Column({ nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   lastVerifiedAt?: Date;
 }

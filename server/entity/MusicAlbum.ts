@@ -7,30 +7,30 @@ export class MusicAlbum {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ unique: true })
+  @Column({ type: 'varchar', unique: true })
   musicBrainzId: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   spotifyId?: string;
 
   // Lidarr foreign album ID
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   foreignAlbumId?: string;
 
-  @Column()
+  @Column({ type: 'varchar' })
   title: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   artistName?: string;
 
   // MusicBrainz / Lidarr foreign artist ID
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   artistForeignId?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   coverUrl?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   releaseDate?: string;
 
   // 'album' | 'single' | 'ep'
@@ -55,10 +55,10 @@ export class MusicAlbum {
   @Column({ nullable: true, type: 'integer' })
   externalServiceId?: number;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   externalServiceSlug?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'datetime', nullable: true })
   mediaAddedAt?: Date;
 
   @OneToMany(

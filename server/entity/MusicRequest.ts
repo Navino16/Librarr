@@ -34,22 +34,22 @@ export class MusicRequest {
   lidarrAlbumId?: number;
 
   // Lidarr foreign artist ID used when adding the album
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   artistForeignId?: string;
 
   @Column({ nullable: true, type: 'real' })
   downloadProgress?: number;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   downloadStatus?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   downloadTimeLeft?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   declineReason?: string;
 
-  @Column({ default: false })
+  @Column({ type: 'boolean', default: false })
   isAutoRequest: boolean;
 
   @CreateDateColumn()

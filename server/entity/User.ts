@@ -18,31 +18,31 @@ export class User {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ unique: true, nullable: true })
+  @Column({ type: 'varchar', unique: true, nullable: true })
   email?: string;
 
-  @Column()
+  @Column({ type: 'varchar' })
   username: string;
 
-  @Column({ nullable: true, select: false })
+  @Column({ type: 'varchar', nullable: true, select: false })
   password?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   jellyfinUserId?: string;
 
-  @Column({ nullable: true, select: false })
+  @Column({ type: 'varchar', nullable: true, select: false })
   jellyfinToken?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   plexId?: string;
 
-  @Column({ nullable: true, select: false })
+  @Column({ type: 'varchar', nullable: true, select: false })
   plexToken?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   oidcSub?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   oidcIssuer?: string;
 
   @Column({ type: 'integer', default: UserType.LOCAL })
@@ -51,7 +51,7 @@ export class User {
   @Column({ type: 'integer', default: 0 })
   permissions: number;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   avatar?: string;
 
   @Column({ nullable: true, type: 'integer' })
@@ -63,7 +63,7 @@ export class User {
   @Column({ nullable: true, type: 'integer' })
   musicQuotaLimit?: number;
 
-  @Column({ nullable: true, select: false })
+  @Column({ type: 'varchar', nullable: true, select: false })
   resetPasswordGuid?: string;
 
   @Column({ nullable: true, type: 'datetime', select: false })
