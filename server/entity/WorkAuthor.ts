@@ -26,6 +26,6 @@ export class WorkAuthor {
   author: Author;
 
   // 'author' | 'narrator' | 'illustrator'
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   role?: string;
 }
