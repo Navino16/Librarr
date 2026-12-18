@@ -125,15 +125,16 @@ Full-stack TypeScript app: **Express 5 backend** (port 5055) + **Next.js 16 / Re
 
 ## TypeScript Config
 
-- Target: ES2020, strict mode, decorators enabled (TypeORM)
-- tsx runs the server in dev and does not emit decorator metadata: every TypeORM `@Column` declares its `type` (guarded by `tests/server/entityColumnTypes.test.ts`)
-- Path aliases: `@server/*` → `server/*`, `@/*` → `src/*`
+- ESM (`"type": "module"`). Server: `module: nodenext`, relative imports carry their `.js` extension (`./dir/index.js` for a directory)
+- Target: ES2020, strict mode, `experimentalDecorators` (TypeORM). No `emitDecoratorMetadata` anywhere: every TypeORM `@Column` declares its `type` (an untyped one throws `ColumnTypeUndefinedError`, caught by `tests/server/entityColumnTypes.test.ts`)
+- Migrations are imported explicitly in `server/datasource.ts` (no glob); `tests/server/datasource.test.ts` checks every file of `server/migration/` is registered
+- Path aliases: `@server/*` → `server/*` for tests only (Vitest alias; `server/` uses relative imports and its tsconfig has no `paths`), `@/*` → `src/*`
 - Server has its own tsconfig at `server/tsconfig.json`
 
 ## Code Style
 
 - All code and comments in English
-- Biome (`biome.json`): lint + format (single quotes, 120 columns). `noExplicitAny` warning; `useImportType` off because TypeORM relies on `emitDecoratorMetadata`
+- Biome (`biome.json`): lint + format (single quotes, 120 columns). `noExplicitAny` warning
 - Next.js image domains whitelisted in `next.config.js` (openlibrary, google books, hardcover, spotify, etc.)
 
 ## Environment Variables

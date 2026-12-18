@@ -11,7 +11,9 @@ npm run dev
 
 `npm run dev` runs the server with [tsx](https://tsx.is/) under nodemon (`nodemon.json`), restarting on changes in `server/`.
 
-tsx (esbuild) does not emit decorator metadata, so TypeORM cannot infer a column type from its TypeScript type: every `@Column` must declare it (`@Column({ type: 'varchar' })`, `'integer'`, `'boolean'`, `'datetime'`…). A column without a type crashes the server at startup with `ColumnTypeUndefinedError`, and `tests/server/entityColumnTypes.test.ts` fails.
+The project is ESM (`"type": "module"`): relative imports under `server/` carry their `.js` extension (`./x.js`, `./dir/index.js`), even from `.ts` files. `server/` uses relative imports only; the `@server/*` alias is for tests (Vitest resolves it).
+
+No build emits decorator metadata (tsx, Vitest and `tsc` alike), so TypeORM cannot infer a column type from its TypeScript type: every `@Column` must declare it (`@Column({ type: 'varchar' })`, `'integer'`, `'boolean'`, `'datetime'`…). A column without a type crashes the server at startup with `ColumnTypeUndefinedError`, and `tests/server/entityColumnTypes.test.ts` fails.
 
 Or using the dev Docker Compose (includes Audiobookshelf, Readarr, Mailpit, and Authelia for OIDC testing):
 
@@ -38,6 +40,8 @@ The TypeORM CLI runs through tsx against `server/datasource.ts`, using the datab
 npm run migration:generate -- server/migration/<Name>   # Diff entities against the database
 npm run migration:run                                   # Apply pending migrations
 ```
+
+A generated migration must then be imported and added to `migrations` in `server/datasource.ts`: migrations are listed explicitly, not loaded by glob (a glob matching nothing skips them without any error). `tests/server/datasource.test.ts` fails while a file of `server/migration/` is not registered.
 
 ## Dev services
 
