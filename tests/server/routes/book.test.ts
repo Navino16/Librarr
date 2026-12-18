@@ -224,7 +224,7 @@ describe('routes/book', () => {
       expect(mockWorkFindOne).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { id: 1 },
-          relations: ['authors', 'authors.author', 'editions', 'availability', 'series'],
+          relations: { authors: { author: true }, editions: true, availability: true, series: true },
         })
       );
       expect(mockRequestFind).toHaveBeenCalledWith(

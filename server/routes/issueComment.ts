@@ -35,7 +35,7 @@ router.post(
     const issueRepository = dataSource.getRepository(Issue);
     const issue = await issueRepository.findOne({
       where: { id: parsedIssueId },
-      relations: ['createdBy', 'work', 'musicAlbum'],
+      relations: { createdBy: true, work: true, musicAlbum: true },
     });
 
     if (!issue) {
@@ -90,7 +90,7 @@ router.delete(
     const commentRepository = dataSource.getRepository(IssueComment);
     const comment = await commentRepository.findOne({
       where: { id: parseId(param(req.params.id)) ?? 0 },
-      relations: ['user'],
+      relations: { user: true },
     });
 
     if (!comment) {

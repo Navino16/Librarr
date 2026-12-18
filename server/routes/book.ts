@@ -23,7 +23,7 @@ async function loadWorkWithRelations(workId: number): Promise<Work | null> {
   const workRepo = dataSource.getRepository(Work);
   return workRepo.findOne({
     where: { id: workId },
-    relations: ['authors', 'authors.author', 'editions', 'availability', 'series'],
+    relations: { authors: { author: true }, editions: true, availability: true, series: true },
   });
 }
 
@@ -31,7 +31,7 @@ async function loadWorkRequests(workId: number): Promise<BookRequest[]> {
   const requestRepo = dataSource.getRepository(BookRequest);
   return requestRepo.find({
     where: { work: { id: workId } },
-    relations: ['requestedBy', 'modifiedBy'],
+    relations: { requestedBy: true, modifiedBy: true },
     order: { createdAt: 'DESC' },
   });
 }
@@ -107,7 +107,7 @@ router.get(
     const workRepo = dataSource.getRepository(Work);
     const workByHardcover = await workRepo.findOne({
       where: { hardcoverId: idStr },
-      relations: ['authors', 'authors.author', 'editions', 'availability', 'series'],
+      relations: { authors: { author: true }, editions: true, availability: true, series: true },
     });
 
     if (workByHardcover) {
@@ -180,7 +180,7 @@ router.get(
     const workRepo = dataSource.getRepository(Work);
     const existingWork = await workRepo.findOne({
       where: { hardcoverId },
-      relations: ['authors', 'authors.author', 'editions', 'availability', 'series'],
+      relations: { authors: { author: true }, editions: true, availability: true, series: true },
     });
 
     // Fetch metadata from external providers
@@ -255,13 +255,13 @@ router.get(
       // Try local Work ID first
       let work = await workRepo.findOne({
         where: { id: numId },
-        relations: ['authors', 'authors.author'],
+        relations: { authors: { author: true } },
       });
       // Fallback: try as hardcoverId
       if (!work) {
         work = await workRepo.findOne({
           where: { hardcoverId: idStr },
-          relations: ['authors', 'authors.author'],
+          relations: { authors: { author: true } },
         });
       }
       hardcoverId = work?.hardcoverId ?? idStr;

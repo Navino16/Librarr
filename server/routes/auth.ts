@@ -74,7 +74,15 @@ router.post('/local', authLimiter, accountLimiter, async (req: Request, res: Res
     const userRepository = dataSource.getRepository(User);
     const user = await userRepository.findOne({
       where: { email },
-      select: ['id', 'email', 'username', 'password', 'permissions', 'userType', 'avatar'],
+      select: {
+        id: true,
+        email: true,
+        username: true,
+        password: true,
+        permissions: true,
+        userType: true,
+        avatar: true,
+      },
     });
 
     if (!user?.password) {
@@ -151,7 +159,7 @@ router.post('/reset-password', resetLimiter, async (req: Request, res: Response)
     const userRepository = dataSource.getRepository(User);
     const user = await userRepository.findOne({
       where: { email: normalizedEmail },
-      select: ['id', 'email', 'userType', 'resetPasswordGuid', 'resetPasswordExpiry'],
+      select: { id: true, email: true, userType: true, resetPasswordGuid: true, resetPasswordExpiry: true },
     });
 
     if (user && user.userType === UserType.LOCAL) {
@@ -194,7 +202,7 @@ router.post('/reset-password/:guid', resetLimiter, async (req: Request, res: Res
     const userRepository = dataSource.getRepository(User);
     const user = await userRepository.findOne({
       where: { resetPasswordGuid: guid },
-      select: ['id', 'password', 'resetPasswordGuid', 'resetPasswordExpiry'],
+      select: { id: true, password: true, resetPasswordGuid: true, resetPasswordExpiry: true },
     });
 
     if (!user) {

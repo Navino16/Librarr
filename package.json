@@ -42,7 +42,7 @@
     "react-dom": "^19.3.1",
     "reflect-metadata": "^0.2.2",
     "swr": "^2.5.1",
-    "typeorm": "^0.3.28",
+    "typeorm": "^1.1.4",
     "uuid": "^14.0.3",
     "winston": "^3.19.0",
     "winston-daily-rotate-file": "^5.0.0"
@@ -73,9 +73,8 @@
     "nodemon": {
       "minimatch": "^11.0.12"
     },
-    "typeorm": {
-      "glob": "^15.0.3",
-      "better-sqlite3": "$better-sqlite3"
+    "connect-typeorm": {
+      "typeorm": "$typeorm"
     }
   }
 }

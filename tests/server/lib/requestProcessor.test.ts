@@ -233,7 +233,7 @@ describe('requestProcessor', () => {
 
       expect(requestRepo.findOne).toHaveBeenCalledWith({
         where: { id: 1 },
-        relations: ['work'],
+        relations: { work: true },
       });
     });
 

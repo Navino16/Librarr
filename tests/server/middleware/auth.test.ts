@@ -97,7 +97,7 @@ describe('checkUser', () => {
 
     expect(findOne).toHaveBeenCalledWith({
       where: { id: 1 },
-      relations: ['settings'],
+      relations: { settings: true },
     });
     expect(req.user).toBe(fakeUser);
     expect(next).toHaveBeenCalled();

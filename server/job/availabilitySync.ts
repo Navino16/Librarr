@@ -165,7 +165,7 @@ async function findOrCreateWork(
   if (meta.isbn) {
     const edition = await editionRepo().findOne({
       where: meta.isbn.length === 13 ? { isbn13: meta.isbn } : { isbn10: meta.isbn },
-      relations: ['work'],
+      relations: { work: true },
     });
     if (edition?.work) {
       logger.debug('Availability sync: matched Work via ISBN edition', {
@@ -180,7 +180,7 @@ async function findOrCreateWork(
   if (meta.asin) {
     const edition = await editionRepo().findOne({
       where: { asin: meta.asin },
-      relations: ['work'],
+      relations: { work: true },
     });
     if (edition?.work) {
       logger.debug('Availability sync: matched Work via ASIN edition', {
@@ -425,7 +425,7 @@ async function completeMatchingRequests(work: Work, format: AvailabilityFormat):
       format,
       status: RequestStatus.APPROVED,
     },
-    relations: ['requestedBy'],
+    relations: { requestedBy: true },
   });
 
   if (requests.length === 0) return 0;
@@ -646,7 +646,7 @@ async function removeStaleAvailability(source: string, syncStartTime: Date): Pro
         lastVerifiedAt: IsNull(),
       },
     ],
-    relations: ['work'],
+    relations: { work: true },
   });
 
   if (stale.length === 0) return 0;
@@ -838,7 +838,7 @@ async function syncAudiobookshelf(options: AvailabilitySyncOptions): Promise<voi
   // Detect duplicates: items that matched a Work but whose sourceItemId is not
   // the "winning" one in work_availability
   const currentAvailabilityIds = new Set(
-    (await availabilityRepo().find({ where: { source }, select: ['sourceItemId'] })).map((a) => a.sourceItemId)
+    (await availabilityRepo().find({ where: { source }, select: { sourceItemId: true } })).map((a) => a.sourceItemId)
   );
   let duplicates = 0;
   for (const [itemId, ctx] of processedItemIds) {

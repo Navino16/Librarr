@@ -167,7 +167,7 @@ describe('routes/author', () => {
       expect(mockAuthorFindOne).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { id: 1 },
-          relations: ['works', 'works.work'],
+          relations: { works: { work: true } },
         })
       );
       // Should fetch external author using local author's hardcoverId
@@ -293,7 +293,7 @@ describe('routes/author', () => {
       expect(mockAuthorFindOne).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { hardcoverId: 'hc-ext-1' },
-          relations: ['works', 'works.work'],
+          relations: { works: { work: true } },
         })
       );
 

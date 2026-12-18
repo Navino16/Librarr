@@ -196,7 +196,7 @@ router.get(
 
     const issue = await issueRepository.findOne({
       where: { id },
-      relations: ['work', 'musicAlbum', 'createdBy', 'modifiedBy', 'comments', 'comments.user'],
+      relations: { work: true, musicAlbum: true, createdBy: true, modifiedBy: true, comments: { user: true } },
     });
 
     if (!issue) {
@@ -228,7 +228,7 @@ router.put(
 
     const issue = await issueRepository.findOne({
       where: { id },
-      relations: ['createdBy', 'work', 'musicAlbum'],
+      relations: { createdBy: true, work: true, musicAlbum: true },
     });
 
     if (!issue) {

@@ -276,7 +276,7 @@ describe('routes/webhook', () => {
           work: { id: 42 },
           status: expect.anything(),
         },
-        relations: ['work'],
+        relations: { work: true },
       });
       expect(res.status).toHaveBeenCalledWith(200);
       expect(res.json).toHaveBeenCalledWith({

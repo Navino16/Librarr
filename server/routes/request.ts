@@ -485,7 +485,7 @@ router.post(
     // Reload with relations for the response
     const result = await bookRequestRepo.findOne({
       where: { id: bookRequest.id },
-      relations: ['work', 'requestedBy'],
+      relations: { work: true, requestedBy: true },
     });
 
     return res.status(201).json(result);
@@ -506,7 +506,7 @@ router.get(
     const bookRequestRepo = dataSource.getRepository(BookRequest);
     const bookRequest = await bookRequestRepo.findOne({
       where: { id },
-      relations: ['work', 'requestedBy', 'modifiedBy'],
+      relations: { work: true, requestedBy: true, modifiedBy: true },
     });
 
     if (!bookRequest) {
@@ -514,7 +514,7 @@ router.get(
       const musicRequestRepo = dataSource.getRepository(MusicRequest);
       const musicRequest = await musicRequestRepo.findOne({
         where: { id },
-        relations: ['album', 'requestedBy', 'modifiedBy'],
+        relations: { album: true, requestedBy: true, modifiedBy: true },
       });
 
       if (!musicRequest) {
@@ -587,7 +587,7 @@ router.put(
     const bookRequestRepo = dataSource.getRepository(BookRequest);
     const bookRequest = await bookRequestRepo.findOne({
       where: { id },
-      relations: ['work', 'requestedBy'],
+      relations: { work: true, requestedBy: true },
     });
 
     if (!bookRequest) {
@@ -595,7 +595,7 @@ router.put(
       const musicRequestRepo = dataSource.getRepository(MusicRequest);
       const musicRequest = await musicRequestRepo.findOne({
         where: { id },
-        relations: ['album', 'requestedBy'],
+        relations: { album: true, requestedBy: true },
       });
 
       if (!musicRequest) {
@@ -709,7 +709,7 @@ router.put(
     // Reload with all relations
     const result = await bookRequestRepo.findOne({
       where: { id },
-      relations: ['work', 'requestedBy', 'modifiedBy'],
+      relations: { work: true, requestedBy: true, modifiedBy: true },
     });
 
     return res.json({ ...result, type: 'book' });
@@ -733,7 +733,7 @@ router.delete(
     const bookRequestRepo = dataSource.getRepository(BookRequest);
     const bookRequest = await bookRequestRepo.findOne({
       where: { id },
-      relations: ['work', 'requestedBy'],
+      relations: { work: true, requestedBy: true },
     });
 
     if (!bookRequest) {
@@ -741,7 +741,7 @@ router.delete(
       const musicRequestRepo = dataSource.getRepository(MusicRequest);
       const musicRequest = await musicRequestRepo.findOne({
         where: { id },
-        relations: ['album', 'requestedBy'],
+        relations: { album: true, requestedBy: true },
       });
 
       if (!musicRequest) {
