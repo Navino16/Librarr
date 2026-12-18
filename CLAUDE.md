@@ -125,6 +125,7 @@ Full-stack TypeScript app: **Express 5 backend** (port 5055) + **Next.js 16 / Re
 
 ## TypeScript Config
 
+- TypeScript 7 (native `tsc`, no JS compiler API): `baseUrl` is removed, `paths` resolve from the tsconfig's folder. `next build` type-checks through the `tsc` CLI (`experimental.useTypeScriptCli`, on by default)
 - ESM (`"type": "module"`). Server: `module: nodenext`, relative imports carry their `.js` extension (`./dir/index.js` for a directory)
 - Target: ES2020, strict mode, `experimentalDecorators` (TypeORM). No `emitDecoratorMetadata` anywhere: every TypeORM `@Column` declares its `type` (an untyped one throws `ColumnTypeUndefinedError`, caught by `tests/server/entityColumnTypes.test.ts`)
 - Migrations are imported explicitly in `server/datasource.ts` (no glob); `tests/server/datasource.test.ts` checks every file of `server/migration/` is registered
