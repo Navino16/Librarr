@@ -441,7 +441,7 @@ router.post(
     const userRepository = dataSource.getRepository(User);
     const user = await userRepository.findOne({
       where: { id },
-      select: ['id', 'password'],
+      select: { id: true, password: true },
     });
 
     if (!user) {

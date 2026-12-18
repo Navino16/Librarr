@@ -66,20 +66,22 @@ async function scanReadarrServer(serverSettings: {
   // Pre-load existing Works and Authors into Maps to avoid N+1 queries
   const existingWorks = await dataSource
     .getRepository(Work)
-    .find({ select: ['id', 'hardcoverId', 'title', 'metadataSource'] });
+    .find({ select: { id: true, hardcoverId: true, title: true, metadataSource: true } });
   const worksByHardcoverId = new Map<string, Work>();
   for (const w of existingWorks) {
     worksByHardcoverId.set(w.hardcoverId, w);
   }
 
-  const existingAuthors = await dataSource.getRepository(Author).find({ select: ['id', 'hardcoverId', 'name'] });
+  const existingAuthors = await dataSource
+    .getRepository(Author)
+    .find({ select: { id: true, hardcoverId: true, name: true } });
   const authorsByHardcoverId = new Map<string, Author>();
   for (const a of existingAuthors) {
     authorsByHardcoverId.set(a.hardcoverId, a);
   }
 
   const existingWorkAuthors = await dataSource.getRepository(WorkAuthor).find({
-    relations: ['work', 'author'],
+    relations: { work: true, author: true },
   });
   const workAuthorKeys = new Set<string>();
   for (const wa of existingWorkAuthors) {
@@ -307,16 +309,16 @@ async function scanLidarrServer(serverSettings: {
   // Pre-load existing albums into a Map
   const albumRepo = dataSource.getRepository(MusicAlbum);
   const existingAlbums = await albumRepo.find({
-    select: [
-      'id',
-      'musicBrainzId',
-      'title',
-      'artistName',
-      'artistForeignId',
-      'foreignAlbumId',
-      'serviceId',
-      'externalServiceId',
-    ],
+    select: {
+      id: true,
+      musicBrainzId: true,
+      title: true,
+      artistName: true,
+      artistForeignId: true,
+      foreignAlbumId: true,
+      serviceId: true,
+      externalServiceId: true,
+    },
   });
   const albumsByMusicBrainzId = new Map<string, MusicAlbum>();
   for (const a of existingAlbums) {

@@ -38,7 +38,7 @@ export async function checkUser(req: Request, _res: Response, next: NextFunction
       const userRepository = dataSource.getRepository(User);
       const user = await userRepository.findOne({
         where: { id: req.session.userId },
-        relations: ['settings'],
+        relations: { settings: true },
       });
       if (user) {
         req.user = user;

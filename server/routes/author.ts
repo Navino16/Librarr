@@ -34,7 +34,7 @@ router.get(
       const authorRepo = dataSource.getRepository(Author);
       const localAuthor = await authorRepo.findOne({
         where: { id: numId },
-        relations: ['works', 'works.work'],
+        relations: { works: { work: true } },
       });
 
       if (localAuthor) {
@@ -66,7 +66,7 @@ router.get(
     const authorRepo = dataSource.getRepository(Author);
     const localByHardcover = await authorRepo.findOne({
       where: { hardcoverId: idStr },
-      relations: ['works', 'works.work'],
+      relations: { works: { work: true } },
     });
 
     return res.json({

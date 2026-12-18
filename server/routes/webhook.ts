@@ -113,7 +113,7 @@ router.post(
         work: { id: work.id },
         status: In([RequestStatus.APPROVED]),
       },
-      relations: ['work'],
+      relations: { work: true },
     });
 
     if (activeRequests.length === 0) {

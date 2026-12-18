@@ -469,7 +469,7 @@ describe('availabilitySync', () => {
       expect(repos.Edition.findOne).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { isbn13: '9781234567890' },
-          relations: ['work'],
+          relations: { work: true },
         })
       );
     });
@@ -1520,7 +1520,7 @@ describe('availabilitySync', () => {
       expect(repos.Edition.findOne).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { isbn10: '0123456789' },
-          relations: ['work'],
+          relations: { work: true },
         })
       );
     });

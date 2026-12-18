@@ -24,7 +24,7 @@ router.get(
     const albumRepo = dataSource.getRepository(MusicAlbum);
     const localAlbum = await albumRepo.findOne({
       where: { musicBrainzId: id },
-      relations: ['requests'],
+      relations: { requests: true },
     });
 
     return res.json({ ...album, media: localAlbum || undefined });

@@ -136,7 +136,7 @@ export async function processApprovedBookRequest(request: BookRequest): Promise<
     if (!request.work) {
       const loaded = await requestRepo.findOne({
         where: { id: request.id },
-        relations: ['work'],
+        relations: { work: true },
       });
       if (!loaded) {
         logger.error('processApprovedBookRequest: request not found', {
