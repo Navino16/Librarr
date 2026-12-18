@@ -1,7 +1,7 @@
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcrypt';
 import { v4 as uuid } from 'uuid';
-import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import dataSource from '../datasource.js';
 import { User } from '../entity/User.js';
 import { isAuthenticated, invalidateUserCache } from '../middleware/auth.js';
