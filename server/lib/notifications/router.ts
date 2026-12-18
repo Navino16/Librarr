@@ -2,7 +2,7 @@ import dataSource from '../../datasource.js';
 import { User } from '../../entity/User.js';
 import { UserSettings } from '../../entity/UserSettings.js';
 import { Permission, getAllowedNotificationTypes } from '../permissions.js';
-import notificationManager, { NotificationPayload, NotificationType } from './index.js';
+import notificationManager, { type NotificationPayload, NotificationType } from './index.js';
 import logger from '../../logger.js';
 
 /**

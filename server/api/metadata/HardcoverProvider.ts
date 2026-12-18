@@ -1,8 +1,8 @@
 import BookInfoApi from '../bookinfo/index.js';
 import logger from '../../logger.js';
 import Settings from '../../lib/settings.js';
-import { MetadataProvider } from './MetadataProvider.js';
-import { WorkMetadata, EditionData, MetadataSource } from './types.js';
+import type { MetadataProvider } from './MetadataProvider.js';
+import type { WorkMetadata, EditionData, MetadataSource } from './types.js';
 import { classifyFormat } from './formatClassifier.js';
 
 // ---------------------------------------------------------------------------

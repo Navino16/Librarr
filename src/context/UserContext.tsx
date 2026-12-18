@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useMemo } from 'react';
+import type React from 'react';
+import { createContext, useContext, useMemo } from 'react';
 import useSWR from 'swr';
 import { fetcher } from '../hooks/useApi';
 

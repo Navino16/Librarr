@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import crypto from 'node:crypto';
 import { In } from 'typeorm';
 import dataSource from '../datasource.js';

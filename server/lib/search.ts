@@ -1,8 +1,8 @@
 import BookInfoApi from '../api/bookinfo/index.js';
 import MusicBrainzApi from '../api/musicbrainz/index.js';
-import { SearchResult, SearchResponse } from '../models/Search.js';
-import { BookResult } from '../models/Book.js';
-import { AlbumResult } from '../models/Music.js';
+import type { SearchResult, SearchResponse } from '../models/Search.js';
+import type { BookResult } from '../models/Book.js';
+import type { AlbumResult } from '../models/Music.js';
 import Settings from './settings.js';
 import logger from '../logger.js';
 import { enrichWithMedia, type EnrichedMedia } from './enrichMedia.js';

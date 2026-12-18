@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import dataSource from '../datasource.js';
 import { BookRequest } from '../entity/BookRequest.js';
 import { MusicRequest } from '../entity/MusicRequest.js';

@@ -1,4 +1,4 @@
-import ServarrApi, { ServarrProfile } from './base.js';
+import ServarrApi, { type ServarrProfile } from './base.js';
 import logger from '../../logger.js';
 import type { LidarrAlbum, LidarrArtist, LidarrAddOptions } from '../../types/servarr.js';
 

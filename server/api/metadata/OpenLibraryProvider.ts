@@ -1,7 +1,7 @@
 import ExternalApi from '../externalapi.js';
 import logger from '../../logger.js';
-import { MetadataProvider } from './MetadataProvider.js';
-import { WorkMetadata, EditionData, EditionFormat, MetadataSource } from './types.js';
+import type { MetadataProvider } from './MetadataProvider.js';
+import type { WorkMetadata, EditionData, EditionFormat, MetadataSource } from './types.js';
 import { classifyFormat } from './formatClassifier.js';
 
 // ---------------------------------------------------------------------------

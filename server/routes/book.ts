@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import { getBookInfo } from '../lib/search.js';
 import { isAuthenticated } from '../middleware/auth.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
@@ -9,7 +9,7 @@ import dataSource from '../datasource.js';
 import { Work } from '../entity/Work.js';
 import { Edition } from '../entity/Edition.js';
 import { BookRequest } from '../entity/BookRequest.js';
-import { User } from '../entity/User.js';
+import type { User } from '../entity/User.js';
 import { getMetadataResolver } from '../lib/metadataResolverInstance.js';
 import logger from '../logger.js';
 

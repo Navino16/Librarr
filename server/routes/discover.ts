@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import { isAuthenticated } from '../middleware/auth.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
 import { Permission, hasPermission } from '../lib/permissions.js';
@@ -8,7 +8,7 @@ import Settings from '../lib/settings.js';
 import dataSource from '../datasource.js';
 import { BookRequest } from '../entity/BookRequest.js';
 import { enrichBookResults } from './book.js';
-import { Work } from '../entity/Work.js';
+import type { Work } from '../entity/Work.js';
 
 const router = Router();
 

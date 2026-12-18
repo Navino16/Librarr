@@ -1,6 +1,6 @@
 import logger from '../../logger.js';
-import { MetadataProvider } from './MetadataProvider.js';
-import { WorkMetadata, EditionData, MetadataSource } from './types.js';
+import type { MetadataProvider } from './MetadataProvider.js';
+import type { WorkMetadata, EditionData, MetadataSource } from './types.js';
 import { HardcoverProvider } from './HardcoverProvider.js';
 import { OpenLibraryProvider } from './OpenLibraryProvider.js';
 import { GoogleBooksProvider } from './GoogleBooksProvider.js';

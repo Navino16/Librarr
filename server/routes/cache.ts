@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import { Permission } from '../lib/permissions.js';
 import { CacheRegistry } from '../lib/cache.js';
 import { isAuthenticated, requirePermission } from '../middleware/auth.js';

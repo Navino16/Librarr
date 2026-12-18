@@ -1,5 +1,5 @@
 import ExternalApi from '../externalapi.js';
-import { BookResult, AuthorResult, AuthorSummary, SeriesSummary } from '../../models/Book.js';
+import type { BookResult, AuthorResult, AuthorSummary, SeriesSummary } from '../../models/Book.js';
 import cacheManager from '../../lib/cache.js';
 import logger from '../../logger.js';
 

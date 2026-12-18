@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { CacheManager, CacheRegistry } from './cache.js';
 import logger from '../logger.js';
 

@@ -1,7 +1,7 @@
-import { Request, Response, NextFunction } from 'express';
+import type { Request, Response, NextFunction } from 'express';
 import dataSource from '../datasource.js';
 import { User } from '../entity/User.js';
-import { Permission, hasPermission } from '../lib/permissions.js';
+import { type Permission, hasPermission } from '../lib/permissions.js';
 import Settings from '../lib/settings.js';
 
 // In-memory user cache with short TTL to reduce DB queries

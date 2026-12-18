@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { NotificationAgent, NotificationPayload } from '../index.js';
+import type { NotificationAgent, NotificationPayload } from '../index.js';
 import Settings from '../../settings.js';
 import logger from '../../../logger.js';
 

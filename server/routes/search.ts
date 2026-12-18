@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import { musicBrainz } from '../lib/search.js';
 import { isAuthenticated } from '../middleware/auth.js';
 import { asyncHandler } from '../middleware/asyncHandler.js';
@@ -8,7 +8,7 @@ import Settings from '../lib/settings.js';
 import dataSource from '../datasource.js';
 import { Work } from '../entity/Work.js';
 import { BookRequest } from '../entity/BookRequest.js';
-import { AlbumResult } from '../models/Music.js';
+import type { AlbumResult } from '../models/Music.js';
 import { getMetadataResolver } from '../lib/metadataResolverInstance.js';
 import logger from '../logger.js';
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { apiPost } from '../../hooks/useApi';
 import { HostnameField, TestResultBanner, SavedServerCard } from './components';
 import { StepNavigation } from './StepNavigation';

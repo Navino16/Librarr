@@ -1,7 +1,7 @@
 import dataSource from '../datasource.js';
 import { BookRequest } from '../entity/BookRequest.js';
 import { MusicRequest } from '../entity/MusicRequest.js';
-import { User } from '../entity/User.js';
+import type { User } from '../entity/User.js';
 import { Permission, hasPermission } from './permissions.js';
 import Settings from './settings.js';
 import { MoreThanOrEqual } from 'typeorm';

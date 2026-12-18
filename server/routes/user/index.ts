@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import bcrypt from 'bcrypt';
 import { rateLimit } from 'express-rate-limit';
 import dataSource from '../../datasource.js';

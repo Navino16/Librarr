@@ -8,7 +8,7 @@ import {
   UpdateDateColumn,
   Index,
 } from 'typeorm';
-import { IssueType, IssueStatus } from '../constants/issue.js';
+import { type IssueType, IssueStatus } from '../constants/issue.js';
 import { Work } from './Work.js';
 import { MusicAlbum } from './MusicAlbum.js';
 import { User } from './User.js';

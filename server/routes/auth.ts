@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import bcrypt from 'bcrypt';
 import { v4 as uuid } from 'uuid';
 import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
