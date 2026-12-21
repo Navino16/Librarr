@@ -8,13 +8,13 @@ Media servers are the source of library availability in Librarr. Audiobookshelf 
 
 ### Configuration
 
-| Field        | Description                                                       |
-|--------------|-------------------------------------------------------------------|
-| **Hostname** | Audiobookshelf server hostname or IP                              |
-| **Port**     | Default: 13378                                                    |
-| **API Key**  | Found in Audiobookshelf: Settings > Users > your user > API Token |
-| **Use SSL**  | Enable if served over HTTPS                                       |
-| **Base URL** | URL prefix if behind a reverse proxy                              |
+| Field        | Description                                                                                                      |
+|--------------|------------------------------------------------------------------------------------------------------------------|
+| **Hostname** | Audiobookshelf server hostname or IP                                                                             |
+| **Port**     | Default: 13378                                                                                                   |
+| **API Key**  | Create one in Audiobookshelf: Settings > API Keys (legacy user API tokens are rejected since Audiobookshelf 3.0) |
+| **Use SSL**  | Enable if served over HTTPS                                                                                      |
+| **Base URL** | URL prefix if behind a reverse proxy                                                                             |
 
 ### Format Detection
 
