@@ -2,10 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // ---- Mocks (before any import of the module under test) ----
 
-vi.mock('node-schedule', () => ({
-  default: {
-    scheduleJob: vi.fn(),
-  },
+vi.mock('croner', () => ({
+  Cron: vi.fn(),
 }));
 
 vi.mock('@server/logger', () => ({
@@ -36,7 +34,7 @@ vi.mock('@server/lib/cache', () => ({
   CacheRegistry: { get: vi.fn() },
 }));
 
-import schedule from 'node-schedule';
+import { Cron } from 'croner';
 import logger from '@server/logger';
 
 /**
@@ -49,6 +47,16 @@ async function freshImport() {
   return mod;
 }
 
+type JobCallback = () => Promise<void>;
+
+/** Make `new Cron(pattern, callback)` return the given job, optionally capturing the callback. */
+function mockCron(job: { stop: () => void; nextRun: () => Date | null }, onCreate?: (callback: JobCallback) => void) {
+  vi.mocked(Cron).mockImplementation(function (_pattern: unknown, callback: unknown) {
+    onCreate?.(callback as JobCallback);
+    return job;
+  } as any);
+}
+
 describe('schedule', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -58,19 +66,19 @@ describe('schedule', () => {
   // initScheduler
   // ------------------------------------------------------------------
   describe('initScheduler', () => {
-    it('calls scheduleJob 7 times', async () => {
-      const mockJob = { cancel: vi.fn(), nextInvocation: vi.fn() };
-      vi.mocked(schedule.scheduleJob).mockReturnValue(mockJob as any);
+    it('creates 7 cron jobs', async () => {
+      const mockJob = { stop: vi.fn(), nextRun: vi.fn() };
+      mockCron(mockJob);
 
       const { initScheduler } = await freshImport();
       initScheduler();
 
-      expect(schedule.scheduleJob).toHaveBeenCalledTimes(7);
+      expect(Cron).toHaveBeenCalledTimes(7);
     });
 
     it('logs info for each scheduled job', async () => {
-      const mockJob = { cancel: vi.fn(), nextInvocation: vi.fn() };
-      vi.mocked(schedule.scheduleJob).mockReturnValue(mockJob as any);
+      const mockJob = { stop: vi.fn(), nextRun: vi.fn() };
+      mockCron(mockJob);
 
       const { initScheduler } = await freshImport();
       initScheduler();
@@ -82,17 +90,39 @@ describe('schedule', () => {
       expect(scheduledLogs.length).toBe(7);
     });
 
-    it('does not store job when scheduleJob returns null', async () => {
-      vi.mocked(schedule.scheduleJob).mockReturnValue(null as any);
+    it('runs every job at its scheduled time with the real croner', async () => {
+      const { Cron: RealCron } = await vi.importActual<typeof import('croner')>('croner');
+      vi.mocked(Cron).mockImplementation(function (pattern: any, callback: any) {
+        return new RealCron(pattern, callback);
+      } as any);
+      const { downloadSync } = await import('@server/job/downloadSync');
+      const { availabilitySync } = await import('@server/job/availabilitySync');
 
-      const { initScheduler, getJobs } = await freshImport();
-      initScheduler();
+      vi.useFakeTimers({ now: new Date(2025, 0, 15, 12, 0, 30) });
+      const { initScheduler, getJobs, shutdownScheduler } = await freshImport();
+      try {
+        initScheduler();
 
-      // Jobs are registered but have no nextRun
-      const jobs = getJobs();
-      expect(jobs.length).toBe(7);
-      for (const j of jobs) {
-        expect(j.nextRun).toBeUndefined();
+        expect(Object.fromEntries(getJobs().map((j) => [j.id, j.nextRun]))).toEqual({
+          'download-sync': new Date(2025, 0, 15, 12, 1),
+          'availability-sync': new Date(2025, 0, 15, 12, 15),
+          'readarr-scan': new Date(2025, 0, 16, 3, 0),
+          'lidarr-scan': new Date(2025, 0, 16, 3, 30),
+          'media-server-sync': new Date(2025, 0, 16, 4, 0),
+          'download-sync-reset': new Date(2025, 0, 16, 1, 0),
+          'image-cache-cleanup': new Date(2025, 0, 16, 6, 0),
+        });
+
+        await vi.advanceTimersByTimeAsync(15 * 60 * 1000);
+        expect(downloadSync).toHaveBeenCalledTimes(15);
+        expect(availabilitySync).toHaveBeenCalledTimes(1);
+
+        shutdownScheduler();
+        await vi.advanceTimersByTimeAsync(15 * 60 * 1000);
+        expect(downloadSync).toHaveBeenCalledTimes(15);
+      } finally {
+        shutdownScheduler();
+        vi.useRealTimers();
       }
     });
   });
@@ -103,10 +133,10 @@ describe('schedule', () => {
   describe('getJobs', () => {
     it('returns 7 jobs after initScheduler with running=false', async () => {
       const mockJob = {
-        cancel: vi.fn(),
-        nextInvocation: vi.fn().mockReturnValue(new Date('2025-01-01')),
+        stop: vi.fn(),
+        nextRun: vi.fn().mockReturnValue(new Date('2025-01-01')),
       };
-      vi.mocked(schedule.scheduleJob).mockReturnValue(mockJob as any);
+      mockCron(mockJob);
 
       const { initScheduler, getJobs } = await freshImport();
       initScheduler();
@@ -124,12 +154,8 @@ describe('schedule', () => {
     it('returns running=true when a job callback is executing', async () => {
       let capturedCallback: (() => Promise<void>) | null = null;
 
-      vi.mocked(schedule.scheduleJob).mockImplementation((_cronExpr, cb) => {
-        // Capture the first callback (download-sync)
-        if (!capturedCallback) {
-          capturedCallback = cb as () => Promise<void>;
-        }
-        return { cancel: vi.fn(), nextInvocation: vi.fn() } as any;
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() }, (cb) => {
+        capturedCallback ??= cb;
       });
 
       // Make the job function hang so it stays "running"
@@ -166,8 +192,8 @@ describe('schedule', () => {
   // ------------------------------------------------------------------
   describe('runJob', () => {
     it('returns false for unknown jobId', async () => {
-      const mockJob = { cancel: vi.fn(), nextInvocation: vi.fn() };
-      vi.mocked(schedule.scheduleJob).mockReturnValue(mockJob as any);
+      const mockJob = { stop: vi.fn(), nextRun: vi.fn() };
+      mockCron(mockJob);
 
       const { initScheduler, runJob } = await freshImport();
       initScheduler();
@@ -176,10 +202,7 @@ describe('schedule', () => {
     });
 
     it('returns false if job is already running', async () => {
-      vi.mocked(schedule.scheduleJob).mockReturnValue({
-        cancel: vi.fn(),
-        nextInvocation: vi.fn(),
-      } as any);
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() });
 
       const { downloadSync } = await import('@server/job/downloadSync');
       let resolveDownload!: () => void;
@@ -211,10 +234,7 @@ describe('schedule', () => {
     });
 
     it('returns true and executes fn, logs completed', async () => {
-      vi.mocked(schedule.scheduleJob).mockReturnValue({
-        cancel: vi.fn(),
-        nextInvocation: vi.fn(),
-      } as any);
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() });
 
       const { downloadSync } = await import('@server/job/downloadSync');
       vi.mocked(downloadSync).mockResolvedValue(undefined);
@@ -237,10 +257,7 @@ describe('schedule', () => {
     });
 
     it('runs availability-sync job successfully', async () => {
-      vi.mocked(schedule.scheduleJob).mockReturnValue({
-        cancel: vi.fn(),
-        nextInvocation: vi.fn(),
-      } as any);
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() });
 
       const { availabilitySync } = await import('@server/job/availabilitySync');
       vi.mocked(availabilitySync).mockResolvedValue(undefined);
@@ -262,10 +279,7 @@ describe('schedule', () => {
     });
 
     it('runs readarr-scan job successfully', async () => {
-      vi.mocked(schedule.scheduleJob).mockReturnValue({
-        cancel: vi.fn(),
-        nextInvocation: vi.fn(),
-      } as any);
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() });
 
       const { arrLibraryScan } = await import('@server/job/arrLibraryScan');
       vi.mocked(arrLibraryScan).mockResolvedValue(undefined);
@@ -287,10 +301,7 @@ describe('schedule', () => {
     });
 
     it('runs lidarr-scan job successfully', async () => {
-      vi.mocked(schedule.scheduleJob).mockReturnValue({
-        cancel: vi.fn(),
-        nextInvocation: vi.fn(),
-      } as any);
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() });
 
       const { arrLibraryScan } = await import('@server/job/arrLibraryScan');
       vi.mocked(arrLibraryScan).mockResolvedValue(undefined);
@@ -312,10 +323,7 @@ describe('schedule', () => {
     });
 
     it('runs media-server-sync job successfully', async () => {
-      vi.mocked(schedule.scheduleJob).mockReturnValue({
-        cancel: vi.fn(),
-        nextInvocation: vi.fn(),
-      } as any);
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() });
 
       const { mediaServerSync } = await import('@server/job/mediaServerSync');
       vi.mocked(mediaServerSync).mockResolvedValue(undefined);
@@ -337,10 +345,7 @@ describe('schedule', () => {
     });
 
     it('runs download-sync-reset job successfully', async () => {
-      vi.mocked(schedule.scheduleJob).mockReturnValue({
-        cancel: vi.fn(),
-        nextInvocation: vi.fn(),
-      } as any);
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() });
 
       const { downloadSyncReset } = await import('@server/job/downloadSyncReset');
       vi.mocked(downloadSyncReset).mockResolvedValue(undefined);
@@ -362,10 +367,7 @@ describe('schedule', () => {
     });
 
     it('logs failed when fn rejects', async () => {
-      vi.mocked(schedule.scheduleJob).mockReturnValue({
-        cancel: vi.fn(),
-        nextInvocation: vi.fn(),
-      } as any);
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() });
 
       const { downloadSync } = await import('@server/job/downloadSync');
       vi.mocked(downloadSync).mockRejectedValue(new Error('boom'));
@@ -391,16 +393,16 @@ describe('schedule', () => {
   // shutdownScheduler
   // ------------------------------------------------------------------
   describe('shutdownScheduler', () => {
-    it('calls cancel on each scheduled job and logs', async () => {
-      const mockJob = { cancel: vi.fn(), nextInvocation: vi.fn() };
-      vi.mocked(schedule.scheduleJob).mockReturnValue(mockJob as any);
+    it('calls stop on each scheduled job and logs', async () => {
+      const mockJob = { stop: vi.fn(), nextRun: vi.fn() };
+      mockCron(mockJob);
 
       const { initScheduler, shutdownScheduler } = await freshImport();
       initScheduler();
       shutdownScheduler();
 
-      // cancel called 7 times (once per job)
-      expect(mockJob.cancel).toHaveBeenCalledTimes(7);
+      // stop called 7 times (once per job)
+      expect(mockJob.stop).toHaveBeenCalledTimes(7);
 
       const cancelledLogs = vi
         .mocked(logger.info)
@@ -416,11 +418,8 @@ describe('schedule', () => {
     it('skips if job already running', async () => {
       let capturedCallback: (() => Promise<void>) | null = null;
 
-      vi.mocked(schedule.scheduleJob).mockImplementation((_cronExpr, cb) => {
-        if (!capturedCallback) {
-          capturedCallback = cb as () => Promise<void>;
-        }
-        return { cancel: vi.fn(), nextInvocation: vi.fn() } as any;
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() }, (cb) => {
+        capturedCallback ??= cb;
       });
 
       const { downloadSync } = await import('@server/job/downloadSync');
@@ -452,11 +451,8 @@ describe('schedule', () => {
     it('logs started and completed on success', async () => {
       let capturedCallback: (() => Promise<void>) | null = null;
 
-      vi.mocked(schedule.scheduleJob).mockImplementation((_cronExpr, cb) => {
-        if (!capturedCallback) {
-          capturedCallback = cb as () => Promise<void>;
-        }
-        return { cancel: vi.fn(), nextInvocation: vi.fn() } as any;
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() }, (cb) => {
+        capturedCallback ??= cb;
       });
 
       const { downloadSync } = await import('@server/job/downloadSync');
@@ -478,11 +474,8 @@ describe('schedule', () => {
     it('catches error and logs failed', async () => {
       let capturedCallback: (() => Promise<void>) | null = null;
 
-      vi.mocked(schedule.scheduleJob).mockImplementation((_cronExpr, cb) => {
-        if (!capturedCallback) {
-          capturedCallback = cb as () => Promise<void>;
-        }
-        return { cancel: vi.fn(), nextInvocation: vi.fn() } as any;
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() }, (cb) => {
+        capturedCallback ??= cb;
       });
 
       const { downloadSync } = await import('@server/job/downloadSync');
@@ -501,9 +494,8 @@ describe('schedule', () => {
     it('image-cache-cleanup callback does nothing when cache not found', async () => {
       const callbacks: Array<() => Promise<void>> = [];
 
-      vi.mocked(schedule.scheduleJob).mockImplementation((_cronExpr, cb) => {
-        callbacks.push(cb as () => Promise<void>);
-        return { cancel: vi.fn(), nextInvocation: vi.fn() } as any;
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() }, (cb) => {
+        callbacks.push(cb);
       });
 
       const { CacheRegistry } = await import('@server/lib/cache');
@@ -525,9 +517,8 @@ describe('schedule', () => {
     it('image-cache-cleanup callback flushes cache when present', async () => {
       const callbacks: Array<() => Promise<void>> = [];
 
-      vi.mocked(schedule.scheduleJob).mockImplementation((_cronExpr, cb) => {
-        callbacks.push(cb as () => Promise<void>);
-        return { cancel: vi.fn(), nextInvocation: vi.fn() } as any;
+      mockCron({ stop: vi.fn(), nextRun: vi.fn() }, (cb) => {
+        callbacks.push(cb);
       });
 
       const { CacheRegistry } = await import('@server/lib/cache');

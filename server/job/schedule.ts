@@ -1,4 +1,4 @@
-import schedule from 'node-schedule';
+import { Cron } from 'croner';
 import logger from '../logger.js';
 import { downloadSync } from './downloadSync.js';
 import { availabilitySync } from './availabilitySync.js';
@@ -14,7 +14,7 @@ interface JobDefinition {
   fn: () => Promise<void>;
 }
 
-const jobs: Map<string, schedule.Job> = new Map();
+const jobs: Map<string, Cron> = new Map();
 const jobDefinitions: JobDefinition[] = [];
 const runningJobs = new Set<string>();
 
@@ -81,7 +81,7 @@ export function initScheduler() {
 
   // Schedule all jobs
   for (const def of jobDefinitions) {
-    const job = schedule.scheduleJob(def.schedule, async () => {
+    const job = new Cron(def.schedule, async () => {
       if (runningJobs.has(def.id)) {
         logger.debug(`Job ${def.id} skipped: already running`);
         return;
@@ -100,10 +100,8 @@ export function initScheduler() {
         runningJobs.delete(def.id);
       }
     });
-    if (job) {
-      jobs.set(def.id, job);
-      logger.info(`Scheduled job: ${def.name} (${def.schedule})`);
-    }
+    jobs.set(def.id, job);
+    logger.info(`Scheduled job: ${def.name} (${def.schedule})`);
   }
 }
 
@@ -114,21 +112,18 @@ export function getJobs(): Array<{
   nextRun?: Date;
   running: boolean;
 }> {
-  return jobDefinitions.map((def) => {
-    const job = jobs.get(def.id);
-    return {
-      id: def.id,
-      name: def.name,
-      schedule: def.schedule,
-      nextRun: job?.nextInvocation() ? new Date(job.nextInvocation()!.getTime()) : undefined,
-      running: runningJobs.has(def.id),
-    };
-  });
+  return jobDefinitions.map((def) => ({
+    id: def.id,
+    name: def.name,
+    schedule: def.schedule,
+    nextRun: jobs.get(def.id)?.nextRun() ?? undefined,
+    running: runningJobs.has(def.id),
+  }));
 }
 
 export function shutdownScheduler(): void {
   for (const [id, job] of jobs) {
-    job.cancel();
+    job.stop();
     logger.info(`Cancelled job: ${id}`);
   }
   jobs.clear();
