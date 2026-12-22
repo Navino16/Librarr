@@ -21,7 +21,13 @@ vi.mock('@server/lib/settings', () => ({
   },
 }));
 
-import { isAuthenticated, requirePermission, authOrSetup, checkUser, invalidateUserCache } from '@server/middleware/auth';
+import {
+  isAuthenticated,
+  requirePermission,
+  authOrSetup,
+  checkUser,
+  invalidateUserCache,
+} from '@server/middleware/auth';
 import Settings from '@server/lib/settings';
 import dataSource from '@server/datasource';
 
@@ -91,7 +97,7 @@ describe('checkUser', () => {
 
     expect(findOne).toHaveBeenCalledWith({
       where: { id: 1 },
-      relations: ['settings'],
+      relations: { settings: true },
     });
     expect(req.user).toBe(fakeUser);
     expect(next).toHaveBeenCalled();

@@ -9,25 +9,25 @@
 // ---------------------------------------------------------------------------
 
 import { IsNull, LessThan, Not, In } from 'typeorm';
-import { buildServerUrl } from '../lib/serverUrl';
-import dataSource from '../datasource';
-import logger from '../logger';
-import Settings from '../lib/settings';
-import AudiobookshelfApi from '../api/audiobookshelf';
-import type { AudiobookshelfLibraryItem } from '@server/types/mediaserver';
-import { getMetadataResolver } from '../lib/metadataResolverInstance';
-import type { MetadataResolver } from '../api/metadata';
-import type { WorkMetadata } from '../api/metadata/types';
-import { Work } from '../entity/Work';
-import { Edition } from '../entity/Edition';
-import { WorkAvailability } from '../entity/WorkAvailability';
-import { BookRequest } from '../entity/BookRequest';
-import { Author } from '../entity/Author';
-import { WorkAuthor } from '../entity/WorkAuthor';
-import { WorkStatus, RequestStatus } from '../constants/work';
-import { UnmatchedMediaItem } from '../entity/UnmatchedMediaItem';
-import { notifyEvent } from '../lib/notifications/router';
-import { NotificationType } from '../lib/notifications';
+import { buildServerUrl } from '../lib/serverUrl.js';
+import dataSource from '../datasource.js';
+import logger from '../logger.js';
+import Settings from '../lib/settings.js';
+import AudiobookshelfApi from '../api/audiobookshelf.js';
+import type { AudiobookshelfLibraryItem } from '../types/mediaserver.js';
+import { getMetadataResolver } from '../lib/metadataResolverInstance.js';
+import type { MetadataResolver } from '../api/metadata/index.js';
+import type { WorkMetadata } from '../api/metadata/types.js';
+import { Work } from '../entity/Work.js';
+import { Edition } from '../entity/Edition.js';
+import { WorkAvailability } from '../entity/WorkAvailability.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { Author } from '../entity/Author.js';
+import { WorkAuthor } from '../entity/WorkAuthor.js';
+import { WorkStatus, RequestStatus } from '../constants/work.js';
+import { UnmatchedMediaItem } from '../entity/UnmatchedMediaItem.js';
+import { notifyEvent } from '../lib/notifications/router.js';
+import { NotificationType } from '../lib/notifications/index.js';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -59,8 +59,7 @@ interface AvailabilitySyncOptions {
 // ---------------------------------------------------------------------------
 
 function detectFormat(item: AudiobookshelfLibraryItem): DetectedFormat {
-  const hasAudio =
-    (item.media?.numAudioFiles ?? 0) > 0 || (item.media?.duration ?? 0) > 0;
+  const hasAudio = (item.media?.numAudioFiles ?? 0) > 0 || (item.media?.duration ?? 0) > 0;
   const hasEbook = !!item.media?.ebookFile;
 
   if (hasAudio && hasEbook) return 'both';
@@ -80,23 +79,15 @@ function expandFormats(format: DetectedFormat): AvailabilityFormat[] {
 // Metadata extraction from Audiobookshelf item
 // ---------------------------------------------------------------------------
 
-function extractMetadata(
-  item: AudiobookshelfLibraryItem,
-  api: AudiobookshelfApi
-): ItemMetadata | null {
+function extractMetadata(item: AudiobookshelfLibraryItem, api: AudiobookshelfApi): ItemMetadata | null {
   const meta = item.media?.metadata;
   if (!meta?.title) return null;
 
-  const title = meta.subtitle
-    ? `${meta.title}: ${meta.subtitle}`
-    : meta.title;
+  const title = meta.subtitle ? `${meta.title}: ${meta.subtitle}` : meta.title;
 
   // Normalize ISBN: strip hyphens and spaces
   const rawIsbn = meta.isbn?.replace(/[-\s]/g, '');
-  const isbn =
-    rawIsbn && (rawIsbn.length === 10 || rawIsbn.length === 13)
-      ? rawIsbn
-      : undefined;
+  const isbn = rawIsbn && (rawIsbn.length === 10 || rawIsbn.length === 13) ? rawIsbn : undefined;
 
   const asin = meta.asin?.trim() || undefined;
 
@@ -137,9 +128,10 @@ const unmatchedRepo = () => dataSource.getRepository(UnmatchedMediaItem);
  */
 function normalizeTitle(title: string): string {
   return title
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // strip accents
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // strip accents
     .toLowerCase()
-    .replace(/[\s\-–—:,.'"""''()[\]{}!?]/g, ' ')     // punctuation → space
+    .replace(/[\s\-–—:,.'"""''()[\]{}!?]/g, ' ') // punctuation → space
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -172,10 +164,8 @@ async function findOrCreateWork(
   // 1. ISBN exact match via Edition table
   if (meta.isbn) {
     const edition = await editionRepo().findOne({
-      where: meta.isbn.length === 13
-        ? { isbn13: meta.isbn }
-        : { isbn10: meta.isbn },
-      relations: ['work'],
+      where: meta.isbn.length === 13 ? { isbn13: meta.isbn } : { isbn10: meta.isbn },
+      relations: { work: true },
     });
     if (edition?.work) {
       logger.debug('Availability sync: matched Work via ISBN edition', {
@@ -190,7 +180,7 @@ async function findOrCreateWork(
   if (meta.asin) {
     const edition = await editionRepo().findOne({
       where: { asin: meta.asin },
-      relations: ['work'],
+      relations: { work: true },
     });
     if (edition?.work) {
       logger.debug('Availability sync: matched Work via ASIN edition', {
@@ -224,9 +214,7 @@ async function findOrCreateWork(
   // 3b. Fallback: search by title+author — requires title validation
   if (!hardcoverResult) {
     const authorStr = meta.authors.length > 0 ? meta.authors[0] : '';
-    const searchQuery = authorStr
-      ? `${meta.title} ${authorStr}`
-      : meta.title;
+    const searchQuery = authorStr ? `${meta.title} ${authorStr}` : meta.title;
 
     try {
       const results = await resolver.search(searchQuery);
@@ -283,10 +271,7 @@ async function findOrCreateWork(
  * Create a Work entity from Hardcover metadata, enriched with ABS metadata
  * where Hardcover fields are missing.
  */
-async function createWorkFromMetadata(
-  hcMeta: WorkMetadata,
-  absMeta: ItemMetadata
-): Promise<Work> {
+async function createWorkFromMetadata(hcMeta: WorkMetadata, absMeta: ItemMetadata): Promise<Work> {
   const work = workRepo().create({
     hardcoverId: hcMeta.hardcoverId!,
     title: hcMeta.title || absMeta.title,
@@ -329,16 +314,10 @@ async function createWorkFromMetadata(
   return savedWork;
 }
 
-
 /**
  * Find or create an Author entity and link it to a Work via WorkAuthor.
  */
-async function linkAuthor(
-  work: Work,
-  name: string,
-  hardcoverId?: string,
-  role?: string
-): Promise<void> {
+async function linkAuthor(work: Work, name: string, hardcoverId?: string, role?: string): Promise<void> {
   let author: Author | null = null;
 
   if (hardcoverId) {
@@ -439,17 +418,14 @@ async function upsertAvailability(
 /**
  * Find approved BookRequests for this work+format and mark them COMPLETED.
  */
-async function completeMatchingRequests(
-  work: Work,
-  format: AvailabilityFormat
-): Promise<number> {
+async function completeMatchingRequests(work: Work, format: AvailabilityFormat): Promise<number> {
   const requests = await bookRequestRepo().find({
     where: {
       work: { id: work.id },
       format,
       status: RequestStatus.APPROVED,
     },
-    relations: ['requestedBy'],
+    relations: { requestedBy: true },
   });
 
   if (requests.length === 0) return 0;
@@ -521,19 +497,12 @@ async function updateWorkAvailabilityFlags(work: Work): Promise<void> {
       newStatus = WorkStatus.PARTIALLY_AVAILABLE;
     }
   } else if (allAvailability.length === 0) {
-    if (
-      work.status === WorkStatus.AVAILABLE ||
-      work.status === WorkStatus.PARTIALLY_AVAILABLE
-    ) {
+    if (work.status === WorkStatus.AVAILABLE || work.status === WorkStatus.PARTIALLY_AVAILABLE) {
       newStatus = WorkStatus.UNKNOWN;
     }
   }
 
-  if (
-    work.ebookAvailable !== hasEbook ||
-    work.audiobookAvailable !== hasAudiobook ||
-    work.status !== newStatus
-  ) {
+  if (work.ebookAvailable !== hasEbook || work.audiobookAvailable !== hasAudiobook || work.status !== newStatus) {
     work.ebookAvailable = hasEbook;
     work.audiobookAvailable = hasAudiobook;
     work.status = newStatus;
@@ -578,10 +547,7 @@ async function cleanupEditionsAfterMatch(
 // Work enrichment from ABS metadata
 // ---------------------------------------------------------------------------
 
-async function enrichWorkFromAbs(
-  work: Work,
-  meta: ItemMetadata
-): Promise<void> {
+async function enrichWorkFromAbs(work: Work, meta: ItemMetadata): Promise<void> {
   let changed = false;
 
   if (!work.description && meta.description) {
@@ -656,10 +622,7 @@ async function removeFromUnmatched(sourceItemId: string): Promise<void> {
   await unmatchedRepo().delete({ sourceItemId });
 }
 
-async function removeStaleUnmatchedItems(
-  source: string,
-  syncStartTime: Date
-): Promise<number> {
+async function removeStaleUnmatchedItems(source: string, syncStartTime: Date): Promise<number> {
   const result = await unmatchedRepo().delete({
     source,
     lastAttemptedAt: LessThan(syncStartTime),
@@ -671,10 +634,7 @@ async function removeStaleUnmatchedItems(
 // Stale availability cleanup
 // ---------------------------------------------------------------------------
 
-async function removeStaleAvailability(
-  source: string,
-  syncStartTime: Date
-): Promise<number> {
+async function removeStaleAvailability(source: string, syncStartTime: Date): Promise<number> {
   const stale = await availabilityRepo().find({
     where: [
       {
@@ -686,14 +646,12 @@ async function removeStaleAvailability(
         lastVerifiedAt: IsNull(),
       },
     ],
-    relations: ['work'],
+    relations: { work: true },
   });
 
   if (stale.length === 0) return 0;
 
-  const affectedWorkIds = new Set(
-    stale.filter((a) => a.work).map((a) => a.work.id)
-  );
+  const affectedWorkIds = new Set(stale.filter((a) => a.work).map((a) => a.work.id));
 
   await availabilityRepo().remove(stale);
 
@@ -752,14 +710,17 @@ async function syncAudiobookshelf(options: AvailabilitySyncOptions): Promise<voi
   let errors = 0;
 
   // P19: Track only item IDs + minimal context instead of full objects
-  const processedItemIds = new Map<string, {
-    detectedFormat: DetectedFormat;
-    libraryName: string;
-    title: string;
-    authors: string;
-    isbn?: string;
-    asin?: string;
-  }>();
+  const processedItemIds = new Map<
+    string,
+    {
+      detectedFormat: DetectedFormat;
+      libraryName: string;
+      title: string;
+      authors: string;
+      isbn?: string;
+      asin?: string;
+    }
+  >();
 
   for (const library of libraries) {
     if (library.mediaType !== 'book') {
@@ -821,13 +782,7 @@ async function syncAudiobookshelf(options: AvailabilitySyncOptions): Promise<voi
 
         // Upsert availability for each format
         for (const format of formats) {
-          const { isNew } = await upsertAvailability(
-            work,
-            format,
-            source,
-            item.id,
-            api.getItemUrl(item.id)
-          );
+          const { isNew } = await upsertAvailability(work, format, source, item.id, api.getItemUrl(item.id));
 
           if (isNew) {
             newAvailability++;
@@ -842,7 +797,7 @@ async function syncAudiobookshelf(options: AvailabilitySyncOptions): Promise<voi
 
         // Clean up editions if we matched by ISBN or ASIN
         if (meta.isbn) {
-          const identifierType = meta.isbn.length === 13 ? 'isbn13' as const : 'isbn10' as const;
+          const identifierType = meta.isbn.length === 13 ? ('isbn13' as const) : ('isbn10' as const);
           for (const format of formats) {
             await cleanupEditionsAfterMatch(work, format, {
               type: identifierType,
@@ -883,8 +838,7 @@ async function syncAudiobookshelf(options: AvailabilitySyncOptions): Promise<voi
   // Detect duplicates: items that matched a Work but whose sourceItemId is not
   // the "winning" one in work_availability
   const currentAvailabilityIds = new Set(
-    (await availabilityRepo().find({ where: { source }, select: ['sourceItemId'] }))
-      .map((a) => a.sourceItemId)
+    (await availabilityRepo().find({ where: { source }, select: { sourceItemId: true } })).map((a) => a.sourceItemId)
   );
   let duplicates = 0;
   for (const [itemId, ctx] of processedItemIds) {

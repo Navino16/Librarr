@@ -330,9 +330,7 @@ describe('HardcoverProvider — getEditions()', () => {
   });
 
   it('builds primary edition with isbn13 (13 chars)', async () => {
-    mockApi.getWork.mockResolvedValue(
-      makeBookResult({ isbn: '9780000000001', asin: undefined })
-    );
+    mockApi.getWork.mockResolvedValue(makeBookResult({ isbn: '9780000000001', asin: undefined }));
 
     const provider = createProvider();
     const result = await provider.getEditions({ hardcoverId: 'hc-123' });
@@ -343,9 +341,7 @@ describe('HardcoverProvider — getEditions()', () => {
   });
 
   it('builds primary edition with isbn10 (10 chars)', async () => {
-    mockApi.getWork.mockResolvedValue(
-      makeBookResult({ isbn: '0000000001', asin: undefined })
-    );
+    mockApi.getWork.mockResolvedValue(makeBookResult({ isbn: '0000000001', asin: undefined }));
 
     const provider = createProvider();
     const result = await provider.getEditions({ hardcoverId: 'hc-123' });
@@ -356,9 +352,7 @@ describe('HardcoverProvider — getEditions()', () => {
   });
 
   it('includes asin in primary edition', async () => {
-    mockApi.getWork.mockResolvedValue(
-      makeBookResult({ isbn: '9780000000001', asin: 'B00TEST123' })
-    );
+    mockApi.getWork.mockResolvedValue(makeBookResult({ isbn: '9780000000001', asin: 'B00TEST123' }));
 
     const provider = createProvider();
     const result = await provider.getEditions({ hardcoverId: 'hc-123' });
@@ -413,11 +407,7 @@ describe('HardcoverProvider — getEditions()', () => {
       makeBookResult({
         isbn: '9780000000001',
         asin: undefined,
-        allEditionIdentifiers: [
-          'isbn:9781111111111',
-          'isbn:1111111111',
-          'asin:B00OTHER123',
-        ],
+        allEditionIdentifiers: ['isbn:9781111111111', 'isbn:1111111111', 'asin:B00OTHER123'],
       })
     );
 
@@ -438,7 +428,7 @@ describe('HardcoverProvider — getEditions()', () => {
         asin: 'B00TEST123',
         allEditionIdentifiers: [
           'isbn:9780000000001', // same as primary isbn → skip
-          'asin:B00TEST123',   // same as primary asin → skip
+          'asin:B00TEST123', // same as primary asin → skip
           'isbn:9781111111111', // different → keep
         ],
       })
@@ -457,8 +447,8 @@ describe('HardcoverProvider — getEditions()', () => {
       makeBookResult({
         isbn: '9780000000001',
         allEditionIdentifiers: [
-          'isbn',         // no colon
-          'isbn:',        // empty value
+          'isbn', // no colon
+          'isbn:', // empty value
           'asin:B00GOOD1', // valid
         ],
       })

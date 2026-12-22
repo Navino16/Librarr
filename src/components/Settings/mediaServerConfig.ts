@@ -38,19 +38,34 @@ export const typeConfig: Record<ServerType, { color: string; badgeBg: string }> 
   },
 };
 
-export function getUseSsl(serverType: ServerType, jellyfinForm: typeof defaultJellyfinForm, plexForm: typeof defaultPlexForm, absForm: typeof defaultAudiobookshelfForm) {
+export function getUseSsl(
+  serverType: ServerType,
+  jellyfinForm: typeof defaultJellyfinForm,
+  plexForm: typeof defaultPlexForm,
+  absForm: typeof defaultAudiobookshelfForm
+) {
   if (serverType === 'jellyfin') return jellyfinForm.useSsl;
   if (serverType === 'plex') return plexForm.useSsl;
   return absForm.useSsl;
 }
 
-export function getHostname(serverType: ServerType, jellyfinForm: typeof defaultJellyfinForm, plexForm: typeof defaultPlexForm, absForm: typeof defaultAudiobookshelfForm) {
+export function getHostname(
+  serverType: ServerType,
+  jellyfinForm: typeof defaultJellyfinForm,
+  plexForm: typeof defaultPlexForm,
+  absForm: typeof defaultAudiobookshelfForm
+) {
   if (serverType === 'jellyfin') return jellyfinForm.hostname;
   if (serverType === 'plex') return plexForm.hostname;
   return absForm.hostname;
 }
 
-export function getPort(serverType: ServerType, jellyfinForm: typeof defaultJellyfinForm, plexForm: typeof defaultPlexForm, absForm: typeof defaultAudiobookshelfForm) {
+export function getPort(
+  serverType: ServerType,
+  jellyfinForm: typeof defaultJellyfinForm,
+  plexForm: typeof defaultPlexForm,
+  absForm: typeof defaultAudiobookshelfForm
+) {
   if (serverType === 'jellyfin') return jellyfinForm.port;
   if (serverType === 'plex') return plexForm.port;
   return absForm.port;

@@ -1,4 +1,3 @@
-import React from 'react';
 import Head from 'next/head';
 import { useTranslations } from 'next-intl';
 import { useSettings } from '../../context/SettingsContext';
@@ -15,7 +14,9 @@ export default function LidarrSettingsPage() {
   return (
     <>
       <Head>
-        <title>{t('lidarrTitle')} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {t('lidarrTitle')} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         <div className="flex items-center gap-3 mb-8">
@@ -25,8 +26,18 @@ export default function LidarrSettingsPage() {
           </span>
         </div>
         <div className="card p-12 text-center">
-          <svg className="w-12 h-12 mx-auto text-librarr-text-muted mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+          <svg
+            className="w-12 h-12 mx-auto text-librarr-text-muted mb-3"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M9 18V5l12-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="18" cy="16" r="3" />
           </svg>
           <p className="text-librarr-text-muted">{t('lidarrComingSoonDescription')}</p>
         </div>

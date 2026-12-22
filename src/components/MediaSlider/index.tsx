@@ -1,4 +1,5 @@
-import React, { useRef, useEffect, useCallback } from 'react';
+import type React from 'react';
+import { useRef, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 
 interface MediaSliderProps {
@@ -10,14 +11,7 @@ interface MediaSliderProps {
   onLoadMore?: () => void;
 }
 
-export default function MediaSlider({
-  title,
-  children,
-  action,
-  hasMore,
-  isLoading,
-  onLoadMore,
-}: MediaSliderProps) {
+export default function MediaSlider({ title, children, action, hasMore, isLoading, onLoadMore }: MediaSliderProps) {
   const tc = useTranslations('common');
   const scrollRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -92,10 +86,7 @@ export default function MediaSlider({
       >
         {children}
         {hasMore && onLoadMore && (
-          <div
-            ref={sentinelRef}
-            className="flex items-center justify-center shrink-0 w-16"
-          >
+          <div ref={sentinelRef} className="flex items-center justify-center shrink-0 w-16">
             {isLoading && (
               <div role="status" aria-label={tc('loading')}>
                 <svg
@@ -104,19 +95,8 @@ export default function MediaSlider({
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                  />
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
               </div>
             )}

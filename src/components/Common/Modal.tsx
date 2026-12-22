@@ -12,7 +12,7 @@ const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), textarea, input, se
 export default function Modal({ open, onClose, title, children }: ModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
-  const onCloseRef: RefObject<(() => void)> = useRef(onClose);
+  const onCloseRef: RefObject<() => void> = useRef(onClose);
 
   useEffect(() => {
     onCloseRef.current = onClose;

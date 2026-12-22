@@ -1,9 +1,9 @@
-import fs from 'fs';
-import { writeFile } from 'fs/promises';
-import path from 'path';
-import logger from '../logger';
-import { Permission } from './permissions';
-import { DEFAULT_METADATA_PROVIDERS } from '../api/metadata/MetadataResolver';
+import fs from 'node:fs';
+import { writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import logger from '../logger.js';
+import { Permission } from './permissions.js';
+import { DEFAULT_METADATA_PROVIDERS } from '../api/metadata/MetadataResolver.js';
 import type {
   ReadarrSettings,
   LidarrSettings,
@@ -16,7 +16,7 @@ import type {
   AllSettings,
   OidcProviderSettings,
   PlexAuthSettings,
-} from '@server/types/settings';
+} from '../types/settings.js';
 
 export type {
   ReadarrSettings,
@@ -32,7 +32,7 @@ export type {
   AllSettings,
   OidcProviderSettings,
   PlexAuthSettings,
-} from '@server/types/settings';
+} from '../types/settings.js';
 
 const CONFIG_DIR = process.env.CONFIG_DIR || path.join(process.cwd(), 'config');
 const SETTINGS_PATH = path.join(CONFIG_DIR, 'settings.json');
@@ -189,7 +189,9 @@ class Settings {
       const content = JSON.stringify(this.data, null, 2);
       this.writeQueue = this.writeQueue
         .then(() => writeFile(SETTINGS_PATH, content, { mode: 0o600 }))
-        .catch((e) => { logger.error('Failed to save settings file', { error: e }); });
+        .catch((e) => {
+          logger.error('Failed to save settings file', { error: e });
+        });
     } catch (e) {
       logger.error('Failed to create config directory', { error: e });
     }
@@ -311,9 +313,7 @@ class Settings {
       localLogin: this.data.main.localLogin,
       plexLogin: this.data.main.plexLogin,
       oidcLogin: this.data.main.oidcLogin,
-      oidcProviders: this.data.main.oidcLogin
-        ? this.data.oidcProviders.map((p) => ({ id: p.id, name: p.name }))
-        : [],
+      oidcProviders: this.data.main.oidcLogin ? this.data.oidcProviders.map((p) => ({ id: p.id, name: p.name })) : [],
       bookEnabled: !!this.data.main.hardcoverToken,
       hideAvailable: this.data.main.hideAvailable ?? false,
       enableEbookRequests: this.data.main.enableEbookRequests ?? true,

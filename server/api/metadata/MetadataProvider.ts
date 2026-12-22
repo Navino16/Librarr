@@ -1,17 +1,11 @@
-import { WorkMetadata, EditionData, MetadataSource } from './types';
+import type { WorkMetadata, EditionData, MetadataSource } from './types.js';
 
 export interface MetadataProvider {
   readonly source: MetadataSource;
 
   // Search
-  searchByText(
-    query: string,
-    locale?: string
-  ): Promise<WorkMetadata[] | null>;
-  searchByIsbn(
-    isbn: string,
-    locale?: string
-  ): Promise<WorkMetadata[] | null>;
+  searchByText(query: string, locale?: string): Promise<WorkMetadata[] | null>;
+  searchByIsbn(isbn: string, locale?: string): Promise<WorkMetadata[] | null>;
 
   // Work metadata
   getWork(id: string, locale?: string): Promise<WorkMetadata | null>;

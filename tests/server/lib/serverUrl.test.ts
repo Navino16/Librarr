@@ -42,33 +42,27 @@ describe('buildServerUrl', () => {
 
   describe('object argument', () => {
     it('builds http url from config object', () => {
-      expect(buildServerUrl({ hostname: 'localhost', port: 8080, useSsl: false })).toBe(
-        'http://localhost:8080'
-      );
+      expect(buildServerUrl({ hostname: 'localhost', port: 8080, useSsl: false })).toBe('http://localhost:8080');
     });
 
     it('builds https url from config object', () => {
-      expect(buildServerUrl({ hostname: 'secure.io', port: 443, useSsl: true })).toBe(
-        'https://secure.io:443'
-      );
+      expect(buildServerUrl({ hostname: 'secure.io', port: 443, useSsl: true })).toBe('https://secure.io:443');
     });
 
     it('appends baseUrl from config object', () => {
-      expect(
-        buildServerUrl({ hostname: 'host', port: 80, useSsl: false, baseUrl: 'api' })
-      ).toBe('http://host:80/api');
+      expect(buildServerUrl({ hostname: 'host', port: 80, useSsl: false, baseUrl: 'api' })).toBe('http://host:80/api');
     });
 
     it('normalizes baseUrl slashes from config object', () => {
-      expect(
-        buildServerUrl({ hostname: 'host', port: 80, useSsl: false, baseUrl: '/api/' })
-      ).toBe('http://host:80/api');
+      expect(buildServerUrl({ hostname: 'host', port: 80, useSsl: false, baseUrl: '/api/' })).toBe(
+        'http://host:80/api'
+      );
     });
 
     it('handles undefined baseUrl in config object', () => {
-      expect(
-        buildServerUrl({ hostname: 'host', port: 3000, useSsl: false, baseUrl: undefined })
-      ).toBe('http://host:3000');
+      expect(buildServerUrl({ hostname: 'host', port: 3000, useSsl: false, baseUrl: undefined })).toBe(
+        'http://host:3000'
+      );
     });
   });
 

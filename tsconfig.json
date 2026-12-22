@@ -1,11 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2020",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -19,25 +15,11 @@
     "jsx": "react-jsx",
     "incremental": true,
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
     "paths": {
-      "@server/*": [
-        "./server/*"
-      ],
-      "@/*": [
-        "./src/*"
-      ]
-    },
-    "baseUrl": "."
+      "@server/*": ["./server/*"],
+      "@/*": ["./src/*"]
+    }
   },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist",
-    "tests"
-  ]
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", "dist", "tests"]
 }

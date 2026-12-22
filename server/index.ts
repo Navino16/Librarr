@@ -1,39 +1,43 @@
 import 'reflect-metadata';
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import express from 'express';
 import session from 'express-session';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
-import next from 'next';
-import path from 'path';
-import fs from 'fs';
+import nextModule from 'next';
+import path from 'node:path';
+import fs from 'node:fs';
 import { TypeormStore } from 'connect-typeorm';
-import dataSource from './datasource';
-import { Session } from './entity/Session';
-import { checkUser, isAuthenticated } from './middleware/auth';
-import { clearCookies } from './middleware/clearcookies';
-import authRoutes from './routes/auth';
-import settingsRoutes from './routes/settings';
-import userRoutes from './routes/user';
-import requestRoutes from './routes/request';
-import searchRoutes from './routes/search';
-import bookRoutes from './routes/book';
-import musicRoutes from './routes/music';
-import authorRoutes from './routes/author';
-import artistRoutes from './routes/artist';
-import discoverRoutes from './routes/discover';
-import serviceRoutes from './routes/service';
-import issueRoutes from './routes/issue';
-import issueCommentRoutes from './routes/issueComment';
-import cacheRoutes from './routes/cache';
-import webhookRoutes from './routes/webhook';
+import dataSource from './datasource.js';
+import { Session } from './entity/Session.js';
+import { checkUser, isAuthenticated } from './middleware/auth.js';
+import { clearCookies } from './middleware/clearcookies.js';
+import authRoutes from './routes/auth.js';
+import settingsRoutes from './routes/settings/index.js';
+import userRoutes from './routes/user/index.js';
+import requestRoutes from './routes/request.js';
+import searchRoutes from './routes/search.js';
+import bookRoutes from './routes/book.js';
+import musicRoutes from './routes/music.js';
+import authorRoutes from './routes/author.js';
+import artistRoutes from './routes/artist.js';
+import discoverRoutes from './routes/discover.js';
+import serviceRoutes from './routes/service.js';
+import issueRoutes from './routes/issue.js';
+import issueCommentRoutes from './routes/issueComment.js';
+import cacheRoutes from './routes/cache.js';
+import webhookRoutes from './routes/webhook.js';
 // Ensure metadata provider caches are registered at startup
-import './api/metadata/caches';
-import { handleImageProxy } from './lib/imageproxy';
-import { initScheduler, shutdownScheduler } from './job/schedule';
-import { initNotifications } from './lib/notifications/init';
-import Settings from './lib/settings';
-import logger from './logger';
+import './api/metadata/caches.js';
+import { handleImageProxy } from './lib/imageproxy.js';
+import { initScheduler, shutdownScheduler } from './job/schedule.js';
+import { initNotifications } from './lib/notifications/init.js';
+import Settings from './lib/settings.js';
+import logger from './logger.js';
+
+// next ships CommonJS with ESM-style typings: nodenext types this default import as the module object,
+// while at runtime it is the createServer function
+const next = nextModule as unknown as typeof import('next').default;
 
 const dev = process.env.NODE_ENV !== 'production';
 const PORT = parseInt(process.env.PORT || '5055', 10);
@@ -74,23 +78,25 @@ async function main() {
   });
 
   // Security headers (M6)
-  server.use(helmet({
-    contentSecurityPolicy: {
-      directives: {
-        defaultSrc: ["'self'"],
-        scriptSrc: [
-          "'self'",
-          (_req, res) => `'nonce-${(res as express.Response).locals.nonce}'`,
-          // Next.js dev mode (HMR + webpack eval) requires these
-          ...(dev ? ["'unsafe-inline'", "'unsafe-eval'"] : []),
-        ],
-        styleSrc: ["'self'", "'unsafe-inline'"],
-        imgSrc: ["'self'", "data:", "blob:", "https:", "http:"],
-        connectSrc: ["'self'"],
-        frameAncestors: ["'none'"],
+  server.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: [
+            "'self'",
+            (_req, res) => `'nonce-${(res as express.Response).locals.nonce}'`,
+            // Next.js dev mode (HMR + webpack eval) requires these
+            ...(dev ? ["'unsafe-inline'", "'unsafe-eval'"] : []),
+          ],
+          styleSrc: ["'self'", "'unsafe-inline'"],
+          imgSrc: ["'self'", 'data:', 'blob:', 'https:', 'http:'],
+          connectSrc: ["'self'"],
+          frameAncestors: ["'none'"],
+        },
       },
-    },
-  }));
+    })
+  );
 
   // Middleware
   server.use(express.json({ limit: '1mb' }));
@@ -100,15 +106,23 @@ async function main() {
   // Session secret (C1) - generate random secret if not set, persist to env
   const sessionSecret = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
   if (!process.env.SESSION_SECRET) {
-    logger.warn('SESSION_SECRET not set - generated a random secret. Set SESSION_SECRET env var for persistent sessions across restarts.');
+    logger.warn(
+      'SESSION_SECRET not set - generated a random secret. Set SESSION_SECRET env var for persistent sessions across restarts.'
+    );
   } else if (process.env.SESSION_SECRET.length < 16) {
-    logger.warn('SESSION_SECRET is too short (< 16 chars). Use a strong secret with at least 32 characters for security.');
+    logger.warn(
+      'SESSION_SECRET is too short (< 16 chars). Use a strong secret with at least 32 characters for security.'
+    );
   } else if (process.env.SESSION_SECRET === 'change-me-in-production') {
     if (!dev) {
-      logger.error('SESSION_SECRET is set to the default value "change-me-in-production". Refusing to start in production. Set a strong, unique value for SESSION_SECRET.');
+      logger.error(
+        'SESSION_SECRET is set to the default value "change-me-in-production". Refusing to start in production. Set a strong, unique value for SESSION_SECRET.'
+      );
       process.exit(1);
     }
-    logger.warn('SESSION_SECRET is set to the default value "change-me-in-production". This is insecure! Set a strong, unique value for SESSION_SECRET.');
+    logger.warn(
+      'SESSION_SECRET is set to the default value "change-me-in-production". This is insecure! Set a strong, unique value for SESSION_SECRET.'
+    );
   }
 
   // Session store
@@ -156,14 +170,18 @@ async function main() {
       try {
         const originHost = new URL(origin).host;
         if (originHost === host) return nextFn();
-      } catch { /* invalid origin */ }
+      } catch {
+        /* invalid origin */
+      }
     }
 
     if (referer) {
       try {
         const refererHost = new URL(referer).host;
         if (refererHost === host) return nextFn();
-      } catch { /* invalid referer */ }
+      } catch {
+        /* invalid referer */
+      }
     }
 
     logger.warn('CSRF validation failed', { origin, referer, host });

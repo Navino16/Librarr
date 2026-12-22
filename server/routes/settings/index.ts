@@ -1,27 +1,27 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import bcrypt from 'bcrypt';
-import crypto from 'crypto';
-import rateLimit from 'express-rate-limit';
-import dataSource from '../../datasource';
-import { User } from '../../entity/User';
-import { UserType } from '../../constants/user';
-import { Permission } from '../../lib/permissions';
-import Settings from '../../lib/settings';
-import { isAuthenticated, requirePermission, authOrSetup } from '../../middleware/auth';
-import { asyncHandler } from '../../middleware/asyncHandler';
-import logger from '../../logger';
-import { param, parseId, safeInt } from '../../utils/params';
-import { validateConnectionTarget } from '../../utils/validateHostname';
-import { DEFAULT_METADATA_PROVIDERS } from '../../api/metadata/MetadataResolver';
-import type { MetadataProviderSettings } from '@server/types/settings';
-import type { MetadataSource } from '../../api/metadata/types';
-import { buildServerUrl } from '../../lib/serverUrl';
-import { CacheRegistry } from '../../lib/cache';
-import { resetMetadataResolver } from '../../lib/metadataResolverInstance';
-import { UnmatchedMediaItem } from '../../entity/UnmatchedMediaItem';
-import notificationManager from '../../lib/notifications';
-import emailAgent from '../../lib/notifications/agents/email';
-import type { SmtpSettings } from '@server/types/settings';
+import crypto from 'node:crypto';
+import { rateLimit } from 'express-rate-limit';
+import dataSource from '../../datasource.js';
+import { User } from '../../entity/User.js';
+import { UserType } from '../../constants/user.js';
+import { Permission } from '../../lib/permissions.js';
+import Settings from '../../lib/settings.js';
+import { isAuthenticated, requirePermission, authOrSetup } from '../../middleware/auth.js';
+import { asyncHandler } from '../../middleware/asyncHandler.js';
+import logger from '../../logger.js';
+import { param, parseId, safeInt } from '../../utils/params.js';
+import { validateConnectionTarget } from '../../utils/validateHostname.js';
+import { DEFAULT_METADATA_PROVIDERS } from '../../api/metadata/MetadataResolver.js';
+import type { MetadataProviderSettings } from '../../types/settings.js';
+import type { MetadataSource } from '../../api/metadata/types.js';
+import { buildServerUrl } from '../../lib/serverUrl.js';
+import { CacheRegistry } from '../../lib/cache.js';
+import { resetMetadataResolver } from '../../lib/metadataResolverInstance.js';
+import { UnmatchedMediaItem } from '../../entity/UnmatchedMediaItem.js';
+import notificationManager from '../../lib/notifications/index.js';
+import emailAgent from '../../lib/notifications/agents/email.js';
+import type { SmtpSettings } from '../../types/settings.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
@@ -47,65 +47,69 @@ const testConnectionLimiter = rateLimit({
 const router = Router();
 
 // POST /settings/initialize - First-run setup
-router.post('/initialize', initializeLimiter, asyncHandler(async (req: Request, res: Response) => {
-  const settings = Settings.getInstance();
+router.post(
+  '/initialize',
+  initializeLimiter,
+  asyncHandler(async (req: Request, res: Response) => {
+    const settings = Settings.getInstance();
 
-  if (settings.main.initialized) {
-    return res.status(400).json({ error: 'Application already initialized' });
-  }
+    if (settings.main.initialized) {
+      return res.status(400).json({ error: 'Application already initialized' });
+    }
 
-  const { email, username, password } = req.body;
+    const { email, username, password } = req.body;
 
-  if (!email || !username || !password) {
-    return res.status(400).json({ error: 'Email, username, and password are required' });
-  }
+    if (!email || !username || !password) {
+      return res.status(400).json({ error: 'Email, username, and password are required' });
+    }
 
-  if (typeof email !== 'string' || !EMAIL_REGEX.test(email) || email.length > 255) {
-    return res.status(400).json({ error: 'Invalid email format' });
-  }
+    if (typeof email !== 'string' || !EMAIL_REGEX.test(email) || email.length > 255) {
+      return res.status(400).json({ error: 'Invalid email format' });
+    }
 
-  if (typeof username !== 'string' || username.trim().length < 1 || username.length > 100) {
-    return res.status(400).json({ error: 'Username must be 1-100 characters' });
-  }
+    if (typeof username !== 'string' || username.trim().length < 1 || username.length > 100) {
+      return res.status(400).json({ error: 'Username must be 1-100 characters' });
+    }
 
-  if (typeof password !== 'string' || password.length < 8 || password.length > 256) {
-    return res.status(400).json({ error: 'Password must be 8-256 characters' });
-  }
+    if (typeof password !== 'string' || password.length < 8 || password.length > 256) {
+      return res.status(400).json({ error: 'Password must be 8-256 characters' });
+    }
 
-  const hashedPassword = await bcrypt.hash(password, 12);
-  const userRepository = dataSource.getRepository(User);
+    const hashedPassword = await bcrypt.hash(password, 12);
+    const userRepository = dataSource.getRepository(User);
 
-  const adminUser = userRepository.create({
-    email: email.trim(),
-    username: username.trim(),
-    password: hashedPassword,
-    userType: UserType.LOCAL,
-    permissions: Permission.ADMIN,
-  });
-
-  await userRepository.save(adminUser);
-
-  settings.main = {
-    ...settings.main,
-    initialized: true,
-  };
-  settings.save();
-
-  logger.info('Application initialized with admin user', { userId: adminUser.id });
-
-  const { password: _password, ...userWithoutPassword } = adminUser;
-
-  // Regenerate session to prevent session fixation
-  await new Promise<void>((resolve, reject) => {
-    req.session.regenerate((err) => {
-      if (err) reject(err);
-      else resolve();
+    const adminUser = userRepository.create({
+      email: email.trim(),
+      username: username.trim(),
+      password: hashedPassword,
+      userType: UserType.LOCAL,
+      permissions: Permission.ADMIN,
     });
-  });
 
-  req.session.userId = adminUser.id;
-  return res.json(userWithoutPassword);
-}));
+    await userRepository.save(adminUser);
+
+    settings.main = {
+      ...settings.main,
+      initialized: true,
+    };
+    settings.save();
+
+    logger.info('Application initialized with admin user', { userId: adminUser.id });
+
+    const { password: _password, ...userWithoutPassword } = adminUser;
+
+    // Regenerate session to prevent session fixation
+    await new Promise<void>((resolve, reject) => {
+      req.session.regenerate((err) => {
+        if (err) reject(err);
+        else resolve();
+      });
+    });
+
+    req.session.userId = adminUser.id;
+    return res.json(userWithoutPassword);
+  })
+);
 
 // GET /settings/public - Public settings (no auth required)
 router.get('/public', (_req: Request, res: Response) => {
@@ -133,7 +137,19 @@ router.post(
   (req: Request, res: Response) => {
     const settings = Settings.getInstance();
     // C3: Whitelist allowed fields to prevent arbitrary settings override
-    const { appTitle, applicationUrl, hideAvailable, localLogin, plexLogin, oidcLogin, defaultPermissions, hardcoverToken, enableEbookRequests, enableAudiobookRequests, enableMusicRequests } = req.body;
+    const {
+      appTitle,
+      applicationUrl,
+      hideAvailable,
+      localLogin,
+      plexLogin,
+      oidcLogin,
+      defaultPermissions,
+      hardcoverToken,
+      enableEbookRequests,
+      enableAudiobookRequests,
+      enableMusicRequests,
+    } = req.body;
     if (appTitle !== undefined) {
       if (typeof appTitle !== 'string' || appTitle.trim().length === 0 || appTitle.length > 255) {
         return res.status(400).json({ error: 'appTitle must be a non-empty string (max 255 chars)' });
@@ -142,7 +158,9 @@ router.post(
     }
     if (applicationUrl !== undefined) {
       if (applicationUrl !== '' && typeof applicationUrl === 'string') {
-        try { new URL(applicationUrl); } catch {
+        try {
+          new URL(applicationUrl);
+        } catch {
           return res.status(400).json({ error: 'applicationUrl must be a valid URL' });
         }
       }
@@ -194,18 +212,30 @@ router.post(
     if (typeof permissions !== 'number') {
       return res.status(400).json({ error: 'Permissions must be a number' });
     }
-    if (ebookQuotaLimit !== undefined && ebookQuotaLimit !== null && (typeof ebookQuotaLimit !== 'number' || ebookQuotaLimit < 0 || !Number.isInteger(ebookQuotaLimit))) {
+    if (
+      ebookQuotaLimit !== undefined &&
+      ebookQuotaLimit !== null &&
+      (typeof ebookQuotaLimit !== 'number' || ebookQuotaLimit < 0 || !Number.isInteger(ebookQuotaLimit))
+    ) {
       return res.status(400).json({ error: 'ebookQuotaLimit must be a positive integer or null' });
     }
-    if (audiobookQuotaLimit !== undefined && audiobookQuotaLimit !== null && (typeof audiobookQuotaLimit !== 'number' || audiobookQuotaLimit < 0 || !Number.isInteger(audiobookQuotaLimit))) {
+    if (
+      audiobookQuotaLimit !== undefined &&
+      audiobookQuotaLimit !== null &&
+      (typeof audiobookQuotaLimit !== 'number' || audiobookQuotaLimit < 0 || !Number.isInteger(audiobookQuotaLimit))
+    ) {
       return res.status(400).json({ error: 'audiobookQuotaLimit must be a positive integer or null' });
     }
-    if (musicQuotaLimit !== undefined && musicQuotaLimit !== null && (typeof musicQuotaLimit !== 'number' || musicQuotaLimit < 0 || !Number.isInteger(musicQuotaLimit))) {
+    if (
+      musicQuotaLimit !== undefined &&
+      musicQuotaLimit !== null &&
+      (typeof musicQuotaLimit !== 'number' || musicQuotaLimit < 0 || !Number.isInteger(musicQuotaLimit))
+    ) {
       return res.status(400).json({ error: 'musicQuotaLimit must be a positive integer or null' });
     }
 
     const settings = Settings.getInstance();
-    const role: typeof settings.roles[number] = {
+    const role: (typeof settings.roles)[number] = {
       id: parseInt(crypto.randomBytes(4).toString('hex'), 16),
       name: name.trim(),
       permissions,
@@ -247,13 +277,25 @@ router.put(
     if (permissions !== undefined && typeof permissions !== 'number') {
       return res.status(400).json({ error: 'Permissions must be a number' });
     }
-    if (ebookQuotaLimit !== undefined && ebookQuotaLimit !== null && (typeof ebookQuotaLimit !== 'number' || ebookQuotaLimit < 0 || !Number.isInteger(ebookQuotaLimit))) {
+    if (
+      ebookQuotaLimit !== undefined &&
+      ebookQuotaLimit !== null &&
+      (typeof ebookQuotaLimit !== 'number' || ebookQuotaLimit < 0 || !Number.isInteger(ebookQuotaLimit))
+    ) {
       return res.status(400).json({ error: 'ebookQuotaLimit must be a positive integer or null' });
     }
-    if (audiobookQuotaLimit !== undefined && audiobookQuotaLimit !== null && (typeof audiobookQuotaLimit !== 'number' || audiobookQuotaLimit < 0 || !Number.isInteger(audiobookQuotaLimit))) {
+    if (
+      audiobookQuotaLimit !== undefined &&
+      audiobookQuotaLimit !== null &&
+      (typeof audiobookQuotaLimit !== 'number' || audiobookQuotaLimit < 0 || !Number.isInteger(audiobookQuotaLimit))
+    ) {
       return res.status(400).json({ error: 'audiobookQuotaLimit must be a positive integer or null' });
     }
-    if (musicQuotaLimit !== undefined && musicQuotaLimit !== null && (typeof musicQuotaLimit !== 'number' || musicQuotaLimit < 0 || !Number.isInteger(musicQuotaLimit))) {
+    if (
+      musicQuotaLimit !== undefined &&
+      musicQuotaLimit !== null &&
+      (typeof musicQuotaLimit !== 'number' || musicQuotaLimit < 0 || !Number.isInteger(musicQuotaLimit))
+    ) {
       return res.status(400).json({ error: 'musicQuotaLimit must be a positive integer or null' });
     }
 
@@ -323,7 +365,8 @@ router.post(
     if (contentType && contentType !== 'ebook' && contentType !== 'audiobook') {
       return res.status(400).json({ error: 'contentType must be "ebook" or "audiobook"' });
     }
-    const { name, hostname, port, apiKey, useSsl, baseUrl, activeProfileId, activeDirectory, metadataProfileId, tags } = req.body;
+    const { name, hostname, port, apiKey, useSsl, baseUrl, activeProfileId, activeDirectory, metadataProfileId, tags } =
+      req.body;
     if (!hostname || typeof hostname !== 'string') {
       return res.status(400).json({ error: 'hostname is required' });
     }
@@ -336,7 +379,23 @@ router.post(
     if (existingForType) {
       return res.status(400).json({ error: `A Readarr server for ${serverContentType} already exists` });
     }
-    settings.readarr = [...settings.readarr, { name, hostname, port, apiKey, useSsl, baseUrl, activeProfileId, activeDirectory, metadataProfileId, tags, contentType: serverContentType, id: parseInt(crypto.randomBytes(4).toString('hex'), 16) }];
+    settings.readarr = [
+      ...settings.readarr,
+      {
+        name,
+        hostname,
+        port,
+        apiKey,
+        useSsl,
+        baseUrl,
+        activeProfileId,
+        activeDirectory,
+        metadataProfileId,
+        tags,
+        contentType: serverContentType,
+        id: parseInt(crypto.randomBytes(4).toString('hex'), 16),
+      },
+    ];
     settings.save();
     return res.json(settings.readarr.map(({ apiKey: _, ...r }) => ({ ...r, apiKeySet: !!_ })));
   }
@@ -354,7 +413,8 @@ router.put(
     if (contentType && contentType !== 'ebook' && contentType !== 'audiobook') {
       return res.status(400).json({ error: 'contentType must be "ebook" or "audiobook"' });
     }
-    const { name, hostname, port, apiKey, useSsl, baseUrl, activeProfileId, activeDirectory, metadataProfileId, tags } = req.body;
+    const { name, hostname, port, apiKey, useSsl, baseUrl, activeProfileId, activeDirectory, metadataProfileId, tags } =
+      req.body;
     // Prevent changing content type if another server already exists for the target type
     if (contentType) {
       const target = settings.readarr.find((r) => r.id === id);
@@ -365,11 +425,21 @@ router.put(
         }
       }
     }
-    const allowedFields = { name, hostname, port, apiKey, useSsl, baseUrl, activeProfileId, activeDirectory, metadataProfileId, tags, contentType };
+    const allowedFields = {
+      name,
+      hostname,
+      port,
+      apiKey,
+      useSsl,
+      baseUrl,
+      activeProfileId,
+      activeDirectory,
+      metadataProfileId,
+      tags,
+      contentType,
+    };
     const cleanFields = Object.fromEntries(Object.entries(allowedFields).filter(([, v]) => v !== undefined));
-    settings.readarr = settings.readarr.map((r) =>
-      r.id === id ? { ...r, ...cleanFields } : r
-    );
+    settings.readarr = settings.readarr.map((r) => (r.id === id ? { ...r, ...cleanFields } : r));
     settings.save();
     return res.json(settings.readarr.map(({ apiKey: _, ...r }) => ({ ...r, apiKeySet: !!_ })));
   }
@@ -406,7 +476,19 @@ router.post(
   requirePermission(Permission.MANAGE_SETTINGS_LIDARR),
   (req: Request, res: Response) => {
     const settings = Settings.getInstance();
-    const { name, hostname, port, apiKey, useSsl, baseUrl, activeProfileId, activeDirectory, metadataProfileId, tags, isDefault } = req.body;
+    const {
+      name,
+      hostname,
+      port,
+      apiKey,
+      useSsl,
+      baseUrl,
+      activeProfileId,
+      activeDirectory,
+      metadataProfileId,
+      tags,
+      isDefault,
+    } = req.body;
     if (!hostname || typeof hostname !== 'string') {
       return res.status(400).json({ error: 'hostname is required' });
     }
@@ -417,7 +499,23 @@ router.post(
     if (isDefault) {
       settings.lidarr = settings.lidarr.map((l) => ({ ...l, isDefault: false }));
     }
-    settings.lidarr = [...settings.lidarr, { name, hostname, port, apiKey, useSsl, baseUrl, activeProfileId, activeDirectory, metadataProfileId, tags, isDefault, id: parseInt(crypto.randomBytes(4).toString('hex'), 16) }];
+    settings.lidarr = [
+      ...settings.lidarr,
+      {
+        name,
+        hostname,
+        port,
+        apiKey,
+        useSsl,
+        baseUrl,
+        activeProfileId,
+        activeDirectory,
+        metadataProfileId,
+        tags,
+        isDefault,
+        id: parseInt(crypto.randomBytes(4).toString('hex'), 16),
+      },
+    ];
     settings.save();
     return res.json(settings.lidarr.map(({ apiKey: _, ...l }) => ({ ...l, apiKeySet: !!_ })));
   }
@@ -431,18 +529,38 @@ router.put(
     const settings = Settings.getInstance();
     const id = parseId(param(req.params.id));
     if (id === null) return res.status(400).json({ error: 'Invalid ID' });
-    const { name, hostname, port, apiKey, useSsl, baseUrl, activeProfileId, activeDirectory, metadataProfileId, tags, isDefault } = req.body;
-    const allowedFields = { name, hostname, port, apiKey, useSsl, baseUrl, activeProfileId, activeDirectory, metadataProfileId, tags, isDefault };
+    const {
+      name,
+      hostname,
+      port,
+      apiKey,
+      useSsl,
+      baseUrl,
+      activeProfileId,
+      activeDirectory,
+      metadataProfileId,
+      tags,
+      isDefault,
+    } = req.body;
+    const allowedFields = {
+      name,
+      hostname,
+      port,
+      apiKey,
+      useSsl,
+      baseUrl,
+      activeProfileId,
+      activeDirectory,
+      metadataProfileId,
+      tags,
+      isDefault,
+    };
     const cleanFields = Object.fromEntries(Object.entries(allowedFields).filter(([, v]) => v !== undefined));
     // Enforce unique isDefault for lidarr
     if (isDefault === true) {
-      settings.lidarr = settings.lidarr.map((l) =>
-        l.id !== id ? { ...l, isDefault: false } : l
-      );
+      settings.lidarr = settings.lidarr.map((l) => (l.id !== id ? { ...l, isDefault: false } : l));
     }
-    settings.lidarr = settings.lidarr.map((l) =>
-      l.id === id ? { ...l, ...cleanFields } : l
-    );
+    settings.lidarr = settings.lidarr.map((l) => (l.id === id ? { ...l, ...cleanFields } : l));
     settings.save();
     return res.json(settings.lidarr.map(({ apiKey: _, ...l }) => ({ ...l, apiKeySet: !!_ })));
   }
@@ -627,9 +745,10 @@ router.post(
       clientSecret: clientSecret.trim(),
       scopes: (scopes || 'openid email profile').trim(),
       autoCreateUsers: !!autoCreateUsers,
-      defaultPermissions: typeof defaultPermissions === 'number'
-        ? defaultPermissions & ~Permission.ADMIN
-        : settings.main.defaultPermissions,
+      defaultPermissions:
+        typeof defaultPermissions === 'number'
+          ? defaultPermissions & ~Permission.ADMIN
+          : settings.main.defaultPermissions,
     };
 
     settings.oidcProviders = [...settings.oidcProviders, provider];
@@ -724,8 +843,7 @@ router.get(
     }
 
     if (type === 'music') {
-      const servers = settings.lidarr
-        .map(({ id, name, isDefault }) => ({ id, name, isDefault }));
+      const servers = settings.lidarr.map(({ id, name, isDefault }) => ({ id, name, isDefault }));
       return res.json(servers);
     }
 
@@ -747,7 +865,7 @@ router.post(
       const resolvedKey = apiKey || (serverId && s.readarr.find((r) => r.id === serverId)?.apiKey);
       if (!resolvedKey) return res.status(400).json({ error: 'API key is required' });
       const url = buildServerUrl(hostname, port, useSsl, baseUrl);
-      const { default: ReadarrApi } = await import('../../api/servarr/readarr');
+      const { default: ReadarrApi } = await import('../../api/servarr/readarr.js');
       const api = new ReadarrApi(url, resolvedKey);
       const success = await api.testConnection();
       return res.json({ success });
@@ -771,7 +889,7 @@ router.post(
       const resolvedKey = apiKey || (serverId && s.lidarr.find((l) => l.id === serverId)?.apiKey);
       if (!resolvedKey) return res.status(400).json({ error: 'API key is required' });
       const url = buildServerUrl(hostname, port, useSsl, baseUrl);
-      const { default: LidarrApi } = await import('../../api/servarr/lidarr');
+      const { default: LidarrApi } = await import('../../api/servarr/lidarr.js');
       const api = new LidarrApi(url, resolvedKey);
       const success = await api.testConnection();
       return res.json({ success });
@@ -795,7 +913,7 @@ router.post(
       const resolvedKey = apiKey || s.audiobookshelf.apiKey;
       if (!resolvedKey) return res.status(400).json({ error: 'API key is required' });
       const url = buildServerUrl(hostname, port, useSsl, baseUrl);
-      const { default: AudiobookshelfApi } = await import('../../api/audiobookshelf');
+      const { default: AudiobookshelfApi } = await import('../../api/audiobookshelf.js');
       const api = new AudiobookshelfApi(url, resolvedKey);
       const success = await api.testConnection();
       return res.json({ success });
@@ -816,7 +934,7 @@ router.post(
       const hostError = await validateConnectionTarget(hostname, port);
       if (hostError) return res.status(400).json({ error: hostError });
       const url = buildServerUrl(hostname, port, useSsl, baseUrl);
-      const { default: JellyfinApi } = await import('../../api/jellyfin');
+      const { default: JellyfinApi } = await import('../../api/jellyfin/index.js');
       const api = new JellyfinApi(url);
       const success = await api.testConnection();
       return res.json({ success });
@@ -841,7 +959,7 @@ router.post(
       if (hostError) return res.status(400).json({ error: hostError });
       const protocol = useSsl ? 'https' : 'http';
       const url = `${protocol}://${hostname}:${port}`;
-      const { default: PlexApi } = await import('../../api/plexapi');
+      const { default: PlexApi } = await import('../../api/plexapi.js');
       const api = new PlexApi(url, token);
       const success = await api.testConnection();
       return res.json({ success });
@@ -858,7 +976,7 @@ router.get(
   isAuthenticated,
   requirePermission(Permission.MANAGE_SETTINGS_JOBS),
   async (_req: Request, res: Response) => {
-    const { getJobs } = await import('../../job/schedule');
+    const { getJobs } = await import('../../job/schedule.js');
     return res.json(getJobs());
   }
 );
@@ -868,7 +986,7 @@ router.post(
   isAuthenticated,
   requirePermission(Permission.MANAGE_SETTINGS_JOBS),
   async (req: Request, res: Response) => {
-    const { runJob } = await import('../../job/schedule');
+    const { runJob } = await import('../../job/schedule.js');
     const success = runJob(param(req.params.id));
     return res.json({ success });
   }
@@ -878,21 +996,14 @@ router.post(
 // Metadata providers settings
 // ---------------------------------------------------------------------------
 
-const VALID_METADATA_SOURCES: MetadataSource[] = [
-  'hardcover',
-  'openlibrary',
-  'googlebooks',
-];
+const VALID_METADATA_SOURCES: MetadataSource[] = ['hardcover', 'openlibrary', 'googlebooks'];
 
 function isValidMetadataSource(val: unknown): val is MetadataSource {
   return typeof val === 'string' && VALID_METADATA_SOURCES.includes(val as MetadataSource);
 }
 
 function isValidSourceArray(val: unknown): val is MetadataSource[] {
-  return (
-    Array.isArray(val) &&
-    val.every((item) => isValidMetadataSource(item))
-  );
+  return Array.isArray(val) && val.every((item) => isValidMetadataSource(item));
 }
 
 router.get(
@@ -918,11 +1029,7 @@ router.post(
     // Validate and update enabled flags for each provider
     for (const source of VALID_METADATA_SOURCES) {
       if (body[source] !== undefined) {
-        if (
-          typeof body[source] !== 'object' ||
-          body[source] === null ||
-          typeof body[source].enabled !== 'boolean'
-        ) {
+        if (typeof body[source] !== 'object' || body[source] === null || typeof body[source].enabled !== 'boolean') {
           return res.status(400).json({
             error: `${source} must be an object with an "enabled" boolean field`,
           });
@@ -937,13 +1044,7 @@ router.post(
         return res.status(400).json({ error: 'priority must be an object' });
       }
 
-      const priorityKeys = [
-        'search',
-        'description',
-        'cover',
-        'editions',
-        'ratings',
-      ] as const;
+      const priorityKeys = ['search', 'description', 'cover', 'editions', 'ratings'] as const;
 
       const updatedPriority = { ...updated.priority };
 
@@ -962,10 +1063,7 @@ router.post(
     }
 
     // Ensure at least one provider is enabled
-    const anyEnabled =
-      updated.hardcover.enabled ||
-      updated.openlibrary.enabled ||
-      updated.googlebooks.enabled;
+    const anyEnabled = updated.hardcover.enabled || updated.openlibrary.enabled || updated.googlebooks.enabled;
     if (!anyEnabled) {
       return res.status(400).json({
         error: 'At least one metadata provider must be enabled',
@@ -1028,9 +1126,7 @@ router.get(
   (_req: Request, res: Response) => {
     const settings = Settings.getInstance();
     const smtp = settings.notifications.smtp;
-    const maskedSmtp = smtp
-      ? { ...smtp, authPass: smtp.authPass ? '********' : '' }
-      : undefined;
+    const maskedSmtp = smtp ? { ...smtp, authPass: smtp.authPass ? '********' : '' } : undefined;
     return res.json({
       agents: settings.notifications.agents,
       smtp: maskedSmtp,

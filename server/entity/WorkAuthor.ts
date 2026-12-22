@@ -1,28 +1,31 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  ManyToOne,
-} from 'typeorm';
-import { Work } from './Work';
-import { Author } from './Author';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
+import { Work } from './Work.js';
+import { Author } from './Author.js';
 
 @Entity()
 export class WorkAuthor {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => Work, (work) => work.authors, {
-    onDelete: 'CASCADE',
-  })
+  @ManyToOne(
+    () => Work,
+    (work) => work.authors,
+    {
+      onDelete: 'CASCADE',
+    }
+  )
   work: Work;
 
-  @ManyToOne(() => Author, (author) => author.works, {
-    onDelete: 'CASCADE',
-  })
+  @ManyToOne(
+    () => Author,
+    (author) => author.works,
+    {
+      onDelete: 'CASCADE',
+    }
+  )
   author: Author;
 
   // 'author' | 'narrator' | 'illustrator'
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   role?: string;
 }

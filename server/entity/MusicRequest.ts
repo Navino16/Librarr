@@ -1,24 +1,20 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  ManyToOne,
-  CreateDateColumn,
-  UpdateDateColumn,
-  Index,
-} from 'typeorm';
-import { RequestStatus } from '../constants/work';
-import { MusicAlbum } from './MusicAlbum';
-import { User } from './User';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn, Index } from 'typeorm';
+import { RequestStatus } from '../constants/work.js';
+import { MusicAlbum } from './MusicAlbum.js';
+import { User } from './User.js';
 
 @Entity()
 export class MusicRequest {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @ManyToOne(() => MusicAlbum, (album) => album.requests, {
-    onDelete: 'CASCADE',
-  })
+  @ManyToOne(
+    () => MusicAlbum,
+    (album) => album.requests,
+    {
+      onDelete: 'CASCADE',
+    }
+  )
   album: MusicAlbum;
 
   @ManyToOne(() => User)
@@ -38,22 +34,22 @@ export class MusicRequest {
   lidarrAlbumId?: number;
 
   // Lidarr foreign artist ID used when adding the album
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   artistForeignId?: string;
 
   @Column({ nullable: true, type: 'real' })
   downloadProgress?: number;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   downloadStatus?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   downloadTimeLeft?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   declineReason?: string;
 
-  @Column({ default: false })
+  @Column({ type: 'boolean', default: false })
   isAutoRequest: boolean;
 
   @CreateDateColumn()

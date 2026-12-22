@@ -1,8 +1,8 @@
-import ExternalApi from './externalapi';
-import logger from '../logger';
-import type { PlexLibrary, PlexItem } from '@server/types/mediaserver';
+import ExternalApi from './externalapi.js';
+import logger from '../logger.js';
+import type { PlexLibrary, PlexItem } from '../types/mediaserver.js';
 
-export type { PlexLibrary, PlexItem } from '@server/types/mediaserver';
+export type { PlexLibrary, PlexItem } from '../types/mediaserver.js';
 
 class PlexApi extends ExternalApi {
   constructor(serverUrl: string, token: string) {

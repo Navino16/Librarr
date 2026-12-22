@@ -1,4 +1,4 @@
-import type { MetadataSource } from '../api/metadata/types';
+import type { MetadataSource } from '../api/metadata/types.js';
 
 export interface ReadarrSettings {
   id?: number;

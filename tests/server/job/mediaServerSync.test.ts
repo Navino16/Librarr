@@ -35,12 +35,14 @@ describe('mediaServerSync', () => {
 
     await mediaServerSync();
 
-    expect(vi.mocked(logger.info).mock.calls.some(
-      (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('starting daily rescan')
-    )).toBe(true);
-    expect(vi.mocked(logger.info).mock.calls.some(
-      (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('complete')
-    )).toBe(true);
+    expect(
+      vi
+        .mocked(logger.info)
+        .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('starting daily rescan'))
+    ).toBe(true);
+    expect(
+      vi.mocked(logger.info).mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('complete'))
+    ).toBe(true);
   });
 
   it('logs error when availabilitySync throws, does not re-throw', async () => {
@@ -49,9 +51,9 @@ describe('mediaServerSync', () => {
     // Should not throw
     await expect(mediaServerSync()).resolves.toBeUndefined();
 
-    expect(vi.mocked(logger.error).mock.calls.some(
-      (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('failed')
-    )).toBe(true);
+    expect(
+      vi.mocked(logger.error).mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('failed'))
+    ).toBe(true);
   });
 
   it('does not log complete when availabilitySync throws', async () => {
@@ -59,9 +61,9 @@ describe('mediaServerSync', () => {
 
     await mediaServerSync();
 
-    const completeLogs = vi.mocked(logger.info).mock.calls.filter(
-      (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('complete')
-    );
+    const completeLogs = vi
+      .mocked(logger.info)
+      .mock.calls.filter((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('complete'));
     expect(completeLogs.length).toBe(0);
   });
 });

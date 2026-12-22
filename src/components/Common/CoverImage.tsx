@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 
 /** Default placeholder icon shown when image fails and no fallback prop is given */
@@ -35,15 +36,7 @@ interface CoverImageProps {
   priority?: boolean;
 }
 
-export default function CoverImage({
-  src,
-  alt,
-  fill = true,
-  sizes,
-  className,
-  fallback,
-  priority,
-}: CoverImageProps) {
+export default function CoverImage({ src, alt, fill = true, sizes, className, fallback, priority }: CoverImageProps) {
   const [error, setError] = useState(false);
 
   if (error || !src || !(src.startsWith('/') || src.startsWith('http'))) {

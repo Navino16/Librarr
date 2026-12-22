@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import type { SavedMediaServer, SavedReadarr, SavedLidarr } from './constants';
 
 interface Step7ConfirmProps {
@@ -33,18 +33,14 @@ export const Step7Confirm: React.FC<Step7ConfirmProps> = ({
   <div className="space-y-5">
     <div>
       <h2 className="text-lg font-semibold mb-1">{t('readyToGo')}</h2>
-      <p className="text-librarr-text-muted text-sm">
-        {t('readyDescription')}
-      </p>
+      <p className="text-librarr-text-muted text-sm">{t('readyDescription')}</p>
     </div>
 
     {/* Summary */}
     <div className="space-y-3">
       {/* Admin account */}
       <div className="bg-librarr-bg rounded-lg p-4 space-y-2 text-sm">
-        <h3 className="font-medium text-librarr-primary-light mb-2">
-          {t('stepAccount')}
-        </h3>
+        <h3 className="font-medium text-librarr-primary-light mb-2">{t('stepAccount')}</h3>
         <div className="flex justify-between">
           <span className="text-librarr-text-muted">{t('username')}</span>
           <span>{formData.username}</span>
@@ -57,9 +53,7 @@ export const Step7Confirm: React.FC<Step7ConfirmProps> = ({
 
       {/* Request types */}
       <div className="bg-librarr-bg rounded-lg p-4 text-sm">
-        <h3 className="font-medium text-librarr-primary-light mb-2">
-          {t('requestTypesTitle')}
-        </h3>
+        <h3 className="font-medium text-librarr-primary-light mb-2">{t('requestTypesTitle')}</h3>
         <div className="flex flex-wrap gap-2">
           {requestTypes.ebook && (
             <span className="px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-400 text-xs font-medium">
@@ -84,9 +78,7 @@ export const Step7Confirm: React.FC<Step7ConfirmProps> = ({
 
       {/* Services */}
       <div className="bg-librarr-bg rounded-lg p-4 text-sm space-y-2">
-        <h3 className="font-medium text-librarr-primary-light mb-2">
-          {tc('configure')}
-        </h3>
+        <h3 className="font-medium text-librarr-primary-light mb-2">{tc('configure')}</h3>
 
         {/* Hardcover */}
         <div className="flex justify-between">
@@ -169,19 +161,10 @@ export const Step7Confirm: React.FC<Step7ConfirmProps> = ({
     </div>
 
     <div className="flex gap-3">
-      <button
-        type="button"
-        onClick={onBack}
-        className="btn-secondary flex-1"
-      >
+      <button type="button" onClick={onBack} className="btn-secondary flex-1">
         {tc('back')}
       </button>
-      <button
-        type="button"
-        onClick={onFinalize}
-        disabled={loading}
-        className="btn-primary flex-1 disabled:opacity-50"
-      >
+      <button type="button" onClick={onFinalize} disabled={loading} className="btn-primary flex-1 disabled:opacity-50">
         {loading ? t('settingUp') : t('completeSetup')}
       </button>
     </div>

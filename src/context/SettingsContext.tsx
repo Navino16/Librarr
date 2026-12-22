@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useMemo } from 'react';
+import type React from 'react';
+import { createContext, useContext, useMemo } from 'react';
 import useSWR from 'swr';
 import { fetcher } from '../hooks/useApi';
 
@@ -29,22 +30,13 @@ const SettingsContext = createContext<SettingsContextType>({
 });
 
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
-  const { data, isLoading, mutate } = useSWR<PublicSettings>(
-    '/api/v1/settings/public',
-    fetcher,
-    { revalidateOnFocus: false }
-  );
+  const { data, isLoading, mutate } = useSWR<PublicSettings>('/api/v1/settings/public', fetcher, {
+    revalidateOnFocus: false,
+  });
 
-  const value = useMemo(
-    () => ({ settings: data, isLoading, mutate }),
-    [data, isLoading, mutate]
-  );
+  const value = useMemo(() => ({ settings: data, isLoading, mutate }), [data, isLoading, mutate]);
 
-  return (
-    <SettingsContext.Provider value={value}>
-      {children}
-    </SettingsContext.Provider>
-  );
+  return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
 }
 
 export function useSettings() {

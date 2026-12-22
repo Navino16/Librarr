@@ -1,12 +1,12 @@
-import logger from '../../logger';
-import { MetadataProvider } from './MetadataProvider';
-import { WorkMetadata, EditionData, MetadataSource } from './types';
-import { HardcoverProvider } from './HardcoverProvider';
-import { OpenLibraryProvider } from './OpenLibraryProvider';
-import { GoogleBooksProvider } from './GoogleBooksProvider';
-import type { MetadataProviderSettings } from '@server/types/settings';
+import logger from '../../logger.js';
+import type { MetadataProvider } from './MetadataProvider.js';
+import type { WorkMetadata, EditionData, MetadataSource } from './types.js';
+import { HardcoverProvider } from './HardcoverProvider.js';
+import { OpenLibraryProvider } from './OpenLibraryProvider.js';
+import { GoogleBooksProvider } from './GoogleBooksProvider.js';
+import type { MetadataProviderSettings } from '../../types/settings.js';
 
-export type { MetadataProviderSettings } from '@server/types/settings';
+export type { MetadataProviderSettings } from '../../types/settings.js';
 
 export const DEFAULT_METADATA_PROVIDERS: MetadataProviderSettings = {
   hardcover: { enabled: true },
@@ -81,10 +81,7 @@ export class MetadataResolver {
    * metadata, then each missing field is filled from the next available
    * provider in priority order.
    */
-  async resolveWork(
-    hardcoverId: string,
-    locale?: string
-  ): Promise<WorkMetadata | null> {
+  async resolveWork(hardcoverId: string, locale?: string): Promise<WorkMetadata | null> {
     // Get base metadata from the first enabled search provider
     const searchSources = this.config.priority.search;
     let base: WorkMetadata | null = null;
@@ -113,10 +110,8 @@ export class MetadataResolver {
 
     // Enrich missing fields from other providers by priority
     if (!base.description) {
-      const description = await this.resolveField(
-        'description',
-        this.config.priority.description,
-        (provider) => provider.getDescription(hardcoverId, locale)
+      const description = await this.resolveField('description', this.config.priority.description, (provider) =>
+        provider.getDescription(hardcoverId, locale)
       );
       if (description) {
         base.description = description;
@@ -124,10 +119,8 @@ export class MetadataResolver {
     }
 
     if (!base.coverUrl) {
-      const coverUrl = await this.resolveField(
-        'cover',
-        this.config.priority.cover,
-        (provider) => provider.getCover(hardcoverId)
+      const coverUrl = await this.resolveField('cover', this.config.priority.cover, (provider) =>
+        provider.getCover(hardcoverId)
       );
       if (coverUrl) {
         base.coverUrl = coverUrl;
@@ -135,10 +128,8 @@ export class MetadataResolver {
     }
 
     if (base.averageRating == null) {
-      const rating = await this.resolveField(
-        'ratings',
-        this.config.priority.ratings,
-        (provider) => provider.getRating(hardcoverId)
+      const rating = await this.resolveField('ratings', this.config.priority.ratings, (provider) =>
+        provider.getRating(hardcoverId)
       );
       if (rating != null) {
         base.averageRating = rating;
@@ -178,23 +169,18 @@ export class MetadataResolver {
       if (!provider) continue;
 
       try {
-        const editions = await provider.getEditions(
-          workIdentifiers,
-          language
-        );
+        const editions = await provider.getEditions(workIdentifiers, language);
         allEditions.push(...editions);
       } catch (e) {
-        logger.warn(
-          `MetadataResolver.fetchEditionsForRequest: ${source}.getEditions failed`,
-          { error: String(e), workIdentifiers }
-        );
+        logger.warn(`MetadataResolver.fetchEditionsForRequest: ${source}.getEditions failed`, {
+          error: String(e),
+          workIdentifiers,
+        });
       }
     }
 
     // Filter by format
-    const formatFiltered = allEditions.filter(
-      (ed) => ed.format === format
-    );
+    const formatFiltered = allEditions.filter((ed) => ed.format === format);
 
     // Filter by language: keep requested language, 'en' fallback, or unknown
     const langFiltered = formatFiltered.filter((ed) => {
@@ -217,10 +203,7 @@ export class MetadataResolver {
    *
    * Providers are tried in priority order; the first non-empty result wins.
    */
-  async search(
-    query: string,
-    locale?: string
-  ): Promise<WorkMetadata[]> {
+  async search(query: string, locale?: string): Promise<WorkMetadata[]> {
     const cleaned = query.replace(/[-\s]/g, '');
     const isIsbn = ISBN_REGEX.test(cleaned);
 
@@ -239,10 +222,11 @@ export class MetadataResolver {
           return results;
         }
       } catch (e) {
-        logger.warn(
-          `MetadataResolver.search: ${source} search failed, trying next`,
-          { error: String(e), query, isIsbn }
-        );
+        logger.warn(`MetadataResolver.search: ${source} search failed, trying next`, {
+          error: String(e),
+          query,
+          isIsbn,
+        });
       }
     }
 
@@ -270,10 +254,7 @@ export class MetadataResolver {
         const value = await getter(provider);
         if (value != null) return value;
       } catch (e) {
-        logger.warn(
-          `MetadataResolver.resolveField(${fieldType}): ${source} failed`,
-          { error: String(e) }
-        );
+        logger.warn(`MetadataResolver.resolveField(${fieldType}): ${source} failed`, { error: String(e) });
       }
     }
 
@@ -319,7 +300,7 @@ export class MetadataResolver {
       // Check if ANY of this edition's keys were already seen
       const isDuplicate = keys.some((key) => seen.has(key));
       if (!isDuplicate) {
-        keys.forEach((key) => seen.add(key));
+        for (const key of keys) seen.add(key);
         result.push(edition);
       }
     }

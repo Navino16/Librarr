@@ -1,28 +1,20 @@
-import { Router, Request, Response } from 'express';
-import dataSource from '../datasource';
-import { BookRequest } from '../entity/BookRequest';
-import { MusicRequest } from '../entity/MusicRequest';
-import { Work } from '../entity/Work';
-import { RequestStatus, WorkStatus } from '../constants/work';
-import {
-  Permission,
-  hasPermission,
-  getManageRequestPermission,
-  getAutoApprovePermission,
-} from '../lib/permissions';
-import { isAuthenticated } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { param, parseId, safeInt } from '../utils/params';
-import { getMetadataResolver } from '../lib/metadataResolverInstance';
-import {
-  processApprovedBookRequest,
-  processApprovedMusicRequest,
-} from '../lib/requestProcessor';
-import Settings from '../lib/settings';
-import { notifyEvent } from '../lib/notifications/router';
-import { NotificationType } from '../lib/notifications';
-import { resolveEffectiveQuota, getQuotaUsage } from '../lib/quota';
-import logger from '../logger';
+import { Router, type Request, type Response } from 'express';
+import dataSource from '../datasource.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { MusicRequest } from '../entity/MusicRequest.js';
+import { Work } from '../entity/Work.js';
+import { RequestStatus, WorkStatus } from '../constants/work.js';
+import { Permission, hasPermission, getManageRequestPermission, getAutoApprovePermission } from '../lib/permissions.js';
+import { isAuthenticated } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { param, parseId, safeInt } from '../utils/params.js';
+import { getMetadataResolver } from '../lib/metadataResolverInstance.js';
+import { processApprovedBookRequest, processApprovedMusicRequest } from '../lib/requestProcessor.js';
+import Settings from '../lib/settings.js';
+import { notifyEvent } from '../lib/notifications/router.js';
+import { NotificationType } from '../lib/notifications/index.js';
+import { resolveEffectiveQuota, getQuotaUsage } from '../lib/quota.js';
+import logger from '../logger.js';
 
 const router = Router();
 
@@ -48,9 +40,7 @@ router.get(
       isAdmin ||
       hasPermission(user.permissions, Permission.REQUEST_VIEW_EBOOK) ||
       hasPermission(user.permissions, Permission.REQUEST_VIEW_AUDIOBOOK);
-    const canViewMusic =
-      isAdmin ||
-      hasPermission(user.permissions, Permission.REQUEST_VIEW_MUSIC);
+    const canViewMusic = isAdmin || hasPermission(user.permissions, Permission.REQUEST_VIEW_MUSIC);
 
     // --------------- Book requests ---------------
     const bookRequestRepo = dataSource.getRepository(BookRequest);
@@ -242,8 +232,7 @@ router.post(
     }
 
     // Check request permission based on format
-    const requestPermission =
-      format === 'audiobook' ? Permission.REQUEST_AUDIOBOOK : Permission.REQUEST_EBOOK;
+    const requestPermission = format === 'audiobook' ? Permission.REQUEST_AUDIOBOOK : Permission.REQUEST_EBOOK;
     if (!hasPermission(user.permissions, requestPermission)) {
       return res.status(403).json({ error: 'You do not have permission to request this format' });
     }
@@ -283,8 +272,13 @@ router.post(
 
     // Validate requestedLanguage if provided (BCP 47 language tag)
     if (requestedLanguage !== undefined && requestedLanguage !== null && requestedLanguage !== '') {
-      if (typeof requestedLanguage !== 'string' || !/^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?$/.test(requestedLanguage)) {
-        return res.status(400).json({ error: 'requestedLanguage must be a valid BCP 47 language tag (e.g., "en", "fr", "en-US")' });
+      if (
+        typeof requestedLanguage !== 'string' ||
+        !/^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?$/.test(requestedLanguage)
+      ) {
+        return res
+          .status(400)
+          .json({ error: 'requestedLanguage must be a valid BCP 47 language tag (e.g., "en", "fr", "en-US")' });
       }
     }
 
@@ -471,12 +465,8 @@ router.post(
     // Fire notification
     notifyEvent(
       {
-        notificationType: isAutoApproved
-          ? NotificationType.MEDIA_AUTO_APPROVED
-          : NotificationType.MEDIA_PENDING,
-        subject: isAutoApproved
-          ? `Request Auto-Approved: ${work.title}`
-          : `New Request: ${work.title}`,
+        notificationType: isAutoApproved ? NotificationType.MEDIA_AUTO_APPROVED : NotificationType.MEDIA_PENDING,
+        subject: isAutoApproved ? `Request Auto-Approved: ${work.title}` : `New Request: ${work.title}`,
         message: `${user.username} requested ${format} of "${work.title}".`,
         media: {
           mediaType: 'book',
@@ -495,7 +485,7 @@ router.post(
     // Reload with relations for the response
     const result = await bookRequestRepo.findOne({
       where: { id: bookRequest.id },
-      relations: ['work', 'requestedBy'],
+      relations: { work: true, requestedBy: true },
     });
 
     return res.status(201).json(result);
@@ -516,7 +506,7 @@ router.get(
     const bookRequestRepo = dataSource.getRepository(BookRequest);
     const bookRequest = await bookRequestRepo.findOne({
       where: { id },
-      relations: ['work', 'requestedBy', 'modifiedBy'],
+      relations: { work: true, requestedBy: true, modifiedBy: true },
     });
 
     if (!bookRequest) {
@@ -524,7 +514,7 @@ router.get(
       const musicRequestRepo = dataSource.getRepository(MusicRequest);
       const musicRequest = await musicRequestRepo.findOne({
         where: { id },
-        relations: ['album', 'requestedBy', 'modifiedBy'],
+        relations: { album: true, requestedBy: true, modifiedBy: true },
       });
 
       if (!musicRequest) {
@@ -534,9 +524,7 @@ router.get(
       // Check visibility
       const user = req.user!;
       const isAdmin = hasPermission(user.permissions, Permission.ADMIN);
-      const canView =
-        isAdmin ||
-        hasPermission(user.permissions, Permission.REQUEST_VIEW_MUSIC);
+      const canView = isAdmin || hasPermission(user.permissions, Permission.REQUEST_VIEW_MUSIC);
       if (!canView && musicRequest.requestedBy?.id !== user.id) {
         return res.status(403).json({ error: 'Forbidden' });
       }
@@ -599,7 +587,7 @@ router.put(
     const bookRequestRepo = dataSource.getRepository(BookRequest);
     const bookRequest = await bookRequestRepo.findOne({
       where: { id },
-      relations: ['work', 'requestedBy'],
+      relations: { work: true, requestedBy: true },
     });
 
     if (!bookRequest) {
@@ -607,7 +595,7 @@ router.put(
       const musicRequestRepo = dataSource.getRepository(MusicRequest);
       const musicRequest = await musicRequestRepo.findOne({
         where: { id },
-        relations: ['album', 'requestedBy'],
+        relations: { album: true, requestedBy: true },
       });
 
       if (!musicRequest) {
@@ -638,17 +626,12 @@ router.put(
       }
 
       // Fire notification for music request status change
-      if (
-        status === RequestStatus.APPROVED ||
-        status === RequestStatus.DECLINED
-      ) {
+      if (status === RequestStatus.APPROVED || status === RequestStatus.DECLINED) {
         const albumTitle = musicRequest.album?.title || 'Unknown Album';
         notifyEvent(
           {
             notificationType:
-              status === RequestStatus.APPROVED
-                ? NotificationType.MEDIA_APPROVED
-                : NotificationType.MEDIA_DECLINED,
+              status === RequestStatus.APPROVED ? NotificationType.MEDIA_APPROVED : NotificationType.MEDIA_DECLINED,
             subject: `Request ${status === RequestStatus.APPROVED ? 'Approved' : 'Declined'}: ${albumTitle}`,
             message: `Your request for "${albumTitle}" has been ${status === RequestStatus.APPROVED ? 'approved' : 'declined'}.`,
             media: {
@@ -670,10 +653,7 @@ router.put(
     }
 
     // Permission check for book requests
-    const managePermission = getManageRequestPermission(
-      'book',
-      bookRequest.format
-    );
+    const managePermission = getManageRequestPermission('book', bookRequest.format);
     if (!hasPermission(user.permissions, managePermission)) {
       return res.status(403).json({ error: 'Forbidden — manage requests permission required' });
     }
@@ -703,17 +683,12 @@ router.put(
     }
 
     // Fire notification for book request status change
-    if (
-      status === RequestStatus.APPROVED ||
-      status === RequestStatus.DECLINED
-    ) {
+    if (status === RequestStatus.APPROVED || status === RequestStatus.DECLINED) {
       const workTitle = bookRequest.work?.title || 'Unknown Book';
       notifyEvent(
         {
           notificationType:
-            status === RequestStatus.APPROVED
-              ? NotificationType.MEDIA_APPROVED
-              : NotificationType.MEDIA_DECLINED,
+            status === RequestStatus.APPROVED ? NotificationType.MEDIA_APPROVED : NotificationType.MEDIA_DECLINED,
           subject: `Request ${status === RequestStatus.APPROVED ? 'Approved' : 'Declined'}: ${workTitle}`,
           message: `Your ${bookRequest.format} request for "${workTitle}" has been ${status === RequestStatus.APPROVED ? 'approved' : 'declined'}.`,
           media: {
@@ -734,7 +709,7 @@ router.put(
     // Reload with all relations
     const result = await bookRequestRepo.findOne({
       where: { id },
-      relations: ['work', 'requestedBy', 'modifiedBy'],
+      relations: { work: true, requestedBy: true, modifiedBy: true },
     });
 
     return res.json({ ...result, type: 'book' });
@@ -758,7 +733,7 @@ router.delete(
     const bookRequestRepo = dataSource.getRepository(BookRequest);
     const bookRequest = await bookRequestRepo.findOne({
       where: { id },
-      relations: ['work', 'requestedBy'],
+      relations: { work: true, requestedBy: true },
     });
 
     if (!bookRequest) {
@@ -766,7 +741,7 @@ router.delete(
       const musicRequestRepo = dataSource.getRepository(MusicRequest);
       const musicRequest = await musicRequestRepo.findOne({
         where: { id },
-        relations: ['album', 'requestedBy'],
+        relations: { album: true, requestedBy: true },
       });
 
       if (!musicRequest) {
@@ -775,10 +750,7 @@ router.delete(
 
       // Permission: owner or admin
       const isOwner = musicRequest.requestedBy?.id === user.id;
-      const canManage = hasPermission(
-        user.permissions,
-        Permission.MANAGE_REQUESTS_MUSIC
-      );
+      const canManage = hasPermission(user.permissions, Permission.MANAGE_REQUESTS_MUSIC);
       if (!isOwner && !isAdmin && !canManage) {
         return res.status(403).json({ error: 'Forbidden' });
       }
@@ -789,10 +761,7 @@ router.delete(
 
     // Permission: owner or admin/manager with manage permission
     const isOwner = bookRequest.requestedBy?.id === user.id;
-    const canManage = hasPermission(
-      user.permissions,
-      getManageRequestPermission('book', bookRequest.format)
-    );
+    const canManage = hasPermission(user.permissions, getManageRequestPermission('book', bookRequest.format));
     if (!isOwner && !isAdmin && !canManage) {
       return res.status(403).json({ error: 'Forbidden' });
     }
@@ -814,9 +783,7 @@ router.delete(
 // Helper: Update Work status when requests are removed or declined
 // ---------------------------------------------------------------------------
 
-async function updateWorkStatusAfterRequestChange(
-  workId: number
-): Promise<void> {
+async function updateWorkStatusAfterRequestChange(workId: number): Promise<void> {
   const workRepo = dataSource.getRepository(Work);
   const bookRequestRepo = dataSource.getRepository(BookRequest);
 
@@ -835,10 +802,7 @@ async function updateWorkStatusAfterRequestChange(
 
   // If no active requests and work was PENDING, reset to UNKNOWN
   // (unless it's already AVAILABLE or PARTIALLY_AVAILABLE)
-  if (
-    activeCount === 0 &&
-    (work.status === WorkStatus.PENDING || work.status === WorkStatus.PROCESSING)
-  ) {
+  if (activeCount === 0 && (work.status === WorkStatus.PENDING || work.status === WorkStatus.PROCESSING)) {
     work.status = WorkStatus.UNKNOWN;
     await workRepo.save(work);
   }

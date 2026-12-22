@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { StepNavigation } from './StepNavigation';
 
 interface Step2RequestTypesProps {
@@ -28,18 +28,14 @@ export const Step2RequestTypes: React.FC<Step2RequestTypesProps> = ({
           {t('optional')}
         </span>
       </div>
-      <p className="text-librarr-text-muted text-sm">
-        {t('requestTypesDescription')}
-      </p>
+      <p className="text-librarr-text-muted text-sm">{t('requestTypesDescription')}</p>
     </div>
     <div className="space-y-1">
       <label className="flex items-center gap-3 p-3 rounded-lg hover:bg-librarr-bg-lighter/30 transition-colors cursor-pointer">
         <input
           type="checkbox"
           checked={requestTypes.ebook}
-          onChange={(e) =>
-            setRequestTypes({ ...requestTypes, ebook: e.target.checked })
-          }
+          onChange={(e) => setRequestTypes({ ...requestTypes, ebook: e.target.checked })}
           className="rounded border-librarr-bg-lighter text-librarr-primary focus:ring-librarr-primary"
         />
         <span className="text-sm font-medium">{ts('enableEbookRequests')}</span>
@@ -48,14 +44,10 @@ export const Step2RequestTypes: React.FC<Step2RequestTypesProps> = ({
         <input
           type="checkbox"
           checked={requestTypes.audiobook}
-          onChange={(e) =>
-            setRequestTypes({ ...requestTypes, audiobook: e.target.checked })
-          }
+          onChange={(e) => setRequestTypes({ ...requestTypes, audiobook: e.target.checked })}
           className="rounded border-librarr-bg-lighter text-librarr-primary focus:ring-librarr-primary"
         />
-        <span className="text-sm font-medium">
-          {ts('enableAudiobookRequests')}
-        </span>
+        <span className="text-sm font-medium">{ts('enableAudiobookRequests')}</span>
       </label>
       <label className="flex items-center gap-3 p-3 rounded-lg cursor-not-allowed">
         <input

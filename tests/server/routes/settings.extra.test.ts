@@ -68,7 +68,7 @@ vi.mock('express', async (importOriginal) => {
 });
 
 vi.mock('express-rate-limit', () => ({
-  default: vi.fn(() => (_req: any, _res: any, next: any) => next()),
+  rateLimit: vi.fn(() => (_req: any, _res: any, next: any) => next()),
 }));
 
 vi.mock('bcrypt', () => ({
@@ -144,19 +144,29 @@ vi.mock('@server/api/metadata/MetadataResolver', () => ({
 }));
 
 vi.mock('@server/api/servarr/readarr', () => ({
-  default: vi.fn().mockImplementation(function (this: any) { this.testConnection = vi.fn().mockResolvedValue(true); }),
+  default: vi.fn().mockImplementation(function (this: any) {
+    this.testConnection = vi.fn().mockResolvedValue(true);
+  }),
 }));
 vi.mock('@server/api/servarr/lidarr', () => ({
-  default: vi.fn().mockImplementation(function (this: any) { this.testConnection = vi.fn().mockResolvedValue(true); }),
+  default: vi.fn().mockImplementation(function (this: any) {
+    this.testConnection = vi.fn().mockResolvedValue(true);
+  }),
 }));
 vi.mock('@server/api/audiobookshelf', () => ({
-  default: vi.fn().mockImplementation(function (this: any) { this.testConnection = vi.fn().mockResolvedValue(true); }),
+  default: vi.fn().mockImplementation(function (this: any) {
+    this.testConnection = vi.fn().mockResolvedValue(true);
+  }),
 }));
 vi.mock('@server/api/jellyfin', () => ({
-  default: vi.fn().mockImplementation(function (this: any) { this.testConnection = vi.fn().mockResolvedValue(true); }),
+  default: vi.fn().mockImplementation(function (this: any) {
+    this.testConnection = vi.fn().mockResolvedValue(true);
+  }),
 }));
 vi.mock('@server/api/plexapi', () => ({
-  default: vi.fn().mockImplementation(function (this: any) { this.testConnection = vi.fn().mockResolvedValue(true); }),
+  default: vi.fn().mockImplementation(function (this: any) {
+    this.testConnection = vi.fn().mockResolvedValue(true);
+  }),
 }));
 
 vi.mock('@server/job/schedule', () => ({
@@ -212,7 +222,13 @@ function settingsObj(overrides: Record<string, any> = {}) {
       hardcover: { enabled: true },
       openlibrary: { enabled: true },
       googlebooks: { enabled: true },
-      priority: { search: ['hardcover'], description: ['hardcover'], cover: ['hardcover'], editions: ['hardcover'], ratings: ['hardcover'] },
+      priority: {
+        search: ['hardcover'],
+        description: ['hardcover'],
+        cover: ['hardcover'],
+        editions: ['hardcover'],
+        ratings: ['hardcover'],
+      },
     },
     notifications: overrides.notifications ?? {
       agents: {},
@@ -305,17 +321,19 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     const handler = () => handlers['GET /notifications'];
 
     it('returns masked SMTP password', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        notifications: {
-          agents: {},
-          smtp: {
-            host: 'smtp.example.com',
-            port: 587,
-            authPass: 'my-secret-pass',
-            authUser: 'user@example.com',
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          notifications: {
+            agents: {},
+            smtp: {
+              host: 'smtp.example.com',
+              port: 587,
+              authPass: 'my-secret-pass',
+              authUser: 'user@example.com',
+            },
           },
-        },
-      }));
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq(), res);
@@ -325,17 +343,19 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     });
 
     it('returns empty authPass when not set', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        notifications: {
-          agents: {},
-          smtp: {
-            host: 'smtp.example.com',
-            port: 587,
-            authPass: '',
-            authUser: 'user@example.com',
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          notifications: {
+            agents: {},
+            smtp: {
+              host: 'smtp.example.com',
+              port: 587,
+              authPass: '',
+              authUser: 'user@example.com',
+            },
           },
-        },
-      }));
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq(), res);
@@ -375,11 +395,14 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
       mockGetInstance.mockReturnValue(s);
 
       const res = mockRes();
-      handler()(mockReq({
-        params: { agentId: 'discord' },
-        body: { enabled: true, types: 3, options: { webhookUrl: 'https://discord.com/webhook' } },
-        user: { id: 1 },
-      }), res);
+      handler()(
+        mockReq({
+          params: { agentId: 'discord' },
+          body: { enabled: true, types: 3, options: { webhookUrl: 'https://discord.com/webhook' } },
+          user: { id: 1 },
+        }),
+        res
+      );
 
       expect(mockSave).toHaveBeenCalled();
       expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ enabled: true, types: 3 }));
@@ -395,11 +418,14 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
       mockGetInstance.mockReturnValue(s);
 
       const res = mockRes();
-      handler()(mockReq({
-        params: { agentId: 'discord' },
-        body: { enabled: true },
-        user: { id: 1 },
-      }), res);
+      handler()(
+        mockReq({
+          params: { agentId: 'discord' },
+          body: { enabled: true },
+          user: { id: 1 },
+        }),
+        res
+      );
 
       expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ enabled: true }));
     });
@@ -409,11 +435,14 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
       mockGetInstance.mockReturnValue(s);
 
       const res = mockRes();
-      handler()(mockReq({
-        params: { agentId: 'email' },
-        body: { enabled: true, types: 1 },
-        user: { id: 1 },
-      }), res);
+      handler()(
+        mockReq({
+          params: { agentId: 'email' },
+          body: { enabled: true, types: 1 },
+          user: { id: 1 },
+        }),
+        res
+      );
 
       expect(mockSave).toHaveBeenCalled();
     });
@@ -428,11 +457,14 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
       mockGetInstance.mockReturnValue(s);
 
       const res = mockRes();
-      handler()(mockReq({
-        params: { agentId: 'webhook' },
-        body: { options: { url: 'http://new.com', newField: 'value' } },
-        user: { id: 1 },
-      }), res);
+      handler()(
+        mockReq({
+          params: { agentId: 'webhook' },
+          body: { options: { url: 'http://new.com', newField: 'value' } },
+          user: { id: 1 },
+        }),
+        res
+      );
 
       const returned = res.json.mock.calls[0][0];
       expect(returned.options.url).toBe('http://new.com');
@@ -452,18 +484,21 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
       mockGetInstance.mockReturnValue(s);
 
       const res = mockRes();
-      handler()(mockReq({
-        body: {
-          host: 'smtp.example.com',
-          port: 587,
-          secure: false,
-          authUser: 'user@example.com',
-          authPass: 'pass',
-          senderAddress: 'noreply@example.com',
-          senderName: 'Librarr',
-        },
-        user: { id: 1 },
-      }), res);
+      handler()(
+        mockReq({
+          body: {
+            host: 'smtp.example.com',
+            port: 587,
+            secure: false,
+            authUser: 'user@example.com',
+            authPass: 'pass',
+            senderAddress: 'noreply@example.com',
+            senderName: 'Librarr',
+          },
+          user: { id: 1 },
+        }),
+        res
+      );
 
       expect(mockSave).toHaveBeenCalled();
       const returned = res.json.mock.calls[0][0];
@@ -491,10 +526,13 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
       mockGetInstance.mockReturnValue(s);
 
       const res = mockRes();
-      handler()(mockReq({
-        body: { host: 'new-smtp.example.com' }, // only update host
-        user: { id: 1 },
-      }), res);
+      handler()(
+        mockReq({
+          body: { host: 'new-smtp.example.com' }, // only update host
+          user: { id: 1 },
+        }),
+        res
+      );
 
       const returned = res.json.mock.calls[0][0];
       expect(returned.host).toBe('new-smtp.example.com');
@@ -506,16 +544,29 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
       const s = settingsObj({
         notifications: {
           agents: {},
-          smtp: { host: 'smtp.ex.com', port: 587, secure: false, authUser: '', authPass: '', senderAddress: '', senderName: '', requireTls: false, allowSelfSigned: false },
+          smtp: {
+            host: 'smtp.ex.com',
+            port: 587,
+            secure: false,
+            authUser: '',
+            authPass: '',
+            senderAddress: '',
+            senderName: '',
+            requireTls: false,
+            allowSelfSigned: false,
+          },
         },
       });
       mockGetInstance.mockReturnValue(s);
 
       const res = mockRes();
-      handler()(mockReq({
-        body: { authPass: '' },
-        user: { id: 1 },
-      }), res);
+      handler()(
+        mockReq({
+          body: { authPass: '' },
+          user: { id: 1 },
+        }),
+        res
+      );
 
       const returned = res.json.mock.calls[0][0];
       expect(returned.authPass).toBe('');
@@ -539,11 +590,14 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     it('sends email test to recipientEmail from body', async () => {
       mockEmailAgentTest.mockResolvedValue(true);
       const res = mockRes();
-      await handler()(mockReq({
-        params: { agentId: 'email' },
-        body: { recipientEmail: 'test@test.com' },
-        user: { id: 1, email: 'user@test.com' },
-      }), res);
+      await handler()(
+        mockReq({
+          params: { agentId: 'email' },
+          body: { recipientEmail: 'test@test.com' },
+          user: { id: 1, email: 'user@test.com' },
+        }),
+        res
+      );
 
       expect(mockEmailAgentTest).toHaveBeenCalledWith('test@test.com');
       expect(res.json).toHaveBeenCalledWith({ success: true });
@@ -552,22 +606,28 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     it('falls back to user email for email test', async () => {
       mockEmailAgentTest.mockResolvedValue(true);
       const res = mockRes();
-      await handler()(mockReq({
-        params: { agentId: 'email' },
-        body: {},
-        user: { id: 1, email: 'user@test.com' },
-      }), res);
+      await handler()(
+        mockReq({
+          params: { agentId: 'email' },
+          body: {},
+          user: { id: 1, email: 'user@test.com' },
+        }),
+        res
+      );
 
       expect(mockEmailAgentTest).toHaveBeenCalledWith('user@test.com');
     });
 
     it('returns 400 when no email available for email test', async () => {
       const res = mockRes();
-      await handler()(mockReq({
-        params: { agentId: 'email' },
-        body: {},
-        user: { id: 1, email: undefined },
-      }), res);
+      await handler()(
+        mockReq({
+          params: { agentId: 'email' },
+          body: {},
+          user: { id: 1, email: undefined },
+        }),
+        res
+      );
 
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({ error: 'No recipient email provided' });
@@ -576,11 +636,14 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     it('tests discord agent', async () => {
       mockNotificationManagerTest.mockResolvedValue(true);
       const res = mockRes();
-      await handler()(mockReq({
-        params: { agentId: 'discord' },
-        body: {},
-        user: { id: 1 },
-      }), res);
+      await handler()(
+        mockReq({
+          params: { agentId: 'discord' },
+          body: {},
+          user: { id: 1 },
+        }),
+        res
+      );
 
       expect(mockNotificationManagerTest).toHaveBeenCalledWith('discord');
       expect(res.json).toHaveBeenCalledWith({ success: true });
@@ -589,11 +652,14 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     it('tests webhook agent', async () => {
       mockNotificationManagerTest.mockResolvedValue(false);
       const res = mockRes();
-      await handler()(mockReq({
-        params: { agentId: 'webhook' },
-        body: {},
-        user: { id: 1 },
-      }), res);
+      await handler()(
+        mockReq({
+          params: { agentId: 'webhook' },
+          body: {},
+          user: { id: 1 },
+        }),
+        res
+      );
 
       expect(res.json).toHaveBeenCalledWith({ success: false });
     });
@@ -607,12 +673,14 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     const handler = () => handlers['GET /servers-for-request'];
 
     it('returns ebook readarr servers', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        readarr: [
-          { id: 1, name: 'Readarr Books', contentType: 'ebook' },
-          { id: 2, name: 'Readarr Audio', contentType: 'audiobook' },
-        ],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          readarr: [
+            { id: 1, name: 'Readarr Books', contentType: 'ebook' },
+            { id: 2, name: 'Readarr Audio', contentType: 'audiobook' },
+          ],
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq({ query: { type: 'book', format: 'ebook' } }), res);
@@ -621,12 +689,14 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     });
 
     it('returns audiobook readarr servers', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        readarr: [
-          { id: 1, name: 'Readarr Books', contentType: 'ebook' },
-          { id: 2, name: 'Readarr Audio', contentType: 'audiobook' },
-        ],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          readarr: [
+            { id: 1, name: 'Readarr Books', contentType: 'ebook' },
+            { id: 2, name: 'Readarr Audio', contentType: 'audiobook' },
+          ],
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq({ query: { type: 'book', format: 'audiobook' } }), res);
@@ -635,11 +705,11 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     });
 
     it('returns lidarr servers for music', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        lidarr: [
-          { id: 1, name: 'Lidarr', isDefault: true },
-        ],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          lidarr: [{ id: 1, name: 'Lidarr', isDefault: true }],
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq({ query: { type: 'music' } }), res);
@@ -656,11 +726,11 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     });
 
     it('defaults to ebook when format is not audiobook', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        readarr: [
-          { id: 1, name: 'Readarr', contentType: 'ebook' },
-        ],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          readarr: [{ id: 1, name: 'Readarr', contentType: 'ebook' }],
+        })
+      );
 
       const res = mockRes();
       // format is not 'audiobook', so should default to 'ebook'
@@ -670,9 +740,11 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     });
 
     it('handles readarr without contentType (defaults to ebook)', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        readarr: [{ id: 1, name: 'Readarr' }], // no contentType field
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          readarr: [{ id: 1, name: 'Readarr' }], // no contentType field
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq({ query: { type: 'book', format: 'ebook' } }), res);
@@ -715,7 +787,10 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     it('returns 400 for issuerUrl with invalid protocol', () => {
       mockGetInstance.mockReturnValue(settingsObj());
       const res = mockRes();
-      handler()(mockReq({ body: { name: 'Test', issuerUrl: 'ftp://example.com', clientId: 'cid', clientSecret: 'cs' } }), res);
+      handler()(
+        mockReq({ body: { name: 'Test', issuerUrl: 'ftp://example.com', clientId: 'cid', clientSecret: 'cs' } }),
+        res
+      );
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({ error: 'Issuer URL must use https (or http for development)' });
     });
@@ -741,17 +816,20 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
       mockGetInstance.mockReturnValue(s);
 
       const res = mockRes();
-      handler()(mockReq({
-        body: {
-          name: 'Test Provider',
-          issuerUrl: 'https://accounts.example.com',
-          clientId: 'my-client-id',
-          clientSecret: 'my-client-secret',
-          scopes: 'openid email',
-          autoCreateUsers: true,
-          defaultPermissions: 8,
-        },
-      }), res);
+      handler()(
+        mockReq({
+          body: {
+            name: 'Test Provider',
+            issuerUrl: 'https://accounts.example.com',
+            clientId: 'my-client-id',
+            clientSecret: 'my-client-secret',
+            scopes: 'openid email',
+            autoCreateUsers: true,
+            defaultPermissions: 8,
+          },
+        }),
+        res
+      );
 
       expect(mockSave).toHaveBeenCalled();
       const returned = res.json.mock.calls[0][0];
@@ -766,14 +844,17 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
       mockGetInstance.mockReturnValue(s);
 
       const res = mockRes();
-      handler()(mockReq({
-        body: {
-          name: 'Test Provider',
-          issuerUrl: 'https://accounts.example.com',
-          clientId: 'cid',
-          clientSecret: 'cs',
-        },
-      }), res);
+      handler()(
+        mockReq({
+          body: {
+            name: 'Test Provider',
+            issuerUrl: 'https://accounts.example.com',
+            clientId: 'cid',
+            clientSecret: 'cs',
+          },
+        }),
+        res
+      );
 
       const returned = res.json.mock.calls[0][0];
       expect(returned.defaultPermissions).toBe(16);
@@ -797,7 +878,18 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
 
     it('updates provider fields', () => {
       const s = settingsObj({
-        oidcProviders: [{ id: 'p1', name: 'Old Name', issuerUrl: 'https://example.com', clientId: 'cid', clientSecret: 'cs', scopes: 'openid', autoCreateUsers: false, defaultPermissions: 8 }],
+        oidcProviders: [
+          {
+            id: 'p1',
+            name: 'Old Name',
+            issuerUrl: 'https://example.com',
+            clientId: 'cid',
+            clientSecret: 'cs',
+            scopes: 'openid',
+            autoCreateUsers: false,
+            defaultPermissions: 8,
+          },
+        ],
       });
       mockGetInstance.mockReturnValue(s);
 
@@ -812,7 +904,18 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
 
     it('does not update clientSecret when empty string', () => {
       const s = settingsObj({
-        oidcProviders: [{ id: 'p1', name: 'Provider', issuerUrl: 'https://example.com', clientId: 'cid', clientSecret: 'original-secret', scopes: 'openid', autoCreateUsers: false, defaultPermissions: 8 }],
+        oidcProviders: [
+          {
+            id: 'p1',
+            name: 'Provider',
+            issuerUrl: 'https://example.com',
+            clientId: 'cid',
+            clientSecret: 'original-secret',
+            scopes: 'openid',
+            autoCreateUsers: false,
+            defaultPermissions: 8,
+          },
+        ],
       });
       mockGetInstance.mockReturnValue(s);
 
@@ -825,7 +928,18 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
 
     it('returns 400 for invalid issuerUrl during update', () => {
       const s = settingsObj({
-        oidcProviders: [{ id: 'p1', name: 'Provider', issuerUrl: 'https://example.com', clientId: 'cid', clientSecret: 'cs', scopes: 'openid', autoCreateUsers: false, defaultPermissions: 8 }],
+        oidcProviders: [
+          {
+            id: 'p1',
+            name: 'Provider',
+            issuerUrl: 'https://example.com',
+            clientId: 'cid',
+            clientSecret: 'cs',
+            scopes: 'openid',
+            autoCreateUsers: false,
+            defaultPermissions: 8,
+          },
+        ],
       });
       mockGetInstance.mockReturnValue(s);
 
@@ -836,7 +950,18 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
 
     it('updates defaultPermissions stripping ADMIN bit', () => {
       const s = settingsObj({
-        oidcProviders: [{ id: 'p1', name: 'P', issuerUrl: 'https://example.com', clientId: 'cid', clientSecret: 'cs', scopes: 'openid', autoCreateUsers: false, defaultPermissions: 0 }],
+        oidcProviders: [
+          {
+            id: 'p1',
+            name: 'P',
+            issuerUrl: 'https://example.com',
+            clientId: 'cid',
+            clientSecret: 'cs',
+            scopes: 'openid',
+            autoCreateUsers: false,
+            defaultPermissions: 0,
+          },
+        ],
       });
       mockGetInstance.mockReturnValue(s);
 
@@ -978,9 +1103,11 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
 
     it('400 when trying to modify admin role', () => {
       // Permission is imported at top of file
-      mockGetInstance.mockReturnValue(settingsObj({
-        roles: [{ id: 1, name: 'Admin', permissions: Permission.ADMIN, isDefault: false }],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          roles: [{ id: 1, name: 'Admin', permissions: Permission.ADMIN, isDefault: false }],
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq({ params: { id: '1' }, body: { name: 'Hacked' } }), res);
@@ -989,9 +1116,11 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     });
 
     it('400 for empty name', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        roles: [{ id: 1, name: 'Reader', permissions: 8, isDefault: false }],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          roles: [{ id: 1, name: 'Reader', permissions: 8, isDefault: false }],
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq({ params: { id: '1' }, body: { name: '' } }), res);
@@ -1000,9 +1129,11 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     });
 
     it('400 for non-number permissions', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        roles: [{ id: 1, name: 'Reader', permissions: 8, isDefault: false }],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          roles: [{ id: 1, name: 'Reader', permissions: 8, isDefault: false }],
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq({ params: { id: '1' }, body: { permissions: 'bad' } }), res);
@@ -1068,9 +1199,11 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
 
     it('400 when trying to delete admin role', () => {
       // Permission is imported at top of file
-      mockGetInstance.mockReturnValue(settingsObj({
-        roles: [{ id: 1, name: 'Admin', permissions: Permission.ADMIN, isDefault: false }],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          roles: [{ id: 1, name: 'Admin', permissions: Permission.ADMIN, isDefault: false }],
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq({ params: { id: '1' } }), res);
@@ -1079,9 +1212,11 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     });
 
     it('400 when trying to delete default role', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        roles: [{ id: 1, name: 'Default Role', permissions: 8, isDefault: true }],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          roles: [{ id: 1, name: 'Default Role', permissions: 8, isDefault: true }],
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq({ params: { id: '1' } }), res);
@@ -1119,9 +1254,11 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     });
 
     it('400 when existing server for same contentType', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        readarr: [{ id: 1, hostname: 'existing', contentType: 'ebook' }],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          readarr: [{ id: 1, hostname: 'existing', contentType: 'ebook' }],
+        })
+      );
 
       const res = mockRes();
       handler()(mockReq({ body: { hostname: 'new', contentType: 'ebook' } }), res);
@@ -1154,19 +1291,23 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     const handler = () => handlers['PUT /readarr/:id'];
 
     it('400 for invalid contentType', () => {
-      mockGetInstance.mockReturnValue(settingsObj({ readarr: [{ id: 1, hostname: 'localhost', contentType: 'ebook' }] }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({ readarr: [{ id: 1, hostname: 'localhost', contentType: 'ebook' }] })
+      );
       const res = mockRes();
       handler()(mockReq({ params: { id: '1' }, body: { contentType: 'video' } }), res);
       expect(res.status).toHaveBeenCalledWith(400);
     });
 
     it('400 when changing to contentType that already has a server', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        readarr: [
-          { id: 1, hostname: 'localhost', contentType: 'ebook' },
-          { id: 2, hostname: 'other', contentType: 'audiobook' },
-        ],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          readarr: [
+            { id: 1, hostname: 'localhost', contentType: 'ebook' },
+            { id: 2, hostname: 'other', contentType: 'audiobook' },
+          ],
+        })
+      );
 
       const res = mockRes();
       // Try to change server 1 (ebook) to audiobook, but audiobook already exists
@@ -1287,24 +1428,35 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     const handler = () => handlers['POST /metadata-providers'];
 
     it('400 when all providers disabled', () => {
-      mockGetInstance.mockReturnValue(settingsObj({
-        metadataProviders: {
-          hardcover: { enabled: false },
-          openlibrary: { enabled: false },
-          googlebooks: { enabled: false },
-          priority: { search: ['hardcover'], description: ['hardcover'], cover: ['hardcover'], editions: ['hardcover'], ratings: ['hardcover'] },
-        },
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          metadataProviders: {
+            hardcover: { enabled: false },
+            openlibrary: { enabled: false },
+            googlebooks: { enabled: false },
+            priority: {
+              search: ['hardcover'],
+              description: ['hardcover'],
+              cover: ['hardcover'],
+              editions: ['hardcover'],
+              ratings: ['hardcover'],
+            },
+          },
+        })
+      );
 
       const res = mockRes();
-      handler()(mockReq({
-        body: {
-          hardcover: { enabled: false },
-          openlibrary: { enabled: false },
-          googlebooks: { enabled: false },
-        },
-        user: { id: 1 },
-      }), res);
+      handler()(
+        mockReq({
+          body: {
+            hardcover: { enabled: false },
+            openlibrary: { enabled: false },
+            googlebooks: { enabled: false },
+          },
+          user: { id: 1 },
+        }),
+        res
+      );
 
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({ error: 'At least one metadata provider must be enabled' });
@@ -1313,10 +1465,13 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     it('400 for invalid provider format', () => {
       mockGetInstance.mockReturnValue(settingsObj());
       const res = mockRes();
-      handler()(mockReq({
-        body: { hardcover: 'not-an-object' },
-        user: { id: 1 },
-      }), res);
+      handler()(
+        mockReq({
+          body: { hardcover: 'not-an-object' },
+          user: { id: 1 },
+        }),
+        res
+      );
 
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({ error: 'hardcover must be an object with an "enabled" boolean field' });
@@ -1325,10 +1480,13 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     it('400 when priority is not an object', () => {
       mockGetInstance.mockReturnValue(settingsObj());
       const res = mockRes();
-      handler()(mockReq({
-        body: { priority: 'invalid' },
-        user: { id: 1 },
-      }), res);
+      handler()(
+        mockReq({
+          body: { priority: 'invalid' },
+          user: { id: 1 },
+        }),
+        res
+      );
 
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({ error: 'priority must be an object' });
@@ -1337,10 +1495,13 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
     it('400 for invalid priority array', () => {
       mockGetInstance.mockReturnValue(settingsObj());
       const res = mockRes();
-      handler()(mockReq({
-        body: { priority: { search: ['invalid-source'] } },
-        user: { id: 1 },
-      }), res);
+      handler()(
+        mockReq({
+          body: { priority: { search: ['invalid-source'] } },
+          user: { id: 1 },
+        }),
+        res
+      );
 
       expect(res.status).toHaveBeenCalledWith(400);
       expect(res.json).toHaveBeenCalledWith({ error: expect.stringContaining('priority.search') });
@@ -1373,9 +1534,11 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
 
     it('resolves API key from existing server by serverId', async () => {
       mockValidateConnectionTarget.mockResolvedValue(null);
-      mockGetInstance.mockReturnValue(settingsObj({
-        readarr: [{ id: 5, hostname: 'localhost', port: 8787, apiKey: 'server-key' }],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          readarr: [{ id: 5, hostname: 'localhost', port: 8787, apiKey: 'server-key' }],
+        })
+      );
 
       const res = mockRes();
       await handler()(mockReq({ body: { hostname: 'localhost', port: 8787, serverId: 5 } }), res);
@@ -1405,9 +1568,11 @@ describe('routes/settings (extra — notifications, OIDC, roles branches)', () =
 
     it('resolves API key from existing lidarr server by serverId', async () => {
       mockValidateConnectionTarget.mockResolvedValue(null);
-      mockGetInstance.mockReturnValue(settingsObj({
-        lidarr: [{ id: 3, hostname: 'localhost', port: 8686, apiKey: 'lidarr-key' }],
-      }));
+      mockGetInstance.mockReturnValue(
+        settingsObj({
+          lidarr: [{ id: 3, hostname: 'localhost', port: 8686, apiKey: 'lidarr-key' }],
+        })
+      );
 
       const res = mockRes();
       await handler()(mockReq({ body: { hostname: 'localhost', port: 8686, serverId: 3 } }), res);

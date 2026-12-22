@@ -1,8 +1,8 @@
 import axios from 'axios';
-import ExternalApi from '../externalapi';
-import { AlbumResult, ArtistResult, ArtistSummary, TrackResult } from '../../models/Music';
-import cacheManager from '../../lib/cache';
-import logger from '../../logger';
+import ExternalApi from '../externalapi.js';
+import type { AlbumResult, ArtistResult, ArtistSummary, TrackResult } from '../../models/Music.js';
+import cacheManager from '../../lib/cache.js';
+import logger from '../../logger.js';
 
 interface MBSearchResponse<T> {
   count: number;
@@ -70,32 +70,23 @@ class MusicBrainzApi extends ExternalApi {
     });
   }
 
-  async searchAlbums(
-    query: string,
-    page = 1,
-    limit = 20
-  ): Promise<{ results: AlbumResult[]; totalResults: number }> {
+  async searchAlbums(query: string, page = 1, limit = 20): Promise<{ results: AlbumResult[]; totalResults: number }> {
     const cacheKey = `mb-search-album:${query}:${page}`;
     const cached = cacheManager.get<{ results: AlbumResult[]; totalResults: number }>(cacheKey);
     if (cached) return cached;
 
     try {
       const offset = (page - 1) * limit;
-      const data = await this.get<MBSearchResponse<MBReleaseGroup>>(
-        '/release-group',
-        {
-          params: {
-            query,
-            offset: offset.toString(),
-            limit: limit.toString(),
-            fmt: 'json',
-          },
-        }
-      );
+      const data = await this.get<MBSearchResponse<MBReleaseGroup>>('/release-group', {
+        params: {
+          query,
+          offset: offset.toString(),
+          limit: limit.toString(),
+          fmt: 'json',
+        },
+      });
 
-      const results: AlbumResult[] = (data['release-groups'] || []).map((rg) =>
-        this.mapReleaseGroup(rg)
-      );
+      const results: AlbumResult[] = (data['release-groups'] || []).map((rg) => this.mapReleaseGroup(rg));
 
       await this.verifyCoverArts(results);
 
@@ -114,10 +105,9 @@ class MusicBrainzApi extends ExternalApi {
     if (cached) return cached;
 
     try {
-      const rg = await this.get<MBReleaseGroup>(
-        `/release-group/${mbid}`,
-        { params: { inc: 'artist-credits+tags', fmt: 'json' } }
-      );
+      const rg = await this.get<MBReleaseGroup>(`/release-group/${mbid}`, {
+        params: { inc: 'artist-credits+tags', fmt: 'json' },
+      });
 
       const result = this.mapReleaseGroup(rg);
 
@@ -137,10 +127,9 @@ class MusicBrainzApi extends ExternalApi {
     if (cached) return cached;
 
     try {
-      const artist = await this.get<MBArtist>(
-        `/artist/${mbid}`,
-        { params: { inc: 'release-groups+tags', fmt: 'json' } }
-      );
+      const artist = await this.get<MBArtist>(`/artist/${mbid}`, {
+        params: { inc: 'release-groups+tags', fmt: 'json' },
+      });
 
       const topAlbums = artist['release-groups']
         ?.filter((rg) => rg['primary-type'] === 'Album')
@@ -180,21 +169,16 @@ class MusicBrainzApi extends ExternalApi {
     if (cached) return cached;
 
     try {
-      const data = await this.get<MBSearchResponse<MBReleaseGroup>>(
-        '/release-group',
-        {
-          params: {
-            artist: mbid,
-            type: 'album',
-            limit: limit.toString(),
-            fmt: 'json',
-          },
-        }
-      );
+      const data = await this.get<MBSearchResponse<MBReleaseGroup>>('/release-group', {
+        params: {
+          artist: mbid,
+          type: 'album',
+          limit: limit.toString(),
+          fmt: 'json',
+        },
+      });
 
-      const results = (data['release-groups'] || []).map((rg) =>
-        this.mapReleaseGroup(rg)
-      );
+      const results = (data['release-groups'] || []).map((rg) => this.mapReleaseGroup(rg));
 
       await this.verifyCoverArts(results);
 
@@ -213,24 +197,20 @@ class MusicBrainzApi extends ExternalApi {
 
     try {
       // First get releases for this release group
-      const data = await this.get<MBSearchResponse<{ id: string }>>(
-        '/release',
-        {
-          params: {
-            'release-group': releaseGroupId,
-            limit: '1',
-            fmt: 'json',
-          },
-        }
-      );
+      const data = await this.get<MBSearchResponse<{ id: string }>>('/release', {
+        params: {
+          'release-group': releaseGroupId,
+          limit: '1',
+          fmt: 'json',
+        },
+      });
 
       if (!data.releases?.length) return [];
 
       // Then get tracks for the first release
-      const release = await this.get<MBRelease>(
-        `/release/${data.releases[0].id}`,
-        { params: { inc: 'recordings', fmt: 'json' } }
-      );
+      const release = await this.get<MBRelease>(`/release/${data.releases[0].id}`, {
+        params: { inc: 'recordings', fmt: 'json' },
+      });
 
       const tracks: TrackResult[] = [];
       for (const medium of release.media || []) {

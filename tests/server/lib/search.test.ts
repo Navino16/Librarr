@@ -260,10 +260,7 @@ describe('unifiedSearch', () => {
 
     const result = await unifiedSearch('test', 1, 'book');
 
-    expect(logger.error).toHaveBeenCalledWith(
-      'Unified search error',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Unified search error', expect.any(Object));
     expect(result.results).toHaveLength(0);
   });
 
@@ -352,9 +349,7 @@ describe('unifiedSearch', () => {
 
     const album = makeAlbumResult();
     mockSearchAlbums.mockResolvedValue({ results: [album], totalResults: 1 });
-    vi.mocked(enrichWithMedia).mockResolvedValue([
-      { ...album, media: { id: 1, status: 5, requests: [] } },
-    ]);
+    vi.mocked(enrichWithMedia).mockResolvedValue([{ ...album, media: { id: 1, status: 5, requests: [] } }]);
     vi.mocked(isMusicFullyAvailable).mockReturnValue(true);
 
     const result = await unifiedSearch('test', 1, 'music');

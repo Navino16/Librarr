@@ -38,7 +38,7 @@ test.describe('Authentication', () => {
     await page.getByRole('button', { name: 'Sign In' }).click();
 
     // Should stay on login page with error message
-    await expect(page.getByRole('alert').filter({ hasText: /./  })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: /./ })).toBeVisible();
     await expect(page).toHaveURL('/login');
   });
 

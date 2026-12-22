@@ -132,10 +132,7 @@ describe('enrichWithMedia', () => {
       const result = await enrichWithMedia(books, 'book');
 
       expect(result).toEqual(books);
-      expect(logger.warn).toHaveBeenCalledWith(
-        'enrichWithMedia failed, returning unenriched',
-        expect.any(Object)
-      );
+      expect(logger.warn).toHaveBeenCalledWith('enrichWithMedia failed, returning unenriched', expect.any(Object));
     });
 
     it('should skip when no goodreadsId present', async () => {

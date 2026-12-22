@@ -1,13 +1,13 @@
-import { Router, Request, Response } from 'express';
-import crypto from 'crypto';
+import { Router, type Request, type Response } from 'express';
+import crypto from 'node:crypto';
 import { In } from 'typeorm';
-import dataSource from '../datasource';
-import { BookRequest } from '../entity/BookRequest';
-import { Work } from '../entity/Work';
-import { RequestStatus } from '../constants/work';
-import { asyncHandler } from '../middleware/asyncHandler';
-import Settings from '../lib/settings';
-import logger from '../logger';
+import dataSource from '../datasource.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { Work } from '../entity/Work.js';
+import { RequestStatus } from '../constants/work.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import Settings from '../lib/settings.js';
+import logger from '../logger.js';
 
 const router = Router();
 
@@ -113,7 +113,7 @@ router.post(
         work: { id: work.id },
         status: In([RequestStatus.APPROVED]),
       },
-      relations: ['work'],
+      relations: { work: true },
     });
 
     if (activeRequests.length === 0) {

@@ -1,9 +1,9 @@
 import { IsNull, LessThan, Not } from 'typeorm';
-import dataSource from '../datasource';
-import { BookRequest } from '../entity/BookRequest';
-import { MusicRequest } from '../entity/MusicRequest';
-import { RequestStatus } from '../constants/work';
-import logger from '../logger';
+import dataSource from '../datasource.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { MusicRequest } from '../entity/MusicRequest.js';
+import { RequestStatus } from '../constants/work.js';
+import logger from '../logger.js';
 
 // Requests with stale download data older than this many hours are reset
 const STALE_HOURS = 6;
@@ -36,9 +36,7 @@ export async function downloadSyncReset(): Promise<void> {
       req.downloadTimeLeft = undefined;
     }
     await bookRequestRepo.save(staleBookRequests);
-    logger.info(
-      `Download sync reset: cleared stale download data on ${staleBookRequests.length} book request(s)`
-    );
+    logger.info(`Download sync reset: cleared stale download data on ${staleBookRequests.length} book request(s)`);
   }
 
   // Reset stale MusicRequests
@@ -58,9 +56,7 @@ export async function downloadSyncReset(): Promise<void> {
       req.downloadTimeLeft = undefined;
     }
     await musicRequestRepo.save(staleMusicRequests);
-    logger.info(
-      `Download sync reset: cleared stale download data on ${staleMusicRequests.length} music request(s)`
-    );
+    logger.info(`Download sync reset: cleared stale download data on ${staleMusicRequests.length} music request(s)`);
   }
 
   if (staleBookRequests.length === 0 && staleMusicRequests.length === 0) {

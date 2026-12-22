@@ -77,7 +77,7 @@ describe('EmailAgent — sendToUser()', () => {
       expect.objectContaining({
         to: 'reader@example.com',
         subject: 'Now Available',
-      }),
+      })
     );
   });
 });
@@ -95,7 +95,7 @@ describe('EmailAgent — test()', () => {
       expect.objectContaining({
         to: 'admin@example.com',
         subject: 'Librarr Test Notification',
-      }),
+      })
     );
   });
 });
@@ -135,7 +135,7 @@ describe('EmailAgent — createTransport options', () => {
     expect(mockedCreateTransport).toHaveBeenCalledWith(
       expect.objectContaining({
         auth: { user: 'user', pass: 'pass' },
-      }),
+      })
     );
   });
 
@@ -146,7 +146,7 @@ describe('EmailAgent — createTransport options', () => {
     expect(mockedCreateTransport).toHaveBeenCalledWith(
       expect.objectContaining({
         auth: undefined,
-      }),
+      })
     );
   });
 
@@ -154,18 +154,14 @@ describe('EmailAgent — createTransport options', () => {
     mockSmtp({ port: 0 });
     await emailAgent.test('a@b.com');
 
-    expect(mockedCreateTransport).toHaveBeenCalledWith(
-      expect.objectContaining({ port: 587 }),
-    );
+    expect(mockedCreateTransport).toHaveBeenCalledWith(expect.objectContaining({ port: 587 }));
   });
 
   it('uses configured port', async () => {
     mockSmtp({ port: 465 });
     await emailAgent.test('a@b.com');
 
-    expect(mockedCreateTransport).toHaveBeenCalledWith(
-      expect.objectContaining({ port: 465 }),
-    );
+    expect(mockedCreateTransport).toHaveBeenCalledWith(expect.objectContaining({ port: 465 }));
   });
 
   it('sets tls.rejectUnauthorized=false when allowSelfSigned', async () => {
@@ -175,7 +171,7 @@ describe('EmailAgent — createTransport options', () => {
     expect(mockedCreateTransport).toHaveBeenCalledWith(
       expect.objectContaining({
         tls: { rejectUnauthorized: false },
-      }),
+      })
     );
   });
 });
@@ -191,7 +187,7 @@ describe('EmailAgent — from header', () => {
     expect(mockSendMail).toHaveBeenCalledWith(
       expect.objectContaining({
         from: '"My App" <app@example.com>',
-      }),
+      })
     );
   });
 
@@ -202,7 +198,7 @@ describe('EmailAgent — from header', () => {
     expect(mockSendMail).toHaveBeenCalledWith(
       expect.objectContaining({
         from: 'app@example.com',
-      }),
+      })
     );
   });
 });
@@ -259,7 +255,7 @@ describe('EmailAgent — HTML template', () => {
         media: { mediaType: 'Ebook', title: 'Test Book', coverUrl: 'https://img.example.com/cover.jpg' },
       },
       user,
-      {} as UserSettings,
+      {} as UserSettings
     );
 
     const html = getHtml();
@@ -278,7 +274,7 @@ describe('EmailAgent — HTML template', () => {
         media: { mediaType: 'Ebook', title: 'Test Book' },
       },
       user,
-      {} as UserSettings,
+      {} as UserSettings
     );
 
     expect(getHtml()).not.toContain('<img');
@@ -295,7 +291,7 @@ describe('EmailAgent — HTML template', () => {
         media: { mediaType: 'Audiobook', title: 'Project Hail Mary' },
       },
       user,
-      {} as UserSettings,
+      {} as UserSettings
     );
 
     const html = getHtml();
@@ -321,7 +317,7 @@ describe('EmailAgent — HTML template', () => {
         message: 'Hello & "goodbye"',
       },
       user,
-      {} as UserSettings,
+      {} as UserSettings
     );
 
     const html = getHtml();

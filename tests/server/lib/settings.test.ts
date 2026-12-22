@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import fs from 'fs';
-import { writeFile } from 'fs/promises';
+import fs from 'node:fs';
+import { writeFile } from 'node:fs/promises';
 
 vi.mock('fs');
 vi.mock('fs/promises');
@@ -31,7 +31,7 @@ const mockedMkdirSync = vi.mocked(fs.mkdirSync);
 const mockedWriteFile = vi.mocked(writeFile);
 
 function resetSingleton() {
-  (Settings as any)['instance'] = undefined;
+  (Settings as any).instance = undefined;
 }
 
 beforeEach(() => {
@@ -94,9 +94,7 @@ describe('Settings — load()', () => {
     );
 
     const settings = Settings.getInstance();
-    expect(settings.metadataProviders.priority.search).toEqual([
-      'openlibrary',
-    ]);
+    expect(settings.metadataProviders.priority.search).toEqual(['openlibrary']);
     // Other priority keys come from defaults
     expect(settings.metadataProviders.priority.ratings).toEqual(['hardcover']);
   });
@@ -107,10 +105,7 @@ describe('Settings — load()', () => {
 
     const settings = Settings.getInstance();
     expect(settings.main.appTitle).toBe('Librarr');
-    expect(logger.error).toHaveBeenCalledWith(
-      'Failed to load settings file',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Failed to load settings file', expect.any(Object));
   });
 
   it('returns defaultSettings and logs when readFileSync throws', () => {
@@ -136,10 +131,7 @@ describe('Settings — save()', () => {
 
     settings.save();
     await vi.waitFor(() => {
-      expect(mockedMkdirSync).toHaveBeenCalledWith(
-        expect.stringContaining('config'),
-        { recursive: true }
-      );
+      expect(mockedMkdirSync).toHaveBeenCalledWith(expect.stringContaining('config'), { recursive: true });
     });
   });
 
@@ -153,11 +145,9 @@ describe('Settings — save()', () => {
 
     settings.save();
     await vi.waitFor(() => {
-      expect(mockedWriteFile).toHaveBeenCalledWith(
-        expect.stringContaining('settings.json'),
-        expect.any(String),
-        { mode: 0o600 }
-      );
+      expect(mockedWriteFile).toHaveBeenCalledWith(expect.stringContaining('settings.json'), expect.any(String), {
+        mode: 0o600,
+      });
     });
   });
 
@@ -171,10 +161,7 @@ describe('Settings — save()', () => {
 
     settings.save();
     await vi.waitFor(() => {
-      expect(logger.error).toHaveBeenCalledWith(
-        'Failed to save settings file',
-        expect.any(Object)
-      );
+      expect(logger.error).toHaveBeenCalledWith('Failed to save settings file', expect.any(Object));
     });
   });
 
@@ -189,10 +176,7 @@ describe('Settings — save()', () => {
     });
 
     settings.save();
-    expect(logger.error).toHaveBeenCalledWith(
-      'Failed to create config directory',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Failed to create config directory', expect.any(Object));
   });
 });
 
@@ -304,9 +288,7 @@ describe('Settings — public getter', () => {
 
   it('bookEnabled is true when hardcoverToken is defined', () => {
     mockedExistsSync.mockReturnValue(true);
-    mockedReadFileSync.mockReturnValue(
-      JSON.stringify({ main: { hardcoverToken: 'token123' } })
-    );
+    mockedReadFileSync.mockReturnValue(JSON.stringify({ main: { hardcoverToken: 'token123' } }));
 
     const settings = Settings.getInstance();
     expect(settings.public.bookEnabled).toBe(true);

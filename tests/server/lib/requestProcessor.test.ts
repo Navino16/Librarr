@@ -156,9 +156,7 @@ describe('requestProcessor', () => {
 
     it('returns null when serverId exists but format has no servers', () => {
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [
-          { id: 1, contentType: 'audiobook', isDefault: false },
-        ],
+        readarr: [{ id: 1, contentType: 'audiobook', isDefault: false }],
       } as any);
 
       const result = selectReadarrServer('ebook', 1);
@@ -194,7 +192,7 @@ describe('requestProcessor', () => {
     function setupRepos(requestRepo = makeRepo(), workRepo = makeRepo(), editionRepo = makeRepo()) {
       vi.mocked(dataSource.getRepository)
         .mockReturnValueOnce(requestRepo as any) // BookRequest
-        .mockReturnValueOnce(workRepo as any)     // Work
+        .mockReturnValueOnce(workRepo as any) // Work
         .mockReturnValueOnce(editionRepo as any); // Edition (from persistEditions)
       return { requestRepo, workRepo, editionRepo };
     }
@@ -212,22 +210,30 @@ describe('requestProcessor', () => {
         .mockReturnValueOnce(editionRepo as any);
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books', metadataProfileId: 1 }],
+        readarr: [
+          {
+            id: 1,
+            contentType: 'ebook',
+            isDefault: true,
+            apiKey: 'k',
+            activeProfileId: 1,
+            activeDirectory: '/books',
+            metadataProfileId: 1,
+          },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockResolvedValue([
         { isbn13: '9781234567890', title: 'Test', format: 'ebook', language: 'en', source: 'hardcover' },
       ]);
-      mockLookupBook.mockResolvedValue([
-        { author: { foreignAuthorId: 'author-1' }, title: 'Test Book' },
-      ]);
+      mockLookupBook.mockResolvedValue([{ author: { foreignAuthorId: 'author-1' }, title: 'Test Book' }]);
       mockAddBook.mockResolvedValue({ id: 42 });
 
       await processApprovedBookRequest(request as any);
 
       expect(requestRepo.findOne).toHaveBeenCalledWith({
         where: { id: 1 },
-        relations: ['work'],
+        relations: { work: true },
       });
     });
 
@@ -242,9 +248,11 @@ describe('requestProcessor', () => {
 
       await processApprovedBookRequest(request as any);
 
-      expect(vi.mocked(logger.error).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('request not found')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.error)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('request not found'))
+      ).toBe(true);
     });
 
     it('returns when no Readarr server configured for the format', async () => {
@@ -257,9 +265,11 @@ describe('requestProcessor', () => {
 
       await processApprovedBookRequest(request as any);
 
-      expect(vi.mocked(logger.info).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('no Readarr server configured')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.info)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('no Readarr server configured'))
+      ).toBe(true);
       // Should not save (no status change)
       expect(requestRepo.save).not.toHaveBeenCalled();
     });
@@ -269,7 +279,9 @@ describe('requestProcessor', () => {
       const { requestRepo } = setupRepos();
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books' }],
+        readarr: [
+          { id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books' },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockResolvedValue([]);
@@ -285,15 +297,23 @@ describe('requestProcessor', () => {
       const { requestRepo: _requestRepo, workRepo: _workRepo } = setupRepos();
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books', metadataProfileId: 1 }],
+        readarr: [
+          {
+            id: 1,
+            contentType: 'ebook',
+            isDefault: true,
+            apiKey: 'k',
+            activeProfileId: 1,
+            activeDirectory: '/books',
+            metadataProfileId: 1,
+          },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockResolvedValue([
         { isbn13: '9781234567890', title: 'Ed', format: 'ebook', language: 'en', source: 'hardcover' },
       ]);
-      mockLookupBook.mockResolvedValue([
-        { author: { foreignAuthorId: 'a1' }, title: 'T' },
-      ]);
+      mockLookupBook.mockResolvedValue([{ author: { foreignAuthorId: 'a1' }, title: 'T' }]);
       mockAddBook.mockResolvedValue({ id: 99 });
 
       await processApprovedBookRequest(request as any);
@@ -306,15 +326,23 @@ describe('requestProcessor', () => {
       const { requestRepo: _requestRepo, workRepo: _workRepo } = setupRepos();
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books', metadataProfileId: 1 }],
+        readarr: [
+          {
+            id: 1,
+            contentType: 'ebook',
+            isDefault: true,
+            apiKey: 'k',
+            activeProfileId: 1,
+            activeDirectory: '/books',
+            metadataProfileId: 1,
+          },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockResolvedValue([
         { isbn13: undefined, isbn10: undefined, title: 'Ed', format: 'ebook', language: 'en', source: 'hardcover' },
       ]);
-      mockLookupBook.mockResolvedValue([
-        { author: { foreignAuthorId: 'a1' }, title: 'T' },
-      ]);
+      mockLookupBook.mockResolvedValue([{ author: { foreignAuthorId: 'a1' }, title: 'T' }]);
       mockAddBook.mockResolvedValue({ id: 99 });
 
       await processApprovedBookRequest(request as any);
@@ -327,7 +355,17 @@ describe('requestProcessor', () => {
       const { requestRepo: _requestRepo } = setupRepos();
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books', metadataProfileId: 1 }],
+        readarr: [
+          {
+            id: 1,
+            contentType: 'ebook',
+            isDefault: true,
+            apiKey: 'k',
+            activeProfileId: 1,
+            activeDirectory: '/books',
+            metadataProfileId: 1,
+          },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockResolvedValue([
@@ -339,9 +377,13 @@ describe('requestProcessor', () => {
       await processApprovedBookRequest(request as any);
 
       expect(request.status).toBe(5); // FAILED
-      expect(vi.mocked(logger.error).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('could not resolve foreignAuthorId')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.error)
+          .mock.calls.some(
+            (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('could not resolve foreignAuthorId')
+          )
+      ).toBe(true);
     });
 
     it('addBook to Readarr and updates request with tracking info', async () => {
@@ -349,15 +391,23 @@ describe('requestProcessor', () => {
       const { requestRepo, workRepo: _workRepo } = setupRepos();
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books', metadataProfileId: 1 }],
+        readarr: [
+          {
+            id: 1,
+            contentType: 'ebook',
+            isDefault: true,
+            apiKey: 'k',
+            activeProfileId: 1,
+            activeDirectory: '/books',
+            metadataProfileId: 1,
+          },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockResolvedValue([
         { isbn13: '9781234567890', title: 'Ed', format: 'ebook', language: 'en', source: 'hardcover' },
       ]);
-      mockLookupBook.mockResolvedValue([
-        { author: { foreignAuthorId: 'a1' }, title: 'Book Title' },
-      ]);
+      mockLookupBook.mockResolvedValue([{ author: { foreignAuthorId: 'a1' }, title: 'Book Title' }]);
       mockAddBook.mockResolvedValue({ id: 42 });
 
       await processApprovedBookRequest(request as any);
@@ -376,15 +426,23 @@ describe('requestProcessor', () => {
       const { requestRepo: _requestRepo, workRepo } = setupRepos();
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books', metadataProfileId: 1 }],
+        readarr: [
+          {
+            id: 1,
+            contentType: 'ebook',
+            isDefault: true,
+            apiKey: 'k',
+            activeProfileId: 1,
+            activeDirectory: '/books',
+            metadataProfileId: 1,
+          },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockResolvedValue([
         { isbn13: '9781234567890', title: 'Ed', format: 'ebook', language: 'en', source: 'hardcover' },
       ]);
-      mockLookupBook.mockResolvedValue([
-        { author: { foreignAuthorId: 'a1' }, title: 'T' },
-      ]);
+      mockLookupBook.mockResolvedValue([{ author: { foreignAuthorId: 'a1' }, title: 'T' }]);
       mockAddBook.mockResolvedValue({ id: 42 });
 
       await processApprovedBookRequest(request as any);
@@ -403,7 +461,17 @@ describe('requestProcessor', () => {
         .mockReturnValueOnce(workRepo as any);
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books', metadataProfileId: 1 }],
+        readarr: [
+          {
+            id: 1,
+            contentType: 'ebook',
+            isDefault: true,
+            apiKey: 'k',
+            activeProfileId: 1,
+            activeDirectory: '/books',
+            metadataProfileId: 1,
+          },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockRejectedValue(new Error('metadata crash'));
@@ -411,9 +479,11 @@ describe('requestProcessor', () => {
       await processApprovedBookRequest(request as any);
 
       expect(request.status).toBe(5); // FAILED
-      expect(vi.mocked(logger.error).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('unexpected error')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.error)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('unexpected error'))
+      ).toBe(true);
     });
 
     it('handles save error in catch block (double try/catch)', async () => {
@@ -428,7 +498,17 @@ describe('requestProcessor', () => {
         .mockReturnValueOnce(workRepo as any);
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books', metadataProfileId: 1 }],
+        readarr: [
+          {
+            id: 1,
+            contentType: 'ebook',
+            isDefault: true,
+            apiKey: 'k',
+            activeProfileId: 1,
+            activeDirectory: '/books',
+            metadataProfileId: 1,
+          },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockRejectedValue(new Error('boom'));
@@ -436,9 +516,7 @@ describe('requestProcessor', () => {
       await processApprovedBookRequest(request as any);
 
       // Both error logs: unexpected error + failed to save failed status
-      const errorLogs = vi.mocked(logger.error).mock.calls.filter(
-        (c: unknown[]) => typeof c[0] === 'string'
-      );
+      const errorLogs = vi.mocked(logger.error).mock.calls.filter((c: unknown[]) => typeof c[0] === 'string');
       expect(errorLogs.some((c: unknown[]) => (c[0] as string).includes('unexpected error'))).toBe(true);
       expect(errorLogs.some((c: unknown[]) => (c[0] as string).includes('failed to save failed status'))).toBe(true);
     });
@@ -448,7 +526,17 @@ describe('requestProcessor', () => {
       const { requestRepo: _requestRepo } = setupRepos();
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books', metadataProfileId: 1 }],
+        readarr: [
+          {
+            id: 1,
+            contentType: 'ebook',
+            isDefault: true,
+            apiKey: 'k',
+            activeProfileId: 1,
+            activeDirectory: '/books',
+            metadataProfileId: 1,
+          },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockResolvedValue([
@@ -458,9 +546,11 @@ describe('requestProcessor', () => {
 
       await processApprovedBookRequest(request as any);
 
-      expect(vi.mocked(logger.warn).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Readarr lookup failed')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.warn)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('Readarr lookup failed'))
+      ).toBe(true);
 
       // Since foreignAuthorId couldn't be resolved, should fail
       expect(request.status).toBe(5); // FAILED
@@ -471,16 +561,24 @@ describe('requestProcessor', () => {
       const { requestRepo: _requestRepo, workRepo: _workRepo } = setupRepos();
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books', metadataProfileId: 1 }],
+        readarr: [
+          {
+            id: 1,
+            contentType: 'ebook',
+            isDefault: true,
+            apiKey: 'k',
+            activeProfileId: 1,
+            activeDirectory: '/books',
+            metadataProfileId: 1,
+          },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockResolvedValue([
         { isbn13: '111', title: 'English', format: 'ebook', language: 'en', source: 'hardcover' },
         { isbn13: '222', title: 'French', format: 'ebook', language: 'fr', source: 'hardcover' },
       ]);
-      mockLookupBook.mockResolvedValue([
-        { author: { foreignAuthorId: 'a1' }, title: 'T' },
-      ]);
+      mockLookupBook.mockResolvedValue([{ author: { foreignAuthorId: 'a1' }, title: 'T' }]);
       mockAddBook.mockResolvedValue({ id: 42 });
 
       await processApprovedBookRequest(request as any);
@@ -494,16 +592,24 @@ describe('requestProcessor', () => {
       const { requestRepo: _requestRepo, workRepo: _workRepo } = setupRepos();
 
       vi.mocked(Settings.getInstance).mockReturnValue({
-        readarr: [{ id: 1, contentType: 'ebook', isDefault: true, apiKey: 'k', activeProfileId: 1, activeDirectory: '/books', metadataProfileId: 1 }],
+        readarr: [
+          {
+            id: 1,
+            contentType: 'ebook',
+            isDefault: true,
+            apiKey: 'k',
+            activeProfileId: 1,
+            activeDirectory: '/books',
+            metadataProfileId: 1,
+          },
+        ],
       } as any);
 
       mockFetchEditionsForRequest.mockResolvedValue([
         { isbn13: '111', title: 'French', format: 'ebook', language: 'fr', source: 'hardcover' },
         { isbn13: '222', title: 'English', format: 'ebook', language: 'en', source: 'hardcover' },
       ]);
-      mockLookupBook.mockResolvedValue([
-        { author: { foreignAuthorId: 'a1' }, title: 'T' },
-      ]);
+      mockLookupBook.mockResolvedValue([{ author: { foreignAuthorId: 'a1' }, title: 'T' }]);
       mockAddBook.mockResolvedValue({ id: 42 });
 
       await processApprovedBookRequest(request as any);
@@ -520,9 +626,11 @@ describe('requestProcessor', () => {
     it('logs warn (not yet implemented)', async () => {
       await processApprovedMusicRequest({} as any);
 
-      expect(vi.mocked(logger.warn).mock.calls.some(
-        (c: unknown[]) => typeof c[0] === 'string' && c[0].includes('not yet implemented')
-      )).toBe(true);
+      expect(
+        vi
+          .mocked(logger.warn)
+          .mock.calls.some((c: unknown[]) => typeof c[0] === 'string' && c[0].includes('not yet implemented'))
+      ).toBe(true);
     });
   });
 });

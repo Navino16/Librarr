@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { StepNavigation } from './StepNavigation';
 
 interface Step6LidarrProps {
@@ -20,13 +20,7 @@ interface Step6LidarrProps {
   setTestLoading?: unknown;
 }
 
-export const Step6Lidarr: React.FC<Step6LidarrProps> = ({
-  onNext,
-  onBack,
-  t,
-  ts,
-  tc,
-}) => {
+export const Step6Lidarr: React.FC<Step6LidarrProps> = ({ onNext, onBack, t, ts, tc }) => {
   return (
     <div className="space-y-4">
       <div>
@@ -40,8 +34,18 @@ export const Step6Lidarr: React.FC<Step6LidarrProps> = ({
       </div>
 
       <div className="card p-8 text-center">
-        <svg className="w-10 h-10 mx-auto text-librarr-text-muted mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
+        <svg
+          className="w-10 h-10 mx-auto text-librarr-text-muted mb-3"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
         </svg>
         <p className="text-librarr-text-muted text-sm">{ts('lidarrComingSoonDescription')}</p>
       </div>

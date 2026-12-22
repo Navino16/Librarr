@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import useSWR, { useSWRConfig } from 'swr';
 import Modal from '../Common/Modal';
@@ -66,19 +66,16 @@ export default function RequestModal({
   const t = useTranslations('requestModal');
 
   // Fetch quota
-  const { data: quota } = useSWR<UserQuotaResponse>(
-    user?.id && open ? `/api/v1/user/${user.id}/quota` : null,
-    fetcher
-  );
+  const { data: quota } = useSWR<UserQuotaResponse>(user?.id && open ? `/api/v1/user/${user.id}/quota` : null, fetcher);
   const ebookQuota = quota?.ebook;
   const audiobookQuota = quota?.audiobook;
-  const ebookQuotaExceeded = ebookQuota?.limit !== null && ebookQuota?.limit !== undefined && ebookQuota?.remaining === 0;
-  const audiobookQuotaExceeded = audiobookQuota?.limit !== null && audiobookQuota?.limit !== undefined && audiobookQuota?.remaining === 0;
+  const ebookQuotaExceeded =
+    ebookQuota?.limit !== null && ebookQuota?.limit !== undefined && ebookQuota?.remaining === 0;
+  const audiobookQuotaExceeded =
+    audiobookQuota?.limit !== null && audiobookQuota?.limit !== undefined && audiobookQuota?.remaining === 0;
   const quotaExceeded = ebookQuotaExceeded && audiobookQuotaExceeded;
   const [selectedFormat, setSelectedFormat] = useState<BookFormat | null>(defaultFormat ?? null);
-  const [selectedLanguage, setSelectedLanguage] = useState(
-    () => user?.settings?.locale || 'en'
-  );
+  const [selectedLanguage, setSelectedLanguage] = useState(() => user?.settings?.locale || 'en');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -124,7 +121,7 @@ export default function RequestModal({
       ? selectedFormat
       : defaultFormat && availableFormats.includes(defaultFormat)
         ? defaultFormat
-        : availableFormats[0] ?? null;
+        : (availableFormats[0] ?? null);
 
   // Format status labels for display
   const formatStatusLabel = useCallback(
@@ -132,10 +129,7 @@ export default function RequestModal({
       if (fmt === 'ebook' && ebookAvailable) return t('statusAvailable');
       if (fmt === 'audiobook' && audiobookAvailable) return t('statusAvailable');
       const req = existingRequests.find(
-        (r) =>
-          r.format === fmt &&
-          (r.status === RequestStatus.PENDING ||
-            r.status === RequestStatus.APPROVED)
+        (r) => r.format === fmt && (r.status === RequestStatus.PENDING || r.status === RequestStatus.APPROVED)
       );
       if (req) return t('statusRequested');
       return null;
@@ -149,14 +143,12 @@ export default function RequestModal({
     setError('');
     try {
       // Build the payload: for "both", submit two separate requests
-      const formats: string[] =
-        effectiveSelected === 'both' ? ['ebook', 'audiobook'] : [effectiveSelected];
+      const formats: string[] = effectiveSelected === 'both' ? ['ebook', 'audiobook'] : [effectiveSelected];
 
       for (const fmt of formats) {
         const payload: Record<string, unknown> = {
           format: fmt,
-          requestedLanguage:
-            selectedLanguage !== 'any' ? selectedLanguage : undefined,
+          requestedLanguage: selectedLanguage !== 'any' ? selectedLanguage : undefined,
         };
         if (workId) {
           payload.workId = workId;
@@ -204,22 +196,42 @@ export default function RequestModal({
                 className="object-cover"
                 fallback={
                   <div className="w-full h-full flex items-center justify-center text-librarr-text-muted">
-                    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+                    <svg
+                      className="w-6 h-6"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
                   </div>
                 }
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-librarr-text-muted">
-                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+                <svg
+                  className="w-6 h-6"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
               </div>
             )}
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="font-semibold text-sm leading-snug truncate">{title}</h3>
             {authors && authors.length > 0 && (
-              <p className="text-xs text-librarr-text-muted mt-0.5 truncate">
-                {authors.join(', ')}
-              </p>
+              <p className="text-xs text-librarr-text-muted mt-0.5 truncate">{authors.join(', ')}</p>
             )}
           </div>
         </div>
@@ -227,9 +239,7 @@ export default function RequestModal({
         {/* Format selector */}
         {availableFormats.length > 0 ? (
           <div>
-            <label className="block text-sm font-medium text-librarr-text-muted mb-2">
-              {t('chooseFormat')}
-            </label>
+            <label className="block text-sm font-medium text-librarr-text-muted mb-2">{t('chooseFormat')}</label>
             <div
               className={`grid gap-2 ${
                 availableFormats.length === 1
@@ -252,11 +262,7 @@ export default function RequestModal({
                         : 'border-librarr-bg-lighter bg-librarr-bg-light text-librarr-text-muted hover:text-librarr-text'
                     }`}
                   >
-                    {fmt === 'ebook'
-                      ? t('formatEbook')
-                      : fmt === 'audiobook'
-                        ? t('formatAudiobook')
-                        : t('formatBoth')}
+                    {fmt === 'ebook' ? t('formatEbook') : fmt === 'audiobook' ? t('formatAudiobook') : t('formatBoth')}
                   </button>
                 );
               })}
@@ -323,9 +329,7 @@ export default function RequestModal({
 
         {/* Language selector */}
         <div>
-          <label className="block text-sm font-medium text-librarr-text-muted mb-2">
-            {t('selectLanguage')}
-          </label>
+          <label className="block text-sm font-medium text-librarr-text-muted mb-2">{t('selectLanguage')}</label>
           <select
             className="input-field w-full"
             value={selectedLanguage}
@@ -342,8 +346,18 @@ export default function RequestModal({
         {/* Quota warning */}
         {(ebookQuotaExceeded || audiobookQuotaExceeded) && (
           <div className="px-3 py-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-start gap-2">
-            <svg className="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+            <svg
+              className="w-4 h-4 shrink-0 mt-0.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
             </svg>
             <div className="space-y-0.5">
               {ebookQuotaExceeded && ebookQuota && (
@@ -377,9 +391,7 @@ export default function RequestModal({
             disabled={!effectiveSelected || loading || availableFormats.length === 0 || quotaExceeded}
             className="btn-primary disabled:opacity-50 flex items-center gap-2"
           >
-            {loading && (
-              <div className="animate-spin rounded-full h-3.5 w-3.5 border-t-2 border-b-2 border-white" />
-            )}
+            {loading && <div className="animate-spin rounded-full h-3.5 w-3.5 border-t-2 border-b-2 border-white" />}
             {loading ? t('requesting') : t('submit')}
           </button>
         </div>

@@ -1,8 +1,9 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import type React from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
-import { User } from '../../context/UserContext';
+import type { User } from '../../context/UserContext';
 import { apiPost } from '../../hooks/useApi';
 
 interface UserDropdownProps {
@@ -37,9 +38,7 @@ export default function UserDropdown({ user }: UserDropdownProps) {
 
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        const items = menuRef.current?.querySelectorAll<HTMLElement>(
-          'a[role="menuitem"], button[role="menuitem"]'
-        );
+        const items = menuRef.current?.querySelectorAll<HTMLElement>('a[role="menuitem"], button[role="menuitem"]');
         if (!items || items.length === 0) return;
 
         const current = document.activeElement;
@@ -60,9 +59,7 @@ export default function UserDropdown({ user }: UserDropdownProps) {
   // Focus first menu item when opening
   useEffect(() => {
     if (open && menuRef.current) {
-      const first = menuRef.current.querySelector<HTMLElement>(
-        'a[role="menuitem"], button[role="menuitem"]'
-      );
+      const first = menuRef.current.querySelector<HTMLElement>('a[role="menuitem"], button[role="menuitem"]');
       first?.focus();
     }
   }, [open]);

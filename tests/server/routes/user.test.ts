@@ -85,7 +85,7 @@ vi.mock('express', async (importOriginal) => {
 });
 
 vi.mock('express-rate-limit', () => ({
-  default: vi.fn(() => (_req: any, _res: any, next: any) => next()),
+  rateLimit: vi.fn(() => (_req: any, _res: any, next: any) => next()),
 }));
 
 vi.mock('bcrypt', () => ({
@@ -220,9 +220,7 @@ describe('routes/user', () => {
       const res = mockRes();
       await handler(req, res);
 
-      expect(mockUserRepo.findAndCount).toHaveBeenCalledWith(
-        expect.objectContaining({ take: 100 })
-      );
+      expect(mockUserRepo.findAndCount).toHaveBeenCalledWith(expect.objectContaining({ take: 100 }));
     });
   });
 

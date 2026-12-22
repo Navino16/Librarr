@@ -7,42 +7,42 @@ import {
   OneToMany,
   OneToOne,
 } from 'typeorm';
-import { UserType } from '../constants/user';
-import { BookRequest } from './BookRequest';
-import { MusicRequest } from './MusicRequest';
-import { Issue } from './Issue';
-import { UserSettings } from './UserSettings';
+import { UserType } from '../constants/user.js';
+import { BookRequest } from './BookRequest.js';
+import { MusicRequest } from './MusicRequest.js';
+import { Issue } from './Issue.js';
+import { UserSettings } from './UserSettings.js';
 
 @Entity()
 export class User {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ unique: true, nullable: true })
+  @Column({ type: 'varchar', unique: true, nullable: true })
   email?: string;
 
-  @Column()
+  @Column({ type: 'varchar' })
   username: string;
 
-  @Column({ nullable: true, select: false })
+  @Column({ type: 'varchar', nullable: true, select: false })
   password?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   jellyfinUserId?: string;
 
-  @Column({ nullable: true, select: false })
+  @Column({ type: 'varchar', nullable: true, select: false })
   jellyfinToken?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   plexId?: string;
 
-  @Column({ nullable: true, select: false })
+  @Column({ type: 'varchar', nullable: true, select: false })
   plexToken?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   oidcSub?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   oidcIssuer?: string;
 
   @Column({ type: 'integer', default: UserType.LOCAL })
@@ -51,7 +51,7 @@ export class User {
   @Column({ type: 'integer', default: 0 })
   permissions: number;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   avatar?: string;
 
   @Column({ nullable: true, type: 'integer' })
@@ -63,22 +63,35 @@ export class User {
   @Column({ nullable: true, type: 'integer' })
   musicQuotaLimit?: number;
 
-  @Column({ nullable: true, select: false })
+  @Column({ type: 'varchar', nullable: true, select: false })
   resetPasswordGuid?: string;
 
   @Column({ nullable: true, type: 'datetime', select: false })
   resetPasswordExpiry?: Date;
 
-  @OneToMany(() => BookRequest, (request) => request.requestedBy)
+  @OneToMany(
+    () => BookRequest,
+    (request) => request.requestedBy
+  )
   bookRequests: BookRequest[];
 
-  @OneToMany(() => MusicRequest, (request) => request.requestedBy)
+  @OneToMany(
+    () => MusicRequest,
+    (request) => request.requestedBy
+  )
   musicRequests: MusicRequest[];
 
-  @OneToMany(() => Issue, (issue) => issue.createdBy)
+  @OneToMany(
+    () => Issue,
+    (issue) => issue.createdBy
+  )
   issues: Issue[];
 
-  @OneToOne(() => UserSettings, (settings) => settings.user, { cascade: true })
+  @OneToOne(
+    () => UserSettings,
+    (settings) => settings.user,
+    { cascade: true }
+  )
   settings?: UserSettings;
 
   @CreateDateColumn()

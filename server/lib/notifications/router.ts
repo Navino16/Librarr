@@ -1,9 +1,9 @@
-import dataSource from '../../datasource';
-import { User } from '../../entity/User';
-import { UserSettings } from '../../entity/UserSettings';
-import { Permission, getAllowedNotificationTypes } from '../permissions';
-import notificationManager, { NotificationPayload, NotificationType } from './index';
-import logger from '../../logger';
+import dataSource from '../../datasource.js';
+import { User } from '../../entity/User.js';
+import { UserSettings } from '../../entity/UserSettings.js';
+import { Permission, getAllowedNotificationTypes } from '../permissions.js';
+import notificationManager, { type NotificationPayload, NotificationType } from './index.js';
+import logger from '../../logger.js';
 
 /**
  * Resolve which users should receive a notification based on event type.
@@ -17,10 +17,7 @@ function getManagePermissionForFormat(format?: string): number {
   return Permission.MANAGE_REQUESTS_EBOOK;
 }
 
-async function resolveTargetUsers(
-  payload: NotificationPayload,
-  excludeUserIds: number[] = []
-): Promise<User[]> {
+async function resolveTargetUsers(payload: NotificationPayload, excludeUserIds: number[] = []): Promise<User[]> {
   const userRepo = dataSource.getRepository(User);
   const type = payload.notificationType;
 
@@ -98,10 +95,7 @@ async function resolveTargetUsers(
  * Main entry point for dispatching notifications.
  * Sends to global agents and all registered per-user agents.
  */
-export async function notifyEvent(
-  payload: NotificationPayload,
-  excludeUserIds: number[] = []
-): Promise<void> {
+export async function notifyEvent(payload: NotificationPayload, excludeUserIds: number[] = []): Promise<void> {
   // 1. Global agents (Discord, Webhook)
   notificationManager.sendNotification(payload).catch((e) => {
     logger.error('Global notification dispatch failed', { error: e });

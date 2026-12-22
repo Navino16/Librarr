@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { NotificationAgent, NotificationPayload } from '../index';
-import Settings from '../../settings';
-import logger from '../../../logger';
+import type { NotificationAgent, NotificationPayload } from '../index.js';
+import Settings from '../../settings.js';
+import logger from '../../../logger.js';
 
 class WebhookAgent implements NotificationAgent {
   id = 'webhook';
@@ -30,17 +30,21 @@ class WebhookAgent implements NotificationAgent {
     if (!this.webhookUrl || !this.isValidUrl(this.webhookUrl)) return false;
 
     try {
-      await axios.post(this.webhookUrl, {
-        notification_type: payload.notificationType,
-        subject: payload.subject,
-        message: payload.message,
-        media: payload.media,
-        request: payload.request,
-        issue: payload.issue,
-      }, {
-        headers: { 'Content-Type': 'application/json' },
-        timeout: 10000,
-      });
+      await axios.post(
+        this.webhookUrl,
+        {
+          notification_type: payload.notificationType,
+          subject: payload.subject,
+          message: payload.message,
+          media: payload.media,
+          request: payload.request,
+          issue: payload.issue,
+        },
+        {
+          headers: { 'Content-Type': 'application/json' },
+          timeout: 10000,
+        }
+      );
 
       return true;
     } catch (e) {

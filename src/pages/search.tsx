@@ -1,4 +1,3 @@
-import React from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
 import useSWR from 'swr';
@@ -16,7 +15,9 @@ export default function SearchPage() {
   const router = useRouter();
   const { settings } = useSettings();
   const { query, type } = router.query;
-  const bookEnabled = (settings?.bookEnabled ?? true) && (settings?.enableEbookRequests !== false || settings?.enableAudiobookRequests !== false);
+  const bookEnabled =
+    (settings?.bookEnabled ?? true) &&
+    (settings?.enableEbookRequests !== false || settings?.enableAudiobookRequests !== false);
   const musicEnabled = settings?.enableMusicRequests !== false;
   const tabs = allTabs.filter((tab) => {
     if (tab.key === 'book' && !bookEnabled) return false;
@@ -26,33 +27,27 @@ export default function SearchPage() {
   const t = useTranslations('search');
 
   // Derive active tab directly from URL — no state needed
-  const rawTab = typeof type === 'string' ? type as TabType : 'all';
+  const rawTab = typeof type === 'string' ? (type as TabType) : 'all';
   const activeTab: TabType =
-    (!bookEnabled && rawTab === 'book') || (!musicEnabled && rawTab === 'music')
-      ? 'all'
-      : rawTab;
+    (!bookEnabled && rawTab === 'book') || (!musicEnabled && rawTab === 'music') ? 'all' : rawTab;
 
   const setActiveTab = (tab: TabType) => {
-    router.push(
-      { pathname: '/search', query: { ...(query ? { query: query as string } : {}), type: tab } }
-    );
+    router.push({ pathname: '/search', query: { ...(query ? { query: query as string } : {}), type: tab } });
   };
 
-  const searchUrl = query
-    ? `/api/v1/search?query=${encodeURIComponent(query as string)}&type=${activeTab}`
-    : null;
+  const searchUrl = query ? `/api/v1/search?query=${encodeURIComponent(query as string)}&type=${activeTab}` : null;
 
   const { data, isLoading } = useSWR<SearchResponse>(searchUrl, fetcher);
 
   return (
     <>
       <Head>
-        <title>{t('title')} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {t('title')} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
-        <h1 className="text-2xl font-bold mb-6">
-          {query ? t('resultsFor', { query: query as string }) : t('title')}
-        </h1>
+        <h1 className="text-2xl font-bold mb-6">{query ? t('resultsFor', { query: query as string }) : t('title')}</h1>
 
         {/* Tab filter */}
         <div className="flex gap-1 mb-6 bg-librarr-bg-light rounded-lg p-1 w-fit">
@@ -62,9 +57,7 @@ export default function SearchPage() {
               onClick={() => setActiveTab(key)}
               aria-current={activeTab === key ? 'true' : undefined}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                activeTab === key
-                  ? 'bg-librarr-primary text-white'
-                  : 'text-librarr-text-muted hover:text-librarr-text'
+                activeTab === key ? 'bg-librarr-primary text-white' : 'text-librarr-text-muted hover:text-librarr-text'
               }`}
             >
               {t(labelKey)}
@@ -80,9 +73,7 @@ export default function SearchPage() {
           <LoadingSpinner />
         ) : data?.results?.length ? (
           <>
-            <p className="text-sm text-librarr-text-muted mb-4">
-              {t('resultsFound', { count: data.totalResults })}
-            </p>
+            <p className="text-sm text-librarr-text-muted mb-4">{t('resultsFound', { count: data.totalResults })}</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8 gap-4">
               {data.results.map((result, index) => {
                 if (result.type === 'book' && result.book) {

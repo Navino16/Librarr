@@ -1,4 +1,3 @@
-import React from 'react';
 import Head from 'next/head';
 import useSWR from 'swr';
 import { useTranslations } from 'next-intl';
@@ -8,27 +7,21 @@ import { fetcher } from '../hooks/useApi';
 import { useTrendingBooks, useTrendingMusic } from '../hooks/useDiscover';
 import MediaSlider from '../components/MediaSlider';
 import MediaCard from '../components/MediaCard';
-import {
-  WorkStatus,
-} from '../types/api';
-import type {
-  RecentRequestItem,
-} from '../types/api';
+import { WorkStatus } from '../types/api';
+import type { RecentRequestItem } from '../types/api';
 
 export default function HomePage() {
   const { settings } = useSettings();
   const { user } = useUser();
   const t = useTranslations('home');
 
-  const booksEnabled = !!settings?.bookEnabled && (settings.enableEbookRequests !== false || settings.enableAudiobookRequests !== false);
+  const booksEnabled =
+    !!settings?.bookEnabled && (settings.enableEbookRequests !== false || settings.enableAudiobookRequests !== false);
   const musicEnabled = settings?.enableMusicRequests !== false;
   const hideAvailable = settings?.hideAvailable ?? false;
   const books = useTrendingBooks(booksEnabled);
   const music = useTrendingMusic(musicEnabled);
-  const { data: recentData } = useSWR<{ results: RecentRequestItem[] }>(
-    '/api/v1/discover/recent',
-    fetcher
-  );
+  const { data: recentData } = useSWR<{ results: RecentRequestItem[] }>('/api/v1/discover/recent', fetcher);
 
   // Deduplicate requests by work ID so each book appears only once
   const dedupeByWork = (items: RecentRequestItem[]) => {
@@ -56,16 +49,16 @@ export default function HomePage() {
   };
 
   const recentlyAdded = recentData?.results
-    ? dedupeByWork(recentData.results.filter(
-        (r) => (r.work?.status === WorkStatus.AVAILABLE || r.work?.status === WorkStatus.PARTIALLY_AVAILABLE) && (!hideAvailable || !isFullyAvailable(r))
-      ))
+    ? dedupeByWork(
+        recentData.results.filter(
+          (r) =>
+            (r.work?.status === WorkStatus.AVAILABLE || r.work?.status === WorkStatus.PARTIALLY_AVAILABLE) &&
+            (!hideAvailable || !isFullyAvailable(r))
+        )
+      )
     : undefined;
   const recentRequests = recentData?.results
-    ? dedupeByWork(
-        hideAvailable
-          ? recentData.results.filter((r) => !isFullyAvailable(r))
-          : recentData.results
-      )
+    ? dedupeByWork(hideAvailable ? recentData.results.filter((r) => !isFullyAvailable(r)) : recentData.results)
     : undefined;
 
   return (
@@ -78,42 +71,39 @@ export default function HomePage() {
           <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2">
             {t('welcomeBack', { username: user?.username ?? '' })}
           </h1>
-          <p className="text-librarr-text-muted">
-            {t('discoverDescription')}
-          </p>
+          <p className="text-librarr-text-muted">{t('discoverDescription')}</p>
         </div>
 
         <div className="space-y-8">
           {/* Skeleton loading */}
-          {!recentData && books.items.length === 0 && music.items.length === 0 && (
-            <>
-              {[1, 2].map((section) => (
-                <div key={section} className="mb-8">
-                  <div className="h-6 w-48 bg-librarr-bg-lighter rounded animate-pulse mb-4" />
-                  <div className="flex gap-4 overflow-hidden">
-                    {Array.from({ length: 8 }).map((_, i) => (
-                      <div key={i} className="shrink-0 w-36 sm:w-40">
-                        <div className="aspect-[2/3] bg-librarr-bg-lighter rounded-lg animate-pulse mb-2" />
-                        <div className="h-4 bg-librarr-bg-lighter rounded animate-pulse mb-1 w-3/4" />
-                        <div className="h-3 bg-librarr-bg-lighter rounded animate-pulse w-1/2" />
-                      </div>
-                    ))}
-                  </div>
+          {!recentData &&
+            books.items.length === 0 &&
+            music.items.length === 0 &&
+            [1, 2].map((section) => (
+              <div key={section} className="mb-8">
+                <div className="h-6 w-48 bg-librarr-bg-lighter rounded animate-pulse mb-4" />
+                <div className="flex gap-4 overflow-hidden">
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <div key={i} className="shrink-0 w-36 sm:w-40">
+                      <div className="aspect-[2/3] bg-librarr-bg-lighter rounded-lg animate-pulse mb-2" />
+                      <div className="h-4 bg-librarr-bg-lighter rounded animate-pulse mb-1 w-3/4" />
+                      <div className="h-3 bg-librarr-bg-lighter rounded animate-pulse w-1/2" />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </>
-          )}
+              </div>
+            ))}
 
           {/* Empty state when no sliders have content */}
           {recentData &&
-           (!recentRequests || recentRequests.length === 0) &&
-           (!recentlyAdded || recentlyAdded.length === 0) &&
-           books.items.length === 0 &&
-           music.items.length === 0 && (
-            <div className="card p-8 text-center text-librarr-text-muted">
-              <p>{t('noMedia')}</p>
-            </div>
-          )}
+            (!recentRequests || recentRequests.length === 0) &&
+            (!recentlyAdded || recentlyAdded.length === 0) &&
+            books.items.length === 0 &&
+            music.items.length === 0 && (
+              <div className="card p-8 text-center text-librarr-text-muted">
+                <p>{t('noMedia')}</p>
+              </div>
+            )}
 
           {recentRequests && recentRequests.length > 0 && (
             <MediaSlider title={t('recentRequests')}>
@@ -125,10 +115,14 @@ export default function HomePage() {
                   title={item.work.title}
                   coverUrl={item.work.coverUrl}
                   status={item.work.status}
-                  requests={item.requests ?? [{
-                    format: item.request.format,
-                    status: item.request.status,
-                  }]}
+                  requests={
+                    item.requests ?? [
+                      {
+                        format: item.request.format,
+                        status: item.request.status,
+                      },
+                    ]
+                  }
                   ebookAvailable={item.work.ebookAvailable}
                   audiobookAvailable={item.work.audiobookAvailable}
                 />
@@ -146,10 +140,14 @@ export default function HomePage() {
                   title={item.work.title}
                   coverUrl={item.work.coverUrl}
                   status={item.work.status}
-                  requests={item.requests ?? [{
-                    format: item.request.format,
-                    status: item.request.status,
-                  }]}
+                  requests={
+                    item.requests ?? [
+                      {
+                        format: item.request.format,
+                        status: item.request.status,
+                      },
+                    ]
+                  }
                   ebookAvailable={item.work.ebookAvailable}
                   audiobookAvailable={item.work.audiobookAvailable}
                 />

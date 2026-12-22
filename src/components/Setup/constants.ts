@@ -19,8 +19,28 @@ export const ALL_STEPS: StepDef[] = [
 export const jellyfinDefaults = { hostname: '', port: 8096, useSsl: false, baseUrl: '' };
 export const plexDefaults = { hostname: '', port: 32400, useSsl: false, token: '' };
 export const absDefaults = { hostname: '', port: 13378, useSsl: false, apiKey: '', baseUrl: '' };
-export const readarrDefaults = { name: '', hostname: '', port: 8787, apiKey: '', useSsl: false, baseUrl: '', activeProfileId: 1, activeDirectory: '', contentType: 'ebook' as 'ebook' | 'audiobook' };
-export const lidarrDefaults = { name: '', hostname: '', port: 8686, apiKey: '', useSsl: false, baseUrl: '', activeProfileId: 1, activeDirectory: '', isDefault: true };
+export const readarrDefaults = {
+  name: '',
+  hostname: '',
+  port: 8787,
+  apiKey: '',
+  useSsl: false,
+  baseUrl: '',
+  activeProfileId: 1,
+  activeDirectory: '',
+  contentType: 'ebook' as 'ebook' | 'audiobook',
+};
+export const lidarrDefaults = {
+  name: '',
+  hostname: '',
+  port: 8686,
+  apiKey: '',
+  useSsl: false,
+  baseUrl: '',
+  activeProfileId: 1,
+  activeDirectory: '',
+  isDefault: true,
+};
 
 // Types for saved servers
 export interface SavedMediaServer {

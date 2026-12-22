@@ -1,19 +1,19 @@
-import dataSource from '../datasource';
-import { Work } from '../entity/Work';
-import { Author } from '../entity/Author';
-import { WorkAuthor } from '../entity/WorkAuthor';
-import { BookRequest } from '../entity/BookRequest';
-import { User } from '../entity/User';
-import { MusicAlbum } from '../entity/MusicAlbum';
-import ReadarrApi from '../api/servarr/readarr';
-import type { ReadarrBook, ReadarrAuthor } from '@server/types/servarr';
-import LidarrApi from '../api/servarr/lidarr';
-import type { LidarrAlbum } from '@server/types/servarr';
-import Settings from '../lib/settings';
-import { buildServerUrl } from '../lib/serverUrl';
-import { RequestStatus, WorkStatus } from '../constants/work';
-import { Permission } from '../lib/permissions';
-import logger from '../logger';
+import dataSource from '../datasource.js';
+import { Work } from '../entity/Work.js';
+import { Author } from '../entity/Author.js';
+import { WorkAuthor } from '../entity/WorkAuthor.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { User } from '../entity/User.js';
+import { MusicAlbum } from '../entity/MusicAlbum.js';
+import ReadarrApi from '../api/servarr/readarr.js';
+import type { ReadarrBook, ReadarrAuthor } from '../types/servarr.js';
+import LidarrApi from '../api/servarr/lidarr.js';
+import type { LidarrAlbum } from '../types/servarr.js';
+import Settings from '../lib/settings.js';
+import { buildServerUrl } from '../lib/serverUrl.js';
+import { RequestStatus, WorkStatus } from '../constants/work.js';
+import { Permission } from '../lib/permissions.js';
+import logger from '../logger.js';
 
 /**
  * Scan a single Readarr server's library and sync Works + Authors.
@@ -23,9 +23,16 @@ import logger from '../logger';
  * (ebookAvailable/audiobookAvailable). Availability is determined by
  * Audiobookshelf / media server syncs.
  */
-async function scanReadarrServer(
-  serverSettings: { id?: number; name: string; hostname: string; port: number; apiKey: string; useSsl: boolean; baseUrl?: string; contentType?: string }
-): Promise<void> {
+async function scanReadarrServer(serverSettings: {
+  id?: number;
+  name: string;
+  hostname: string;
+  port: number;
+  apiKey: string;
+  useSsl: boolean;
+  baseUrl?: string;
+  contentType?: string;
+}): Promise<void> {
   const serverId = serverSettings.id;
   const serverName = serverSettings.name;
 
@@ -57,20 +64,24 @@ async function scanReadarrServer(
   }
 
   // Pre-load existing Works and Authors into Maps to avoid N+1 queries
-  const existingWorks = await dataSource.getRepository(Work).find({ select: ['id', 'hardcoverId', 'title', 'metadataSource'] });
+  const existingWorks = await dataSource
+    .getRepository(Work)
+    .find({ select: { id: true, hardcoverId: true, title: true, metadataSource: true } });
   const worksByHardcoverId = new Map<string, Work>();
   for (const w of existingWorks) {
     worksByHardcoverId.set(w.hardcoverId, w);
   }
 
-  const existingAuthors = await dataSource.getRepository(Author).find({ select: ['id', 'hardcoverId', 'name'] });
+  const existingAuthors = await dataSource
+    .getRepository(Author)
+    .find({ select: { id: true, hardcoverId: true, name: true } });
   const authorsByHardcoverId = new Map<string, Author>();
   for (const a of existingAuthors) {
     authorsByHardcoverId.set(a.hardcoverId, a);
   }
 
   const existingWorkAuthors = await dataSource.getRepository(WorkAuthor).find({
-    relations: ['work', 'author'],
+    relations: { work: true, author: true },
   });
   const workAuthorKeys = new Set<string>();
   for (const wa of existingWorkAuthors) {
@@ -131,7 +142,7 @@ async function scanReadarrServer(
       if (book.authorTitle) {
         const matchingAuthor = readarrAuthorByName.get(book.authorTitle);
 
-        if (matchingAuthor && matchingAuthor.foreignAuthorId) {
+        if (matchingAuthor?.foreignAuthorId) {
           let author = authorsByHardcoverId.get(matchingAuthor.foreignAuthorId);
 
           if (!author) {
@@ -228,7 +239,7 @@ async function scanReadarrServer(
       if (worksWithRequests.has(book.foreignBookId)) continue;
 
       const work = worksByHardcoverId.get(book.foreignBookId);
-      if (!work || !work.id) continue;
+      if (!work?.id) continue;
 
       const request = bookRequestRepo.create({
         work,
@@ -256,23 +267,25 @@ async function scanReadarrServer(
         .whereInIds(workIds)
         .execute();
 
-      logger.info(
-        `Arr library scan: created ${requestsToCreate.length} auto-request(s) for Readarr "${serverName}"`
-      );
+      logger.info(`Arr library scan: created ${requestsToCreate.length} auto-request(s) for Readarr "${serverName}"`);
     }
   }
 
-  logger.info(
-    `Arr library scan: Readarr "${serverName}" complete — ${createdWorks} created, ${updatedWorks} updated`
-  );
+  logger.info(`Arr library scan: Readarr "${serverName}" complete — ${createdWorks} created, ${updatedWorks} updated`);
 }
 
 /**
  * Scan a single Lidarr server's library and sync MusicAlbums.
  */
-async function scanLidarrServer(
-  serverSettings: { id?: number; name: string; hostname: string; port: number; apiKey: string; useSsl: boolean; baseUrl?: string }
-): Promise<void> {
+async function scanLidarrServer(serverSettings: {
+  id?: number;
+  name: string;
+  hostname: string;
+  port: number;
+  apiKey: string;
+  useSsl: boolean;
+  baseUrl?: string;
+}): Promise<void> {
   const serverId = serverSettings.id;
   const serverName = serverSettings.name;
 
@@ -291,13 +304,22 @@ async function scanLidarrServer(
     return;
   }
 
-  logger.info(
-    `Arr library scan: Lidarr "${serverName}" returned ${albums.length} album(s)`
-  );
+  logger.info(`Arr library scan: Lidarr "${serverName}" returned ${albums.length} album(s)`);
 
   // Pre-load existing albums into a Map
   const albumRepo = dataSource.getRepository(MusicAlbum);
-  const existingAlbums = await albumRepo.find({ select: ['id', 'musicBrainzId', 'title', 'artistName', 'artistForeignId', 'foreignAlbumId', 'serviceId', 'externalServiceId'] });
+  const existingAlbums = await albumRepo.find({
+    select: {
+      id: true,
+      musicBrainzId: true,
+      title: true,
+      artistName: true,
+      artistForeignId: true,
+      foreignAlbumId: true,
+      serviceId: true,
+      externalServiceId: true,
+    },
+  });
   const albumsByMusicBrainzId = new Map<string, MusicAlbum>();
   for (const a of existingAlbums) {
     albumsByMusicBrainzId.set(a.musicBrainzId, a);
@@ -331,9 +353,7 @@ async function scanLidarrServer(
         albumsToSave.push(musicAlbum);
         albumsByMusicBrainzId.set(foreignAlbumId, musicAlbum);
         created++;
-        logger.debug(
-          `Arr library scan: created MusicAlbum "${album.title}" (musicBrainzId=${foreignAlbumId})`
-        );
+        logger.debug(`Arr library scan: created MusicAlbum "${album.title}" (musicBrainzId=${foreignAlbumId})`);
       } else {
         let changed = false;
 
@@ -378,9 +398,7 @@ async function scanLidarrServer(
     });
   }
 
-  logger.info(
-    `Arr library scan: Lidarr "${serverName}" complete — ${created} created, ${updated} updated`
-  );
+  logger.info(`Arr library scan: Lidarr "${serverName}" complete — ${created} created, ${updated} updated`);
 }
 
 /**

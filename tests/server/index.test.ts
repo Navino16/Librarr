@@ -1,5 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 
+// Tests assert on calls recorded once by the module-level import below, so mock history must survive between tests
+vi.setConfig({ clearMocks: false });
+
 // ---------------------------------------------------------------------------
 // Hoisted mocks
 // ---------------------------------------------------------------------------
@@ -146,17 +149,13 @@ import logger from '@server/logger';
 // ---------------------------------------------------------------------------
 
 function getCsrfMiddleware(): (...args: any[]) => any {
-  const call = mockExpressApp.use.mock.calls.find(
-    (c: any[]) => c[0] === '/api/'
-  );
+  const call = mockExpressApp.use.mock.calls.find((c: any[]) => c[0] === '/api/');
   if (!call) throw new Error('CSRF middleware not found');
   return call[1];
 }
 
 function getErrorHandler(): (...args: any[]) => any {
-  const call = mockExpressApp.use.mock.calls.find(
-    (c: any[]) => typeof c[0] === 'function' && c[0].length === 4
-  );
+  const call = mockExpressApp.use.mock.calls.find((c: any[]) => typeof c[0] === 'function' && c[0].length === 4);
   if (!call) throw new Error('Error handler not found');
   return call[0];
 }
@@ -201,9 +200,7 @@ describe('server/index.ts — startup', () => {
   });
 
   it('warns when SESSION_SECRET is not set', () => {
-    expect(logger.warn).toHaveBeenCalledWith(
-      expect.stringContaining('SESSION_SECRET not set')
-    );
+    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('SESSION_SECRET not set'));
   });
 
   it('starts listening on port 5055', () => {
@@ -238,21 +235,13 @@ describe('server/index.ts — CSRF middleware', () => {
 
   it('allows requests without origin or referer', () => {
     const next = vi.fn();
-    csrf()(
-      mockReq({ method: 'POST', headers: {} }),
-      mockRes(),
-      next
-    );
+    csrf()(mockReq({ method: 'POST', headers: {} }), mockRes(), next);
     expect(next).toHaveBeenCalled();
   });
 
   it('allows requests without host header', () => {
     const next = vi.fn();
-    csrf()(
-      mockReq({ method: 'POST', headers: { origin: 'http://example.com' } }),
-      mockRes(),
-      next
-    );
+    csrf()(mockReq({ method: 'POST', headers: { origin: 'http://example.com' } }), mockRes(), next);
     expect(next).toHaveBeenCalled();
   });
 

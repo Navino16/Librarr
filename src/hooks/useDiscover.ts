@@ -14,18 +14,14 @@ interface InfiniteResult<T> {
 function useInfiniteList<T>(
   getKey: (pageIndex: number, previousPageData: PaginatedResponse<T> | null) => string | null
 ): InfiniteResult<T> {
-  const { data, size, setSize, isValidating } =
-    useSWRInfinite<PaginatedResponse<T>>(getKey, fetcher, {
-      revalidateFirstPage: false,
-    });
+  const { data, size, setSize, isValidating } = useSWRInfinite<PaginatedResponse<T>>(getKey, fetcher, {
+    revalidateFirstPage: false,
+  });
 
   const items = data ? data.flatMap((page) => page.results) : [];
-  const isLoadingMore =
-    size > 0 && data !== undefined && typeof data[size - 1] === 'undefined';
+  const isLoadingMore = size > 0 && data !== undefined && typeof data[size - 1] === 'undefined';
   const isEmpty = data?.[0]?.results.length === 0;
-  const isReachingEnd =
-    isEmpty ||
-    (data !== undefined && data[data.length - 1]?.results.length < PAGE_SIZE);
+  const isReachingEnd = isEmpty || (data !== undefined && data[data.length - 1]?.results.length < PAGE_SIZE);
 
   return {
     items,

@@ -1,5 +1,5 @@
-import { MetadataResolver } from '../api/metadata';
-import Settings from './settings';
+import { MetadataResolver } from '../api/metadata/index.js';
+import Settings from './settings.js';
 
 /**
  * Shared MetadataResolver instance that reads configuration from Settings.

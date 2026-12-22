@@ -1,4 +1,5 @@
-import React, { Component } from 'react';
+import type React from 'react';
+import { Component } from 'react';
 import { useTranslations } from 'next-intl';
 
 interface Props {
@@ -26,7 +27,7 @@ function ErrorFallback({
 }) {
   let t: ReturnType<typeof useTranslations> | null = null;
   try {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
+    // biome-ignore lint/correctness/useHookAtTopLevel: IntlProvider may be missing, see catch below
     t = useTranslations('errors');
   } catch {
     // IntlProvider may not be available if ErrorBoundary wraps it
@@ -34,17 +35,13 @@ function ErrorFallback({
 
   const resolvedTitle = title || t?.('somethingWrong') || 'Something went wrong';
   const resolvedMessage =
-    message ||
-    t?.('unexpectedError') ||
-    'An unexpected error occurred. Please try refreshing the page.';
+    message || t?.('unexpectedError') || 'An unexpected error occurred. Please try refreshing the page.';
   const resolvedButton = buttonLabel || t?.('refreshPage') || 'Refresh Page';
 
   return (
     <div className="min-h-screen bg-librarr-bg flex items-center justify-center">
       <div className="text-center">
-        <h1 className="text-4xl font-bold text-librarr-text mb-4">
-          {resolvedTitle}
-        </h1>
+        <h1 className="text-4xl font-bold text-librarr-text mb-4">{resolvedTitle}</h1>
         <p className="text-librarr-text-muted mb-6">{resolvedMessage}</p>
         <button
           onClick={() => {

@@ -1,8 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
-import path from 'path';
+import path from 'node:path';
 
-const TEST_CONFIG_DIR = path.join(__dirname, 'tests', 'e2e', '.test-config');
-const SETUP_CONFIG_DIR = path.join(__dirname, 'tests', 'e2e', '.test-config-setup');
+const TEST_CONFIG_DIR = path.join(import.meta.dirname, 'tests', 'e2e', '.test-config');
+const SETUP_CONFIG_DIR = path.join(import.meta.dirname, 'tests', 'e2e', '.test-config-setup');
 const reuseServer = process.env.E2E_REUSE_SERVER === 'true';
 
 export default defineConfig({
@@ -14,34 +14,36 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['junit', { outputFile: '.reports/junit-e2e.xml' }],
-    ['monocart-reporter', {
-      name: 'E2E Coverage Report',
-      outputFile: '.reports/monocart/index.html',
-      coverage: {
-        reports: ['v8', 'console-details'],
-        entryFilter: (entry: { url?: string }) => {
-          const url = entry.url || '';
-          // Keep only webpack-internal modules from our src/ (not node_modules)
-          return url.includes('webpack-internal://') && url.includes('/src/')
-            && !url.includes('node_modules');
-        },
-        sourcePath: (filePath: string) => {
-          // "webpack-internal:///(pages-dir-browser)/./src/pages/setup.tsx" → absolute src path
-          const match = filePath.match(/webpack-internal:\/\/[^/]*\/\.\/(src\/.+)/);
-          if (match) {
-            return path.resolve(__dirname, match[1]);
-          }
-          return filePath;
-        },
-        all: {
-          dir: ['./src/pages', './src/components'],
-          filter: {
-            '**/*.tsx': true,
-            '**/*.ts': true,
+    [
+      'monocart-reporter',
+      {
+        name: 'E2E Coverage Report',
+        outputFile: '.reports/monocart/index.html',
+        coverage: {
+          reports: ['v8', 'console-details'],
+          entryFilter: (entry: { url?: string }) => {
+            const url = entry.url || '';
+            // Keep only webpack-internal modules from our src/ (not node_modules)
+            return url.includes('webpack-internal://') && url.includes('/src/') && !url.includes('node_modules');
+          },
+          sourcePath: (filePath: string) => {
+            // "webpack-internal:///(pages-dir-browser)/./src/pages/setup.tsx" → absolute src path
+            const match = filePath.match(/webpack-internal:\/\/[^/]*\/\.\/(src\/.+)/);
+            if (match) {
+              return path.resolve(import.meta.dirname, match[1]);
+            }
+            return filePath;
+          },
+          all: {
+            dir: ['./src/pages', './src/components'],
+            filter: {
+              '**/*.tsx': true,
+              '**/*.ts': true,
+            },
           },
         },
       },
-    }],
+    ],
   ],
   outputDir: '.reports/test-results',
   use: {
@@ -74,7 +76,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `npx ts-node --project server/tsconfig.json server/index.ts`,
+      command: `npx tsx --tsconfig server/tsconfig.json server/index.ts`,
       url: 'http://localhost:5155/api/v1/settings/public',
       reuseExistingServer: reuseServer,
       timeout: 120000,
@@ -89,7 +91,7 @@ export default defineConfig({
       },
     },
     {
-      command: `npx ts-node --project server/tsconfig.json server/index.ts`,
+      command: `npx tsx --tsconfig server/tsconfig.json server/index.ts`,
       url: 'http://localhost:5156/api/v1/settings/public',
       reuseExistingServer: reuseServer,
       timeout: 120000,

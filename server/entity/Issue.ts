@@ -8,11 +8,11 @@ import {
   UpdateDateColumn,
   Index,
 } from 'typeorm';
-import { IssueType, IssueStatus } from '../constants/issue';
-import { Work } from './Work';
-import { MusicAlbum } from './MusicAlbum';
-import { User } from './User';
-import { IssueComment } from './IssueComment';
+import { type IssueType, IssueStatus } from '../constants/issue.js';
+import { Work } from './Work.js';
+import { MusicAlbum } from './MusicAlbum.js';
+import { User } from './User.js';
+import { IssueComment } from './IssueComment.js';
 
 @Entity()
 export class Issue {
@@ -38,13 +38,19 @@ export class Issue {
   })
   musicAlbum?: MusicAlbum;
 
-  @ManyToOne(() => User, (user) => user.issues)
+  @ManyToOne(
+    () => User,
+    (user) => user.issues
+  )
   createdBy: User;
 
   @ManyToOne(() => User, { nullable: true })
   modifiedBy?: User;
 
-  @OneToMany(() => IssueComment, (comment) => comment.issue)
+  @OneToMany(
+    () => IssueComment,
+    (comment) => comment.issue
+  )
   comments: IssueComment[];
 
   @CreateDateColumn()

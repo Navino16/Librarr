@@ -1,9 +1,9 @@
-import dataSource from '../datasource';
-import { BookRequest } from '../entity/BookRequest';
-import { MusicRequest } from '../entity/MusicRequest';
-import { User } from '../entity/User';
-import { Permission, hasPermission } from './permissions';
-import Settings from './settings';
+import dataSource from '../datasource.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { MusicRequest } from '../entity/MusicRequest.js';
+import type { User } from '../entity/User.js';
+import { Permission, hasPermission } from './permissions.js';
+import Settings from './settings.js';
 import { MoreThanOrEqual } from 'typeorm';
 
 export const QUOTA_WINDOW_DAYS = 7;
@@ -19,20 +19,13 @@ export interface QuotaInfo {
  * Priority: user-specific override > role default > null (unlimited).
  * Returns null for ADMIN or BYPASS_QUOTA users.
  */
-export function resolveEffectiveQuota(
-  user: User,
-  type: 'ebook' | 'audiobook' | 'music'
-): number | null {
+export function resolveEffectiveQuota(user: User, type: 'ebook' | 'audiobook' | 'music'): number | null {
   if (hasPermission(user.permissions, Permission.ADMIN)) return null;
   if (hasPermission(user.permissions, Permission.BYPASS_QUOTA)) return null;
 
   // User-specific override
   const userLimit =
-    type === 'ebook'
-      ? user.ebookQuotaLimit
-      : type === 'audiobook'
-        ? user.audiobookQuotaLimit
-        : user.musicQuotaLimit;
+    type === 'ebook' ? user.ebookQuotaLimit : type === 'audiobook' ? user.audiobookQuotaLimit : user.musicQuotaLimit;
   if (userLimit != null) return userLimit;
 
   // Role default: find the matching role by permissions
@@ -40,11 +33,7 @@ export function resolveEffectiveQuota(
   const role = settings.roles.find((r) => r.permissions === user.permissions);
   if (role) {
     const roleLimit =
-      type === 'ebook'
-        ? role.ebookQuotaLimit
-        : type === 'audiobook'
-          ? role.audiobookQuotaLimit
-          : role.musicQuotaLimit;
+      type === 'ebook' ? role.ebookQuotaLimit : type === 'audiobook' ? role.audiobookQuotaLimit : role.musicQuotaLimit;
     if (roleLimit != null) return roleLimit;
   }
 
@@ -57,10 +46,7 @@ export function resolveEffectiveQuota(
  * For music, counts MusicRequest.
  * All statuses count.
  */
-export async function getQuotaUsage(
-  userId: number,
-  type: 'ebook' | 'audiobook' | 'music'
-): Promise<number> {
+export async function getQuotaUsage(userId: number, type: 'ebook' | 'audiobook' | 'music'): Promise<number> {
   const windowStart = new Date();
   windowStart.setDate(windowStart.getDate() - QUOTA_WINDOW_DAYS);
 

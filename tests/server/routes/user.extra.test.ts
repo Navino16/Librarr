@@ -26,7 +26,7 @@ const {
   return {
     handlers: {} as Record<string, (...args: any[]) => any>,
     mockHasPermission: vi.fn().mockReturnValue(false),
-    mockGetAllowedNotificationTypes: vi.fn().mockReturnValue(0xFFFF),
+    mockGetAllowedNotificationTypes: vi.fn().mockReturnValue(0xffff),
     mockUserRepo: {
       findAndCount: vi.fn().mockResolvedValue([[], 0]),
       findOne: vi.fn().mockResolvedValue(null),
@@ -79,7 +79,7 @@ vi.mock('express', async (importOriginal) => {
 });
 
 vi.mock('express-rate-limit', () => ({
-  default: vi.fn(() => (_req: any, _res: any, next: any) => next()),
+  rateLimit: vi.fn(() => (_req: any, _res: any, next: any) => next()),
 }));
 
 vi.mock('bcrypt', () => ({
@@ -160,7 +160,7 @@ describe('routes/user (extra — quota & notifications)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockHasPermission.mockReturnValue(false);
-    mockGetAllowedNotificationTypes.mockReturnValue(0xFFFF);
+    mockGetAllowedNotificationTypes.mockReturnValue(0xffff);
     mockUserRepo.findOne.mockResolvedValue(null);
     mockUserRepo.findAndCount.mockResolvedValue([[], 0]);
     mockUserSettingsRepo.findOne.mockResolvedValue(null);
@@ -267,9 +267,7 @@ describe('routes/user (extra — quota & notifications)', () => {
       const res = mockRes();
       await handler()(req, res);
 
-      expect(res.json).toHaveBeenCalledWith(
-        expect.objectContaining({ ebook: expect.any(Object) })
-      );
+      expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ ebook: expect.any(Object) }));
     });
   });
 
@@ -509,7 +507,7 @@ describe('routes/user (extra — quota & notifications)', () => {
     it('creates settings if not exist', async () => {
       const targetUser = { id: 1, permissions: 8 };
       mockUserRepo.findOne.mockResolvedValue(targetUser);
-      mockGetAllowedNotificationTypes.mockReturnValue(0xFFFF);
+      mockGetAllowedNotificationTypes.mockReturnValue(0xffff);
       mockUserSettingsRepo.findOne.mockResolvedValue(null);
       const created = { id: 1, notificationTypes: 0 };
       mockUserSettingsRepo.create.mockReturnValue(created);
@@ -727,7 +725,8 @@ describe('routes/user (extra — quota & notifications)', () => {
       qb.where = vi.fn().mockReturnValue(qb);
       qb.groupBy = vi.fn().mockReturnValue(qb);
       // First call (BookRequest) returns 2, second call (MusicRequest) returns 1
-      qb.getRawMany = vi.fn()
+      qb.getRawMany = vi
+        .fn()
         .mockResolvedValueOnce([{ userId: 1, cnt: '2' }])
         .mockResolvedValueOnce([{ userId: 1, cnt: '1' }]);
       mockUserRepo.createQueryBuilder = vi.fn().mockReturnValue(qb);

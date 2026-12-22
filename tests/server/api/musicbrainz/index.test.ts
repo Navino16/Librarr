@@ -32,9 +32,7 @@ beforeEach(() => {
     post: vi.fn(),
     interceptors: { response: { use: vi.fn() } },
   };
-  mockedAxiosCreate.mockReturnValue(
-    mockAxiosInstance as unknown as AxiosInstance
-  );
+  mockedAxiosCreate.mockReturnValue(mockAxiosInstance as unknown as AxiosInstance);
 });
 
 // ---------------------------------------------------------------------------
@@ -64,9 +62,7 @@ const minimalReleaseGroup = {
   title: 'Test Album',
   'primary-type': 'Album',
   'first-release-date': '2023-06-15',
-  'artist-credit': [
-    { name: 'Artist One', artist: { id: 'a-1', name: 'Artist One' } },
-  ],
+  'artist-credit': [{ name: 'Artist One', artist: { id: 'a-1', name: 'Artist One' } }],
   tags: [
     { name: 'rock', count: 10 },
     { name: 'alternative', count: 5 },
@@ -119,11 +115,7 @@ describe('MusicBrainzApi — searchAlbums()', () => {
     expect(result.results[0].title).toBe('Test Album');
     expect(result.results[0].type).toBe('album');
     expect(result.totalResults).toBe(1);
-    expect(mockedCacheSet).toHaveBeenCalledWith(
-      expect.stringContaining('mb-search-album:test'),
-      result,
-      600
-    );
+    expect(mockedCacheSet).toHaveBeenCalledWith(expect.stringContaining('mb-search-album:test'), result, 600);
   });
 
   it('maps type: Album→album, Single→single, EP→ep, unknown→album', async () => {
@@ -322,11 +314,7 @@ describe('MusicBrainzApi — getArtistAlbums()', () => {
       })
     );
     expect(result).toHaveLength(1);
-    expect(mockedCacheSet).toHaveBeenCalledWith(
-      'mb-artist-albums:a-1',
-      expect.anything(),
-      3600
-    );
+    expect(mockedCacheSet).toHaveBeenCalledWith('mb-artist-albums:a-1', expect.anything(), 3600);
   });
 
   it('returns [] and logs on error', async () => {
@@ -548,10 +536,6 @@ describe('MusicBrainzApi — verifyCoverArts (via public methods)', () => {
     const api = new MusicBrainzApi();
     await api.searchAlbums('test');
 
-    expect(mockedCacheSet).toHaveBeenCalledWith(
-      'cover-exists:rg-1',
-      false,
-      3600
-    );
+    expect(mockedCacheSet).toHaveBeenCalledWith('cover-exists:rg-1', false, 3600);
   });
 });

@@ -1,15 +1,7 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  ManyToOne,
-  CreateDateColumn,
-  UpdateDateColumn,
-  Index,
-} from 'typeorm';
-import { RequestStatus, BookFormat } from '../constants/work';
-import { Work } from './Work';
-import { User } from './User';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn, Index } from 'typeorm';
+import { RequestStatus, type BookFormat } from '../constants/work.js';
+import { Work } from './Work.js';
+import { User } from './User.js';
 
 @Entity()
 @Index(['work', 'format', 'status'])
@@ -46,22 +38,22 @@ export class BookRequest {
   readarrBookId?: number;
 
   // Readarr foreign author ID used when adding the book
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   authorForeignId?: string;
 
   @Column({ nullable: true, type: 'real' })
   downloadProgress?: number;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   downloadStatus?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   downloadTimeLeft?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   declineReason?: string;
 
-  @Column({ default: false })
+  @Column({ type: 'boolean', default: false })
   isAutoRequest: boolean;
 
   @CreateDateColumn()

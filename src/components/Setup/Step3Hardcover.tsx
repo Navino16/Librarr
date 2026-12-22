@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { StepNavigation } from './StepNavigation';
 
 interface Step3HardcoverProps {
@@ -26,14 +26,10 @@ export const Step3Hardcover: React.FC<Step3HardcoverProps> = ({
           {t('optional')}
         </span>
       </div>
-      <p className="text-librarr-text-muted text-sm">
-        {t('hardcoverDescription')}
-      </p>
+      <p className="text-librarr-text-muted text-sm">{t('hardcoverDescription')}</p>
     </div>
     <div>
-      <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-        {tc('apiToken')}
-      </label>
+      <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{tc('apiToken')}</label>
       <input
         type="password"
         className="input-field"

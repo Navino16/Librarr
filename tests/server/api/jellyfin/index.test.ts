@@ -26,9 +26,7 @@ beforeEach(() => {
     post: vi.fn(),
     interceptors: { response: { use: vi.fn() } },
   };
-  mockedAxiosCreate.mockReturnValue(
-    mockAxiosInstance as unknown as AxiosInstance
-  );
+  mockedAxiosCreate.mockReturnValue(mockAxiosInstance as unknown as AxiosInstance);
 });
 
 describe('JellyfinApi — constructor', () => {
@@ -82,18 +80,13 @@ describe('JellyfinApi — authenticate()', () => {
     const result = await api.authenticate('user', 'wrong');
 
     expect(result).toBeNull();
-    expect(logger.error).toHaveBeenCalledWith(
-      'Jellyfin auth error',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Jellyfin auth error', expect.any(Object));
   });
 });
 
 describe('JellyfinApi — getUsers()', () => {
   it('GETs /Users with X-Emby-Token header', async () => {
-    const users = [
-      { Id: 'u1', Name: 'Admin', Policy: { IsAdministrator: true } },
-    ];
+    const users = [{ Id: 'u1', Name: 'Admin', Policy: { IsAdministrator: true } }];
     mockAxiosInstance.get.mockResolvedValue({ data: users });
 
     const api = new JellyfinApi('http://jellyfin:8096');
@@ -112,10 +105,7 @@ describe('JellyfinApi — getUsers()', () => {
     const result = await api.getUsers('bad-token');
 
     expect(result).toEqual([]);
-    expect(logger.error).toHaveBeenCalledWith(
-      'Jellyfin get users error',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Jellyfin get users error', expect.any(Object));
   });
 });
 
@@ -151,10 +141,9 @@ describe('JellyfinApi — testConnection()', () => {
     const api = new JellyfinApi('http://jellyfin:8096');
     const result = await api.testConnection('my-token');
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/System/Info/Public',
-      { headers: { 'X-Emby-Token': 'my-token' } }
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/System/Info/Public', {
+      headers: { 'X-Emby-Token': 'my-token' },
+    });
     expect(result).toBe(true);
   });
 
@@ -164,10 +153,7 @@ describe('JellyfinApi — testConnection()', () => {
     const api = new JellyfinApi('http://jellyfin:8096');
     await api.testConnection();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/System/Info/Public',
-      { headers: {} }
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/System/Info/Public', { headers: {} });
   });
 
   it('returns false on error', async () => {
@@ -188,10 +174,9 @@ describe('JellyfinApi — getLibraries()', () => {
     const api = new JellyfinApi('http://jellyfin:8096');
     const result = await api.getLibraries('api-key');
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/Library/VirtualFolders',
-      { headers: { 'X-Emby-Token': 'api-key' } }
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/Library/VirtualFolders', {
+      headers: { 'X-Emby-Token': 'api-key' },
+    });
     expect(result).toEqual(libraries);
   });
 
@@ -211,10 +196,7 @@ describe('JellyfinApi — getLibraries()', () => {
     const result = await api.getLibraries('api-key');
 
     expect(result).toEqual([]);
-    expect(logger.error).toHaveBeenCalledWith(
-      'Jellyfin get libraries error',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Jellyfin get libraries error', expect.any(Object));
   });
 });
 
@@ -253,9 +235,6 @@ describe('JellyfinApi — getLibraryItems()', () => {
     const result = await api.getLibraryItems('parent1', 'api-key');
 
     expect(result).toEqual([]);
-    expect(logger.error).toHaveBeenCalledWith(
-      'Jellyfin get library items error',
-      expect.any(Object)
-    );
+    expect(logger.error).toHaveBeenCalledWith('Jellyfin get library items error', expect.any(Object));
   });
 });

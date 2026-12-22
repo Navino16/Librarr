@@ -1,17 +1,12 @@
-import ExternalApi from '../externalapi';
-import type {
-  ServarrProfile,
-  ServarrRootFolder,
-  ServarrTag,
-  ServarrQueueItem,
-} from '@server/types/servarr';
+import ExternalApi from '../externalapi.js';
+import type { ServarrProfile, ServarrRootFolder, ServarrTag, ServarrQueueItem } from '../../types/servarr.js';
 
 export type {
   ServarrProfile,
   ServarrRootFolder,
   ServarrTag,
   ServarrQueueItem,
-} from '@server/types/servarr';
+} from '../../types/servarr.js';
 
 export default class ServarrApi extends ExternalApi {
   protected apiKey: string;

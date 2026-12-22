@@ -115,10 +115,7 @@ describe('isMusicFullyAvailable', () => {
 
   it('returns true when completed request among others', () => {
     const album = {
-      requests: [
-        { status: RequestStatus.PENDING },
-        { status: RequestStatus.COMPLETED },
-      ],
+      requests: [{ status: RequestStatus.PENDING }, { status: RequestStatus.COMPLETED }],
     };
     expect(isMusicFullyAvailable(album)).toBe(true);
   });

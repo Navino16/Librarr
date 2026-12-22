@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config';
-import path from 'path';
+import path from 'node:path';
 
 export default defineConfig({
   test: {
@@ -13,12 +13,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['server/**/*.ts'],
-      exclude: [
-        'server/**/*.d.ts',
-        'server/entity/**',
-        'server/types/**',
-        'server/models/**',
-      ],
+      exclude: ['server/**/*.d.ts', 'server/entity/**', 'server/types/**', 'server/models/**'],
       reporter: ['text', 'html', 'cobertura'],
       reportsDirectory: '.reports/coverage',
       thresholds: {
@@ -31,7 +26,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@server': path.resolve(__dirname, 'server'),
+      '@server': path.resolve(import.meta.dirname, 'server'),
     },
   },
 });

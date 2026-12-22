@@ -1,5 +1,5 @@
-import logger from '../logger';
-import type { OidcProviderSettings } from '../types/settings';
+import logger from '../logger.js';
+import type { OidcProviderSettings } from '../types/settings.js';
 
 // openid-client v6 is ESM-only, use dynamic import
 type OidcClientModule = typeof import('openid-client');
@@ -17,9 +17,7 @@ type Configuration = Awaited<ReturnType<OidcClientModule['discovery']>>;
 const configCache = new Map<string, { config: Configuration; expiresAt: number }>();
 const CACHE_TTL = 60 * 60 * 1000; // 1 hour
 
-export async function discoverOidcProvider(
-  provider: OidcProviderSettings
-): Promise<Configuration> {
+export async function discoverOidcProvider(provider: OidcProviderSettings): Promise<Configuration> {
   const cacheKey = `${provider.issuerUrl}:${provider.clientId}`;
   const cached = configCache.get(cacheKey);
   if (cached && cached.expiresAt > Date.now()) {
@@ -27,11 +25,7 @@ export async function discoverOidcProvider(
   }
 
   const client = await getClient();
-  const config = await client.discovery(
-    new URL(provider.issuerUrl),
-    provider.clientId,
-    provider.clientSecret
-  );
+  const config = await client.discovery(new URL(provider.issuerUrl), provider.clientId, provider.clientSecret);
 
   configCache.set(cacheKey, { config, expiresAt: Date.now() + CACHE_TTL });
   logger.debug('OIDC provider discovered', { issuer: provider.issuerUrl });

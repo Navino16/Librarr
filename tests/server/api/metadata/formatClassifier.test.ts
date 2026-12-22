@@ -15,51 +15,34 @@ describe('classifyFormat', () => {
   });
 
   describe('ebook formats', () => {
-    it.each([
-      'ebook',
-      'Ebook',
-      'Kindle',
-      'kindle edition',
-      'Nook',
-      'Digital',
-      'epub',
-      'PDF',
-    ])('classifies "%s" as ebook', (input) => {
-      expect(classifyFormat(input)).toBe('ebook');
-    });
+    it.each(['ebook', 'Ebook', 'Kindle', 'kindle edition', 'Nook', 'Digital', 'epub', 'PDF'])(
+      'classifies "%s" as ebook',
+      (input) => {
+        expect(classifyFormat(input)).toBe('ebook');
+      }
+    );
   });
 
   describe('audiobook formats', () => {
-    it.each([
-      'audiobook',
-      'Audiobook',
-      'Audio CD',
-      'audio cassette',
-      'Audible',
-      'audible audio',
-    ])('classifies "%s" as audiobook', (input) => {
-      expect(classifyFormat(input)).toBe('audiobook');
-    });
+    it.each(['audiobook', 'Audiobook', 'Audio CD', 'audio cassette', 'Audible', 'audible audio'])(
+      'classifies "%s" as audiobook',
+      (input) => {
+        expect(classifyFormat(input)).toBe('audiobook');
+      }
+    );
   });
 
   describe('paperback formats', () => {
-    it.each([
-      'Paperback',
-      'paperback',
-      'Mass Market',
-      'mass market paperback',
-    ])('classifies "%s" as paperback', (input) => {
-      expect(classifyFormat(input)).toBe('paperback');
-    });
+    it.each(['Paperback', 'paperback', 'Mass Market', 'mass market paperback'])(
+      'classifies "%s" as paperback',
+      (input) => {
+        expect(classifyFormat(input)).toBe('paperback');
+      }
+    );
   });
 
   describe('hardcover formats', () => {
-    it.each([
-      'Hardcover',
-      'hardcover',
-      'Hardback',
-      'hardback edition',
-    ])('classifies "%s" as hardcover', (input) => {
+    it.each(['Hardcover', 'hardcover', 'Hardback', 'hardback edition'])('classifies "%s" as hardcover', (input) => {
       expect(classifyFormat(input)).toBe('hardcover');
     });
   });

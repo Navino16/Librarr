@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Head from 'next/head';
 import useSWR from 'swr';
 import { useTranslations } from 'next-intl';
@@ -15,15 +15,14 @@ export default function JobsSettingsPage() {
   const { settings } = useSettings();
   const { locale } = useLocale();
   const [runningJobs, setRunningJobs] = useState<Set<string>>(new Set());
-  const { data: jobs, isLoading, mutate } = useSWR<JobInfo[]>(
-    hasAccess ? '/api/v1/settings/jobs' : null,
-    fetcher,
-    {
-      // Poll every 5s when any job is running so the UI updates when it finishes
-      refreshInterval: (data) =>
-        data?.some((j) => j.running) || runningJobs.size > 0 ? 5000 : 0,
-    }
-  );
+  const {
+    data: jobs,
+    isLoading,
+    mutate,
+  } = useSWR<JobInfo[]>(hasAccess ? '/api/v1/settings/jobs' : null, fetcher, {
+    // Poll every 5s when any job is running so the UI updates when it finishes
+    refreshInterval: (data) => (data?.some((j) => j.running) || runningJobs.size > 0 ? 5000 : 0),
+  });
   const t = useTranslations('settings');
   const _tc = useTranslations('common');
 
@@ -46,7 +45,9 @@ export default function JobsSettingsPage() {
   return (
     <>
       <Head>
-        <title>{t('jobsTitle')} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {t('jobsTitle')} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         <h1 className="text-2xl font-bold mb-8">{t('jobsTitle')}</h1>
@@ -59,21 +60,27 @@ export default function JobsSettingsPage() {
               const isRunning = job.running || runningJobs.has(job.id);
 
               return (
-                <div
-                  key={job.id}
-                  className="card p-5 flex items-center gap-4"
-                >
+                <div key={job.id} className="card p-5 flex items-center gap-4">
                   {/* Status indicator */}
-                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
-                    isRunning
-                      ? 'bg-green-500/15 text-green-400'
-                      : 'bg-librarr-bg-lighter text-librarr-text-muted'
-                  }`}>
+                  <div
+                    className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
+                      isRunning ? 'bg-green-500/15 text-green-400' : 'bg-librarr-bg-lighter text-librarr-text-muted'
+                    }`}
+                  >
                     {isRunning ? (
                       <div className="w-5 h-5 border-2 border-green-400/30 border-t-green-400 rounded-full animate-spin" />
                     ) : (
-                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+                      <svg
+                        className="w-5 h-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
                       </svg>
                     )}
                   </div>
@@ -90,15 +97,33 @@ export default function JobsSettingsPage() {
                     </div>
                     <div className="flex items-center gap-4 mt-1 text-sm text-librarr-text-muted">
                       <span className="flex items-center gap-1.5">
-                        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+                        <svg
+                          className="w-3.5 h-3.5"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <polyline points="16 18 22 12 16 6" />
+                          <polyline points="8 6 2 12 8 18" />
                         </svg>
                         <code className="text-xs">{job.schedule}</code>
                       </span>
                       {job.nextRun && (
                         <span className="flex items-center gap-1.5">
-                          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+                          <svg
+                            className="w-3.5 h-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
                           </svg>
                           {new Date(job.nextRun).toLocaleString(locale)}
                         </span>
@@ -113,7 +138,15 @@ export default function JobsSettingsPage() {
                     className="p-2.5 rounded-lg text-librarr-primary hover:bg-librarr-primary/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
                     title={t('runNow')}
                   >
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                      className="w-5 h-5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
                       <polygon points="5 3 19 12 5 21 5 3" />
                     </svg>
                   </button>

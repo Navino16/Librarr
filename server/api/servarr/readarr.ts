@@ -1,16 +1,12 @@
-import ServarrApi, { ServarrProfile } from './base';
-import logger from '../../logger';
-import type {
-  ReadarrBook,
-  ReadarrAuthor,
-  ReadarrAddOptions,
-} from '@server/types/servarr';
+import ServarrApi, { type ServarrProfile } from './base.js';
+import logger from '../../logger.js';
+import type { ReadarrBook, ReadarrAuthor, ReadarrAddOptions } from '../../types/servarr.js';
 
 export type {
   ReadarrBook,
   ReadarrAuthor,
   ReadarrAddOptions,
-} from '@server/types/servarr';
+} from '../../types/servarr.js';
 
 class ReadarrApi extends ServarrApi {
   constructor(baseUrl: string, apiKey: string) {
@@ -57,7 +53,6 @@ class ReadarrApi extends ServarrApi {
   async getAuthors(): Promise<ReadarrAuthor[]> {
     return this.get<ReadarrAuthor[]>('/api/v1/author');
   }
-
 }
 
 export default ReadarrApi;

@@ -1,11 +1,22 @@
-import React from 'react';
+import type React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useSettings } from '../../context/SettingsContext';
 import { useUser } from '../../context/UserContext';
 import { hasPermission, Permission } from '../../constants/permissions';
-import { IconGeneral, IconUsers, IconBook, IconMusic, IconServer, IconBell, IconClock, IconDatabase, IconUnmatched, IconAuth } from '../../components/Settings/settingsIcons';
+import {
+  IconGeneral,
+  IconUsers,
+  IconBook,
+  IconMusic,
+  IconServer,
+  IconBell,
+  IconClock,
+  IconDatabase,
+  IconUnmatched,
+  IconAuth,
+} from '../../components/Settings/settingsIcons';
 
 const iconMap: Record<string, React.FC> = {
   '/settings/general': IconGeneral,
@@ -73,7 +84,9 @@ export default function SettingsPage() {
   return (
     <>
       <Head>
-        <title>{t('title')} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {t('title')} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         <h1 className="text-2xl font-bold mb-8">{t('title')}</h1>
@@ -84,10 +97,7 @@ export default function SettingsPage() {
 
             if (link.comingSoon) {
               return (
-                <div
-                  key={link.href}
-                  className="card p-5 flex items-start gap-4 opacity-50 cursor-not-allowed"
-                >
+                <div key={link.href} className="card p-5 flex items-start gap-4 opacity-50 cursor-not-allowed">
                   <div className={`w-11 h-11 rounded-lg flex items-center justify-center shrink-0 ${color}`}>
                     <Icon />
                   </div>
@@ -98,9 +108,7 @@ export default function SettingsPage() {
                         {t('musicComingSoon')}
                       </span>
                     </h3>
-                    <p className="text-sm text-librarr-text-muted mt-0.5">
-                      {t(link.descriptionKey)}
-                    </p>
+                    <p className="text-sm text-librarr-text-muted mt-0.5">{t(link.descriptionKey)}</p>
                   </div>
                 </div>
               );
@@ -119,9 +127,7 @@ export default function SettingsPage() {
                   <h3 className="font-semibold group-hover:text-librarr-primary-light transition-colors">
                     {t(link.labelKey)}
                   </h3>
-                  <p className="text-sm text-librarr-text-muted mt-0.5">
-                    {t(link.descriptionKey)}
-                  </p>
+                  <p className="text-sm text-librarr-text-muted mt-0.5">{t(link.descriptionKey)}</p>
                 </div>
                 <svg
                   className="w-5 h-5 text-librarr-text-muted ml-auto mt-1 shrink-0 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"

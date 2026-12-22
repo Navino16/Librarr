@@ -4,20 +4,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 // Hoisted mocks
 // ---------------------------------------------------------------------------
 
-const {
-  mockGetBooks,
-  mockGetAuthors,
-  mockReadarrConstructor,
-} = vi.hoisted(() => ({
+const { mockGetBooks, mockGetAuthors, mockReadarrConstructor } = vi.hoisted(() => ({
   mockGetBooks: vi.fn(),
   mockGetAuthors: vi.fn(),
   mockReadarrConstructor: vi.fn(),
 }));
 
-const {
-  mockGetAlbums,
-  mockLidarrConstructor,
-} = vi.hoisted(() => ({
+const { mockGetAlbums, mockLidarrConstructor } = vi.hoisted(() => ({
   mockGetAlbums: vi.fn(),
   mockLidarrConstructor: vi.fn(),
 }));
@@ -148,17 +141,13 @@ function setupTransaction() {
     save: vi.fn().mockImplementation((_entity: any, data: any) => {
       // Return saved entities with IDs
       if (Array.isArray(data)) {
-        return Promise.resolve(
-          data.map((d: any, i: number) => ({ ...d, id: d.id || i + 1 }))
-        );
+        return Promise.resolve(data.map((d: any, i: number) => ({ ...d, id: d.id || i + 1 })));
       }
       return Promise.resolve({ ...data, id: data.id || 1 });
     }),
   };
 
-  vi.mocked(dataSource.transaction).mockImplementation(async (cb: any) =>
-    cb(mockManager)
-  );
+  vi.mocked(dataSource.transaction).mockImplementation(async (cb: any) => cb(mockManager));
 
   return mockManager;
 }
@@ -220,9 +209,7 @@ describe('arrLibraryScan', () => {
     it('should skip when no readarr servers configured', async () => {
       makeSettings({ readarr: [] });
       await arrLibraryScan('readarr');
-      expect(logger.debug).toHaveBeenCalledWith(
-        'Arr library scan: no Readarr servers configured, skipping'
-      );
+      expect(logger.debug).toHaveBeenCalledWith('Arr library scan: no Readarr servers configured, skipping');
     });
 
     it('should fetch books and authors and log counts', async () => {
@@ -230,18 +217,12 @@ describe('arrLibraryScan', () => {
       const _repos = setupRepos();
       setupTransaction();
 
-      mockGetBooks.mockResolvedValue([
-        { foreignBookId: 'hc-1', title: 'Book 1', authorTitle: null },
-      ]);
-      mockGetAuthors.mockResolvedValue([
-        { authorName: 'Author 1', foreignAuthorId: 'fa-1' },
-      ]);
+      mockGetBooks.mockResolvedValue([{ foreignBookId: 'hc-1', title: 'Book 1', authorTitle: null }]);
+      mockGetAuthors.mockResolvedValue([{ authorName: 'Author 1', foreignAuthorId: 'fa-1' }]);
 
       await arrLibraryScan('readarr');
 
-      expect(logger.info).toHaveBeenCalledWith(
-        expect.stringContaining('1 book(s) and 1 author(s)')
-      );
+      expect(logger.info).toHaveBeenCalledWith(expect.stringContaining('1 book(s) and 1 author(s)'));
     });
 
     it('should return early when API call fails', async () => {
@@ -252,10 +233,7 @@ describe('arrLibraryScan', () => {
 
       await arrLibraryScan('readarr');
 
-      expect(logger.error).toHaveBeenCalledWith(
-        expect.stringContaining('failed to fetch data'),
-        expect.any(Object)
-      );
+      expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('failed to fetch data'), expect.any(Object));
       // Should not attempt to process books
       expect(vi.mocked(dataSource.transaction)).not.toHaveBeenCalled();
     });
@@ -265,9 +243,7 @@ describe('arrLibraryScan', () => {
       const repos = setupRepos();
       const _mgr = setupTransaction();
 
-      mockGetBooks.mockResolvedValue([
-        { foreignBookId: 'hc-new', title: 'New Book', authorTitle: null },
-      ]);
+      mockGetBooks.mockResolvedValue([{ foreignBookId: 'hc-new', title: 'New Book', authorTitle: null }]);
       mockGetAuthors.mockResolvedValue([]);
 
       await arrLibraryScan('readarr');
@@ -294,9 +270,7 @@ describe('arrLibraryScan', () => {
       };
 
       repos.Work.find.mockResolvedValue([existingWork]);
-      mockGetBooks.mockResolvedValue([
-        { foreignBookId: 'hc-1', title: 'Updated Title', authorTitle: null },
-      ]);
+      mockGetBooks.mockResolvedValue([{ foreignBookId: 'hc-1', title: 'Updated Title', authorTitle: null }]);
       mockGetAuthors.mockResolvedValue([]);
 
       await arrLibraryScan('readarr');
@@ -317,9 +291,7 @@ describe('arrLibraryScan', () => {
       };
 
       repos.Work.find.mockResolvedValue([existingWork]);
-      mockGetBooks.mockResolvedValue([
-        { foreignBookId: 'hc-1', title: 'Readarr Title', authorTitle: null },
-      ]);
+      mockGetBooks.mockResolvedValue([{ foreignBookId: 'hc-1', title: 'Readarr Title', authorTitle: null }]);
       mockGetAuthors.mockResolvedValue([]);
 
       await arrLibraryScan('readarr');
@@ -332,16 +304,12 @@ describe('arrLibraryScan', () => {
       setupRepos();
       setupTransaction();
 
-      mockGetBooks.mockResolvedValue([
-        { foreignBookId: undefined, title: 'No ID Book', authorTitle: null },
-      ]);
+      mockGetBooks.mockResolvedValue([{ foreignBookId: undefined, title: 'No ID Book', authorTitle: null }]);
       mockGetAuthors.mockResolvedValue([]);
 
       await arrLibraryScan('readarr');
 
-      expect(logger.debug).toHaveBeenCalledWith(
-        expect.stringContaining('no foreignBookId')
-      );
+      expect(logger.debug).toHaveBeenCalledWith(expect.stringContaining('no foreignBookId'));
     });
 
     it('should create Author when foreignAuthorId is unknown', async () => {
@@ -349,12 +317,8 @@ describe('arrLibraryScan', () => {
       const repos = setupRepos();
       setupTransaction();
 
-      mockGetBooks.mockResolvedValue([
-        { foreignBookId: 'hc-1', title: 'Book 1', authorTitle: 'Author One' },
-      ]);
-      mockGetAuthors.mockResolvedValue([
-        { authorName: 'Author One', foreignAuthorId: 'fa-1' },
-      ]);
+      mockGetBooks.mockResolvedValue([{ foreignBookId: 'hc-1', title: 'Book 1', authorTitle: 'Author One' }]);
+      mockGetAuthors.mockResolvedValue([{ authorName: 'Author One', foreignAuthorId: 'fa-1' }]);
 
       await arrLibraryScan('readarr');
 
@@ -371,12 +335,8 @@ describe('arrLibraryScan', () => {
       const repos = setupRepos();
       const mgr = setupTransaction();
 
-      mockGetBooks.mockResolvedValue([
-        { foreignBookId: 'hc-1', title: 'Book 1', authorTitle: 'Author One' },
-      ]);
-      mockGetAuthors.mockResolvedValue([
-        { authorName: 'Author One', foreignAuthorId: 'fa-1' },
-      ]);
+      mockGetBooks.mockResolvedValue([{ foreignBookId: 'hc-1', title: 'Book 1', authorTitle: 'Author One' }]);
+      mockGetAuthors.mockResolvedValue([{ authorName: 'Author One', foreignAuthorId: 'fa-1' }]);
 
       // WorkAuthor find returns empty to show no existing links
       repos.WorkAuthor.find.mockResolvedValue([]);
@@ -397,16 +357,10 @@ describe('arrLibraryScan', () => {
 
       repos.Work.find.mockResolvedValue([existingWork]);
       repos.Author.find.mockResolvedValue([existingAuthor]);
-      repos.WorkAuthor.find.mockResolvedValue([
-        { work: { id: 1 }, author: { id: 10 } },
-      ]);
+      repos.WorkAuthor.find.mockResolvedValue([{ work: { id: 1 }, author: { id: 10 } }]);
 
-      mockGetBooks.mockResolvedValue([
-        { foreignBookId: 'hc-1', title: 'Book', authorTitle: 'Author One' },
-      ]);
-      mockGetAuthors.mockResolvedValue([
-        { authorName: 'Author One', foreignAuthorId: 'fa-1' },
-      ]);
+      mockGetBooks.mockResolvedValue([{ foreignBookId: 'hc-1', title: 'Book', authorTitle: 'Author One' }]);
+      mockGetAuthors.mockResolvedValue([{ authorName: 'Author One', foreignAuthorId: 'fa-1' }]);
 
       await arrLibraryScan('readarr');
 
@@ -454,20 +408,13 @@ describe('arrLibraryScan', () => {
       setupTransaction();
 
       // First server throws during API call setup
-      mockGetBooks
-        .mockRejectedValueOnce(new Error('server 1 error'))
-        .mockResolvedValueOnce([]);
-      mockGetAuthors
-        .mockRejectedValueOnce(new Error('server 1 error'))
-        .mockResolvedValueOnce([]);
+      mockGetBooks.mockRejectedValueOnce(new Error('server 1 error')).mockResolvedValueOnce([]);
+      mockGetAuthors.mockRejectedValueOnce(new Error('server 1 error')).mockResolvedValueOnce([]);
 
       await arrLibraryScan('readarr');
 
       // Should log error for server 1 but still process server 2
-      expect(logger.error).toHaveBeenCalledWith(
-        expect.stringContaining('failed to fetch data'),
-        expect.any(Object)
-      );
+      expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('failed to fetch data'), expect.any(Object));
     });
 
     it('should not update when title is unchanged', async () => {
@@ -483,17 +430,13 @@ describe('arrLibraryScan', () => {
       };
 
       repos.Work.find.mockResolvedValue([existingWork]);
-      mockGetBooks.mockResolvedValue([
-        { foreignBookId: 'hc-1', title: 'Same Title', authorTitle: null },
-      ]);
+      mockGetBooks.mockResolvedValue([{ foreignBookId: 'hc-1', title: 'Same Title', authorTitle: null }]);
       mockGetAuthors.mockResolvedValue([]);
 
       await arrLibraryScan('readarr');
 
       // The title stays the same, no update push to worksToSave
-      expect(logger.info).toHaveBeenCalledWith(
-        expect.stringContaining('0 created, 0 updated')
-      );
+      expect(logger.info).toHaveBeenCalledWith(expect.stringContaining('0 created, 0 updated'));
     });
   });
 
@@ -505,9 +448,7 @@ describe('arrLibraryScan', () => {
     it('should skip when no lidarr servers configured', async () => {
       makeSettings({ lidarr: [] });
       await arrLibraryScan('lidarr');
-      expect(logger.debug).toHaveBeenCalledWith(
-        'Arr library scan: no Lidarr servers configured, skipping'
-      );
+      expect(logger.debug).toHaveBeenCalledWith('Arr library scan: no Lidarr servers configured, skipping');
     });
 
     it('should fetch albums and log count', async () => {
@@ -525,9 +466,7 @@ describe('arrLibraryScan', () => {
 
       await arrLibraryScan('lidarr');
 
-      expect(logger.info).toHaveBeenCalledWith(
-        expect.stringContaining('1 album(s)')
-      );
+      expect(logger.info).toHaveBeenCalledWith(expect.stringContaining('1 album(s)'));
     });
 
     it('should return early when API call fails', async () => {
@@ -640,15 +579,11 @@ describe('arrLibraryScan', () => {
       makeSettings({ lidarr: [makeLidarrServer()] });
       setupRepos();
 
-      mockGetAlbums.mockResolvedValue([
-        { id: 1, foreignAlbumId: undefined, title: 'No ID Album' },
-      ]);
+      mockGetAlbums.mockResolvedValue([{ id: 1, foreignAlbumId: undefined, title: 'No ID Album' }]);
 
       await arrLibraryScan('lidarr');
 
-      expect(logger.debug).toHaveBeenCalledWith(
-        expect.stringContaining('no foreignAlbumId')
-      );
+      expect(logger.debug).toHaveBeenCalledWith(expect.stringContaining('no foreignAlbumId'));
     });
 
     it('should batch save in transaction', async () => {
@@ -708,9 +643,7 @@ describe('arrLibraryScan', () => {
       makeSettings({ lidarr: [server1, server2] });
       setupRepos();
 
-      mockGetAlbums
-        .mockRejectedValueOnce(new Error('server 1 down'))
-        .mockResolvedValueOnce([]);
+      mockGetAlbums.mockRejectedValueOnce(new Error('server 1 down')).mockResolvedValueOnce([]);
 
       await arrLibraryScan('lidarr');
 

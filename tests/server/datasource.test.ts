@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // ---------------------------------------------------------------------------
@@ -52,7 +54,7 @@ describe('datasource', () => {
       expect.objectContaining({
         type: 'better-sqlite3',
         enableWAL: true,
-      }),
+      })
     );
   });
 
@@ -112,5 +114,16 @@ describe('datasource', () => {
     await import('@server/datasource');
 
     expect(capturedConfigs[0].migrationsRun).toBe(false);
+  });
+
+  it('registers every migration file of server/migration', async () => {
+    const migrationDir = path.join(import.meta.dirname, '../../server/migration');
+    const files = fs.readdirSync(migrationDir).filter((f) => f.endsWith('.ts'));
+    const exported = await Promise.all(files.map(async (f) => Object.keys(await import(path.join(migrationDir, f)))));
+
+    await import('@server/datasource');
+
+    expect(files.length).toBeGreaterThan(0);
+    expect(capturedConfigs[0].migrations.map((m: { name: string }) => m.name).sort()).toEqual(exported.flat().sort());
   });
 });

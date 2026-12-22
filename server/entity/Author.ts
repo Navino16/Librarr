@@ -1,35 +1,31 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  CreateDateColumn,
-  OneToMany,
-  Index,
-} from 'typeorm';
-import { WorkAuthor } from './WorkAuthor';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, OneToMany, Index } from 'typeorm';
+import { WorkAuthor } from './WorkAuthor.js';
 
 @Entity()
 export class Author {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ unique: true })
+  @Column({ type: 'varchar', unique: true })
   hardcoverId: string;
 
-  @Column()
+  @Column({ type: 'varchar' })
   @Index()
   name: string;
 
   @Column({ type: 'text', nullable: true })
   bio?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   photoUrl?: string;
 
-  @Column({ nullable: true })
+  @Column({ type: 'varchar', nullable: true })
   sourceUrl?: string;
 
-  @OneToMany(() => WorkAuthor, (workAuthor) => workAuthor.author)
+  @OneToMany(
+    () => WorkAuthor,
+    (workAuthor) => workAuthor.author
+  )
   works: WorkAuthor[];
 
   @CreateDateColumn()

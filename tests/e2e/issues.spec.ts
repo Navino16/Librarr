@@ -91,9 +91,7 @@ test.describe('Issues Page', () => {
 
     // Click Open and wait for filtered response in parallel
     await Promise.all([
-      page.waitForResponse((resp) =>
-        resp.url().includes('/api/v1/issue') && resp.url().includes('filter=open')
-      ),
+      page.waitForResponse((resp) => resp.url().includes('/api/v1/issue') && resp.url().includes('filter=open')),
       page.getByRole('button', { name: 'Open', exact: true }).click(),
     ]);
 

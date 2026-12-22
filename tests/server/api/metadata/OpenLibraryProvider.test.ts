@@ -27,17 +27,14 @@ beforeEach(() => {
   vi.resetAllMocks();
 
   // Clear rate limit state so tests don't interfere with each other
-  (ExternalApi as never as { lastRequestTimeByHost: Map<string, number> })
-    .lastRequestTimeByHost?.clear?.();
+  (ExternalApi as never as { lastRequestTimeByHost: Map<string, number> }).lastRequestTimeByHost?.clear?.();
 
   mockAxiosInstance = {
     get: vi.fn(),
     post: vi.fn(),
     interceptors: { response: { use: vi.fn() } },
   };
-  mockedAxiosCreate.mockReturnValue(
-    mockAxiosInstance as unknown as AxiosInstance
-  );
+  mockedAxiosCreate.mockReturnValue(mockAxiosInstance as unknown as AxiosInstance);
 });
 
 // ---------------------------------------------------------------------------
@@ -115,8 +112,7 @@ describe('OpenLibraryProvider — searchByText()', () => {
             first_publish_year: 1965,
             cover_i: 8228691,
             number_of_pages_median: 412,
-            subject: ['Science fiction', 'Ecology', 'Politics', 'Religion',
-              'a', 'b', 'c', 'd', 'e', 'f', 'g'],
+            subject: ['Science fiction', 'Ecology', 'Politics', 'Religion', 'a', 'b', 'c', 'd', 'e', 'f', 'g'],
           },
         ],
         numFound: 1,
@@ -132,9 +128,7 @@ describe('OpenLibraryProvider — searchByText()', () => {
     expect(work.title).toBe('Dune');
     expect(work.authors).toEqual([{ name: 'Frank Herbert' }]);
     expect(work.publishedDate).toBe('1965');
-    expect(work.coverUrl).toBe(
-      'https://covers.openlibrary.org/b/id/8228691-L.jpg'
-    );
+    expect(work.coverUrl).toBe('https://covers.openlibrary.org/b/id/8228691-L.jpg');
     expect(work.pageCount).toBe(412);
     expect(work.genres).toHaveLength(10); // sliced to 10
     expect(work.source).toBe('openlibrary');
@@ -208,9 +202,7 @@ describe('OpenLibraryProvider — searchByIsbn()', () => {
     expect(results).toHaveLength(1);
     expect(results![0].title).toBe('Work Title');
     expect(results![0].description).toBe('A great book');
-    expect(results![0].coverUrl).toBe(
-      'https://covers.openlibrary.org/b/id/222-L.jpg'
-    );
+    expect(results![0].coverUrl).toBe('https://covers.openlibrary.org/b/id/222-L.jpg');
   });
 
   it('enriches coverUrl from edition when work has no covers', async () => {
@@ -232,9 +224,7 @@ describe('OpenLibraryProvider — searchByIsbn()', () => {
     const provider = createProvider();
     const results = await provider.searchByIsbn('9780000000001');
 
-    expect(results![0].coverUrl).toBe(
-      'https://covers.openlibrary.org/b/id/111-L.jpg'
-    );
+    expect(results![0].coverUrl).toBe('https://covers.openlibrary.org/b/id/111-L.jpg');
   });
 
   it('returns minimal metadata when no work key', async () => {
@@ -280,10 +270,7 @@ describe('OpenLibraryProvider — searchByIsbn()', () => {
     const result = await provider.searchByIsbn('0000000000');
 
     expect(result).toBeNull();
-    expect(logger.error).not.toHaveBeenCalledWith(
-      'OpenLibraryProvider.searchByIsbn failed',
-      expect.anything()
-    );
+    expect(logger.error).not.toHaveBeenCalledWith('OpenLibraryProvider.searchByIsbn failed', expect.anything());
   });
 
   it('returns null and logs on non-404 error', async () => {
@@ -318,10 +305,7 @@ describe('OpenLibraryProvider — getWork()', () => {
     const provider = createProvider();
     await provider.getWork('/works/OL123W');
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/works/OL123W.json',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/works/OL123W.json', undefined);
   });
 
   it('returns WorkMetadata with description, coverUrl, genres', async () => {
@@ -342,9 +326,7 @@ describe('OpenLibraryProvider — getWork()', () => {
     expect(result!.openLibraryWorkId).toBe('OL123W');
     expect(result!.title).toBe('Great Work');
     expect(result!.description).toBe('A description');
-    expect(result!.coverUrl).toBe(
-      'https://covers.openlibrary.org/b/id/12345-L.jpg'
-    );
+    expect(result!.coverUrl).toBe('https://covers.openlibrary.org/b/id/12345-L.jpg');
     expect(result!.genres).toEqual(['Fantasy', 'Epic']);
   });
 
@@ -554,9 +536,7 @@ describe('OpenLibraryProvider — getEditions()', () => {
     expect(result[0].language).toBe('fr');
     expect(result[0].format).toBe('paperback');
     expect(result[0].pageCount).toBe(200);
-    expect(result[0].coverUrl).toBe(
-      'https://covers.openlibrary.org/b/id/555-L.jpg'
-    );
+    expect(result[0].coverUrl).toBe('https://covers.openlibrary.org/b/id/555-L.jpg');
     expect(result[0].source).toBe('openlibrary');
   });
 
@@ -614,9 +594,6 @@ describe('OpenLibraryProvider — getEditions()', () => {
     const result = await provider.getEditions({ openLibraryWorkId: 'OL123W' });
 
     expect(result).toEqual([]);
-    expect(logger.error).toHaveBeenCalledWith(
-      'OpenLibraryProvider.getEditions failed',
-      expect.anything()
-    );
+    expect(logger.error).toHaveBeenCalledWith('OpenLibraryProvider.getEditions failed', expect.anything());
   });
 });

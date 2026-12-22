@@ -27,9 +27,7 @@ beforeEach(() => {
     defaults: { baseURL: 'http://abs:8000' },
     interceptors: { response: { use: vi.fn() } },
   };
-  mockedAxiosCreate.mockReturnValue(
-    mockAxiosInstance as unknown as AxiosInstance
-  );
+  mockedAxiosCreate.mockReturnValue(mockAxiosInstance as unknown as AxiosInstance);
 });
 
 // ---------------------------------------------------------------------------
@@ -62,11 +60,7 @@ describe('AudiobookshelfApi — testConnection()', () => {
     const result = await api.testConnection();
 
     expect(result).toBe(true);
-    expect(mockAxiosInstance.post).toHaveBeenCalledWith(
-      '/api/authorize',
-      undefined,
-      undefined
-    );
+    expect(mockAxiosInstance.post).toHaveBeenCalledWith('/api/authorize', undefined, undefined);
   });
 
   it('returns false when POST throws', async () => {
@@ -85,9 +79,7 @@ describe('AudiobookshelfApi — testConnection()', () => {
 
 describe('AudiobookshelfApi — getLibraries()', () => {
   it('returns libraries on success', async () => {
-    const libraries = [
-      { id: 'lib-1', name: 'Audiobooks', mediaType: 'book' },
-    ];
+    const libraries = [{ id: 'lib-1', name: 'Audiobooks', mediaType: 'book' }];
     mockAxiosInstance.get.mockResolvedValue({ data: { libraries } });
 
     const api = new AudiobookshelfApi('http://abs:8000', 'key');
@@ -196,9 +188,7 @@ describe('AudiobookshelfApi — getLibraryItems()', () => {
 describe('AudiobookshelfApi — getCoverUrl()', () => {
   it('returns {baseURL}/api/items/{id}/cover', () => {
     const api = new AudiobookshelfApi('http://abs:8000', 'key');
-    expect(api.getCoverUrl('item-42')).toBe(
-      'http://abs:8000/api/items/item-42/cover'
-    );
+    expect(api.getCoverUrl('item-42')).toBe('http://abs:8000/api/items/item-42/cover');
   });
 });
 

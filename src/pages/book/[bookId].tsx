@@ -23,12 +23,7 @@ import { RequestStatus } from '../../constants/media';
 import { availableLanguages } from '../../constants/languages';
 import { sourceName } from '../../utils/sourceName';
 import DownloadProgress from '../../components/DownloadProgress';
-import type {
-  WorkDetail,
-  BookLookupResponse,
-  BookRequestDetail,
-  BookResult,
-} from '../../types/api';
+import type { WorkDetail, BookLookupResponse, BookRequestDetail, BookResult } from '../../types/api';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -101,11 +96,7 @@ function StarRating({ rating, max = 5 }: { rating: number; max?: number }) {
     );
   }
   return (
-    <span
-      className="inline-flex items-center gap-0.5"
-      role="img"
-      aria-label={`${rating.toFixed(1)} / ${max}`}
-    >
+    <span className="inline-flex items-center gap-0.5" role="img" aria-label={`${rating.toFixed(1)} / ${max}`}>
       {stars}
     </span>
   );
@@ -124,32 +115,20 @@ interface FormatCardProps {
 
 function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) {
   const { user: currentUser } = useUser();
-  const canViewProfiles = currentUser && (
-    hasPermission(currentUser.permissions, Permission.ADMIN) ||
-    hasPermission(currentUser.permissions, Permission.MANAGE_USERS)
-  );
+  const canViewProfiles =
+    currentUser &&
+    (hasPermission(currentUser.permissions, Permission.ADMIN) ||
+      hasPermission(currentUser.permissions, Permission.MANAGE_USERS));
   const isEbook = format === 'ebook';
   const isAvailable = isEbook ? !!work?.ebookAvailable : !!work?.audiobookAvailable;
 
   // Find active requests for this format
   const requests = work?.requests?.filter((r) => r.format === format) ?? [];
-  const activeRequest = requests.find(
-    (r) =>
-      r.status === RequestStatus.PENDING ||
-      r.status === RequestStatus.APPROVED
-  );
-  const completedRequest = requests.find(
-    (r) => r.status === RequestStatus.COMPLETED
-  );
-  const failedRequest = requests.find(
-    (r) => r.status === RequestStatus.FAILED
-  );
-  const declinedRequest = requests.find(
-    (r) => r.status === RequestStatus.DECLINED
-  );
-  const downloadingRequest = requests.find(
-    (r) => r.status === RequestStatus.APPROVED && r.downloadStatus
-  );
+  const activeRequest = requests.find((r) => r.status === RequestStatus.PENDING || r.status === RequestStatus.APPROVED);
+  const completedRequest = requests.find((r) => r.status === RequestStatus.COMPLETED);
+  const failedRequest = requests.find((r) => r.status === RequestStatus.FAILED);
+  const declinedRequest = requests.find((r) => r.status === RequestStatus.DECLINED);
+  const downloadingRequest = requests.find((r) => r.status === RequestStatus.APPROVED && r.downloadStatus);
 
   // Find availability entry for this format
   const availability = work?.availability?.find((a) => a.format === format);
@@ -163,7 +142,16 @@ function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) 
     statusLabel = t('statusAvailable');
     statusColor = 'text-green-400';
     statusIcon = (
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        className="w-5 h-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
         <polyline points="22 4 12 14.01 9 11.01" />
       </svg>
@@ -173,7 +161,14 @@ function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) 
     statusLabel = t('statusDownloading', { progress: pct.toFixed(0) });
     statusColor = 'text-librarr-primary';
     statusIcon = (
-      <svg className="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <svg
+        className="w-5 h-5 animate-spin"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        aria-hidden="true"
+      >
         <path d="M21 12a9 9 0 1 1-6.219-8.56" />
       </svg>
     );
@@ -181,7 +176,16 @@ function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) 
     statusLabel = t('statusRequested');
     statusColor = 'text-yellow-400';
     statusIcon = (
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        className="w-5 h-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <circle cx="12" cy="12" r="10" />
         <polyline points="12 6 12 12 16 14" />
       </svg>
@@ -190,7 +194,16 @@ function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) 
     statusLabel = t('statusCompleted');
     statusColor = 'text-green-400';
     statusIcon = (
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        className="w-5 h-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
         <polyline points="22 4 12 14.01 9 11.01" />
       </svg>
@@ -199,7 +212,16 @@ function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) 
     statusLabel = t('statusFailed');
     statusColor = 'text-red-400';
     statusIcon = (
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        className="w-5 h-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <circle cx="12" cy="12" r="10" />
         <line x1="15" y1="9" x2="9" y2="15" />
         <line x1="9" y1="9" x2="15" y2="15" />
@@ -209,7 +231,16 @@ function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) 
     statusLabel = t('statusDeclined');
     statusColor = 'text-orange-400';
     statusIcon = (
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        className="w-5 h-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <circle cx="12" cy="12" r="10" />
         <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
       </svg>
@@ -218,7 +249,16 @@ function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) 
     statusLabel = t('statusNotRequested');
     statusColor = 'text-librarr-text-muted';
     statusIcon = (
-      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        className="w-5 h-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <circle cx="12" cy="12" r="10" />
         <line x1="12" y1="8" x2="12" y2="12" />
         <line x1="12" y1="16" x2="12.01" y2="16" />
@@ -228,13 +268,31 @@ function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) 
 
   const formatIcon = isEbook ? (
     // Book/ebook icon
-    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      className="w-5 h-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
       <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
     </svg>
   ) : (
     // Headphones/audiobook icon
-    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      className="w-5 h-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
       <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
     </svg>
@@ -247,9 +305,7 @@ function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) 
       {/* Format icon + label */}
       <div className={`flex items-center gap-2 min-w-[120px] text-${badgeColor}-400`}>
         {formatIcon}
-        <span className="font-medium text-sm">
-          {isEbook ? t('formatEbook') : t('formatAudiobook')}
-        </span>
+        <span className="font-medium text-sm">{isEbook ? t('formatEbook') : t('formatAudiobook')}</span>
       </div>
 
       {/* Status */}
@@ -277,23 +333,26 @@ function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) 
       )}
 
       {/* Requested by info */}
-      {!isAvailable && (activeRequest || completedRequest || failedRequest || declinedRequest)?.requestedBy && !downloadingRequest && (() => {
-        const req = (activeRequest || completedRequest || failedRequest || declinedRequest)!;
-        const rb = req.requestedBy!;
-        return (
-          <span className="text-xs text-librarr-text-muted hidden sm:flex items-center gap-1">
-            {t('requestedByPrefix')}{' '}
-            {canViewProfiles ? (
-              <Link href={`/users/${rb.id}`} className="hover:text-librarr-primary transition-colors">
-                {rb.username}
-              </Link>
-            ) : (
-              rb.username
-            )}
-            {' '}{t('requestedByDate', { date: formatDate(req.createdAt) })}
-          </span>
-        );
-      })()}
+      {!isAvailable &&
+        (activeRequest || completedRequest || failedRequest || declinedRequest)?.requestedBy &&
+        !downloadingRequest &&
+        (() => {
+          const req = (activeRequest || completedRequest || failedRequest || declinedRequest)!;
+          const rb = req.requestedBy!;
+          return (
+            <span className="text-xs text-librarr-text-muted hidden sm:flex items-center gap-1">
+              {t('requestedByPrefix')}{' '}
+              {canViewProfiles ? (
+                <Link href={`/users/${rb.id}`} className="hover:text-librarr-primary transition-colors">
+                  {rb.username}
+                </Link>
+              ) : (
+                rb.username
+              )}{' '}
+              {t('requestedByDate', { date: formatDate(req.createdAt) })}
+            </span>
+          );
+        })()}
 
       {/* Action button */}
       <div className="shrink-0">
@@ -306,7 +365,12 @@ function FormatStatusCard({ format, work, onRequestClick, t }: FormatCardProps) 
           >
             {t('openInSource')}
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+              />
             </svg>
           </a>
         ) : !isAvailable && !activeRequest && !completedRequest ? (
@@ -337,28 +401,23 @@ export default function BookDetailPage() {
   // Determine if this is a numeric Work ID or a Hardcover ID
   const idStr = typeof bookId === 'string' ? bookId : '';
   const isNumeric = isNumericId(idStr);
-  const apiUrl = idStr
-    ? isNumeric
-      ? `/api/v1/book/${idStr}`
-      : `/api/v1/book/lookup/${idStr}`
-    : null;
+  const apiUrl = idStr ? (isNumeric ? `/api/v1/book/${idStr}` : `/api/v1/book/lookup/${idStr}`) : null;
 
   // Fetch work data
-  const { data: rawData, isLoading, mutate } = useSWR<WorkDetail | BookLookupResponse>(
-    apiUrl,
-    fetcher,
-    {
-      refreshInterval: (data) => {
-        // Auto-refresh when there are active downloads
-        const work = resolveWork(data);
-        const hasActiveDownload = work?.requests?.some(
-          (r: BookRequestDetail) =>
-            r.status === RequestStatus.APPROVED && r.downloadStatus
-        );
-        return hasActiveDownload ? 15000 : 0;
-      },
-    }
-  );
+  const {
+    data: rawData,
+    isLoading,
+    mutate,
+  } = useSWR<WorkDetail | BookLookupResponse>(apiUrl, fetcher, {
+    refreshInterval: (data) => {
+      // Auto-refresh when there are active downloads
+      const work = resolveWork(data);
+      const hasActiveDownload = work?.requests?.some(
+        (r: BookRequestDetail) => r.status === RequestStatus.APPROVED && r.downloadStatus
+      );
+      return hasActiveDownload ? 15000 : 0;
+    },
+  });
 
   // Normalize: both endpoints can return either WorkDetail directly or { metadata, work }
   const work = resolveWork(rawData);
@@ -392,12 +451,9 @@ export default function BookDetailPage() {
   const [descExpanded, setDescExpanded] = useState(false);
 
   // Derived data
-  const genres = work?.genresJson
-    ? parseGenres(work.genresJson)
-    : lookupMetadata?.categories ?? [];
+  const genres = work?.genresJson ? parseGenres(work.genresJson) : (lookupMetadata?.categories ?? []);
 
-  const authors =
-    work?.authors && work.authors.length > 0 ? work.authors : null;
+  const authors = work?.authors && work.authors.length > 0 ? work.authors : null;
 
   // Handle per-format request (opens the shared RequestModal with pre-selected format)
   const handleFormatRequest = (format: 'ebook' | 'audiobook') => {
@@ -476,7 +532,9 @@ export default function BookDetailPage() {
   return (
     <>
       <Head>
-        <title>{title} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {title} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         {/* ================================================================ */}
@@ -495,14 +553,36 @@ export default function BookDetailPage() {
                   priority
                   fallback={
                     <div className="w-full h-full bg-librarr-bg-lighter flex items-center justify-center text-librarr-text-muted">
-                      <svg className="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+                      <svg
+                        className="w-12 h-12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                      </svg>
                     </div>
                   }
                 />
               </div>
             ) : (
               <div className="w-full aspect-[2/3] bg-librarr-bg-lighter rounded-lg flex items-center justify-center text-librarr-text-muted">
-                <svg className="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+                <svg
+                  className="w-12 h-12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
               </div>
             )}
           </div>
@@ -542,21 +622,14 @@ export default function BookDetailPage() {
                 {t('by')}{' '}
                 {authors.map((wa, i) => {
                   const author = wa.author;
-                  const roleLabel = wa.role && wa.role !== 'author'
-                    ? ` (${capitalize(wa.role)})`
-                    : '';
+                  const roleLabel = wa.role && wa.role !== 'author' ? ` (${capitalize(wa.role)})` : '';
                   return (
                     <React.Fragment key={wa.id || i}>
                       {i > 0 && ', '}
-                      <Link
-                        href={`/author/${author.hardcoverId}`}
-                        className="text-librarr-primary hover:underline"
-                      >
+                      <Link href={`/author/${author.hardcoverId}`} className="text-librarr-primary hover:underline">
                         {author.name}
                       </Link>
-                      {roleLabel && (
-                        <span className="text-sm text-librarr-text-muted">{roleLabel}</span>
-                      )}
+                      {roleLabel && <span className="text-sm text-librarr-text-muted">{roleLabel}</span>}
                     </React.Fragment>
                   );
                 })}
@@ -571,10 +644,7 @@ export default function BookDetailPage() {
                   <React.Fragment key={author.id || i}>
                     {i > 0 && ', '}
                     {author.id ? (
-                      <Link
-                        href={`/author/${author.id}`}
-                        className="text-librarr-primary hover:underline"
-                      >
+                      <Link href={`/author/${author.id}`} className="text-librarr-primary hover:underline">
                         {author.name}
                       </Link>
                     ) : (
@@ -590,7 +660,12 @@ export default function BookDetailPage() {
               <p className="text-sm text-librarr-text-muted mb-4">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-librarr-primary/15 text-librarr-primary rounded-full text-xs font-medium">
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                    />
                   </svg>
                   {seriesPosition
                     ? t('seriesLabel', { name: seriesName, position: seriesPosition })
@@ -606,11 +681,12 @@ export default function BookDetailPage() {
               {averageRating && (
                 <span className="inline-flex items-center gap-1.5">
                   <StarRating rating={averageRating} />
-                  <span>{averageRating.toFixed(1)}{t('ratingOf5')}</span>
+                  <span>
+                    {averageRating.toFixed(1)}
+                    {t('ratingOf5')}
+                  </span>
                   {ratingsCount != null && ratingsCount > 0 && (
-                    <span className="text-librarr-text-muted/60">
-                      ({t('ratingsCount', { count: ratingsCount })})
-                    </span>
+                    <span className="text-librarr-text-muted/60">({t('ratingsCount', { count: ratingsCount })})</span>
                   )}
                 </span>
               )}
@@ -626,7 +702,14 @@ export default function BookDetailPage() {
                   className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-librarr-bg-lighter hover:bg-librarr-bg-lighter/80 rounded text-xs text-librarr-text-muted hover:text-librarr-text transition-colors"
                 >
                   {sourceName(sourceUrl)}
-                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                  <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                    />
+                  </svg>
                 </a>
               )}
             </div>
@@ -635,10 +718,7 @@ export default function BookDetailPage() {
             {genres.length > 0 && (
               <div className="flex flex-wrap gap-2 mb-4">
                 {genres.slice(0, 10).map((genre) => (
-                  <span
-                    key={genre}
-                    className="px-2 py-1 bg-librarr-bg-lighter rounded text-xs"
-                  >
+                  <span key={genre} className="px-2 py-1 bg-librarr-bg-lighter rounded text-xs">
                     {genre}
                   </span>
                 ))}
@@ -646,7 +726,6 @@ export default function BookDetailPage() {
             )}
 
             {work && <ReportIssueButton workId={work.id} />}
-
           </div>
         </div>
 
@@ -656,18 +735,8 @@ export default function BookDetailPage() {
         <section className="mb-8">
           <h2 className="text-xl font-semibold mb-4">{t('formatStatus')}</h2>
           <div className="grid gap-3 sm:grid-cols-2">
-            <FormatStatusCard
-              format="ebook"
-              work={work}
-              onRequestClick={handleFormatRequest}
-              t={t}
-            />
-            <FormatStatusCard
-              format="audiobook"
-              work={work}
-              onRequestClick={handleFormatRequest}
-              t={t}
-            />
+            <FormatStatusCard format="ebook" work={work} onRequestClick={handleFormatRequest} t={t} />
+            <FormatStatusCard format="audiobook" work={work} onRequestClick={handleFormatRequest} t={t} />
           </div>
         </section>
 
@@ -780,11 +849,7 @@ export default function BookDetailPage() {
           hardcoverId={work?.hardcoverId || lookupMetadata?.hardcoverId || idStr}
           title={title}
           coverUrl={coverUrl}
-          authors={
-            authors
-              ? authors.map((wa) => wa.author.name)
-              : lookupMetadata?.authors?.map((a) => a.name)
-          }
+          authors={authors ? authors.map((wa) => wa.author.name) : lookupMetadata?.authors?.map((a) => a.name)}
           hasEbookEdition={work?.hasEbookEdition ?? lookupMetadata?.hasEbookEdition}
           hasAudiobookEdition={work?.hasAudiobookEdition ?? lookupMetadata?.hasAudiobookEdition}
           ebookAvailable={work?.ebookAvailable}
@@ -809,17 +874,11 @@ export default function BookDetailPage() {
         {/* ================================================================ */}
         {/* Series Request Modal */}
         {/* ================================================================ */}
-        <Modal
-          open={seriesModalOpen}
-          onClose={() => setSeriesModalOpen(false)}
-          title={t('requestSeries')}
-        >
+        <Modal open={seriesModalOpen} onClose={() => setSeriesModalOpen(false)} title={t('requestSeries')}>
           <div className="space-y-5">
             {/* Format selection */}
             <div>
-              <label className="block text-sm font-medium text-librarr-text-muted mb-2">
-                {tr('chooseFormat')}
-              </label>
+              <label className="block text-sm font-medium text-librarr-text-muted mb-2">{tr('chooseFormat')}</label>
               <div className="grid grid-cols-3 gap-2">
                 {(['ebook', 'audiobook', 'both'] as const).map((fmt) => (
                   <button
@@ -867,10 +926,7 @@ export default function BookDetailPage() {
               >
                 {tr('cancel')}
               </button>
-              <button
-                onClick={handleRequestSeries}
-                className="btn-primary"
-              >
+              <button onClick={handleRequestSeries} className="btn-primary">
                 {tr('confirm')}
               </button>
             </div>

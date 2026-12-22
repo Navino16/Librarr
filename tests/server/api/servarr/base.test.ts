@@ -25,9 +25,7 @@ beforeEach(() => {
     post: vi.fn(),
     interceptors: { response: { use: vi.fn() } },
   };
-  mockedAxiosCreate.mockReturnValue(
-    mockAxiosInstance as unknown as AxiosInstance
-  );
+  mockedAxiosCreate.mockReturnValue(mockAxiosInstance as unknown as AxiosInstance);
 });
 
 describe('ServarrApi — constructor', () => {
@@ -52,10 +50,7 @@ describe('ServarrApi — getProfiles()', () => {
     const api = new ServarrApi('http://localhost:8787', 'key');
     const result = await api.getProfiles('/api/v1/qualityprofile');
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/qualityprofile',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/qualityprofile', undefined);
     expect(result).toEqual(profiles);
   });
 });
@@ -68,10 +63,7 @@ describe('ServarrApi — getRootFolders()', () => {
     const api = new ServarrApi('http://localhost:8787', 'key');
     const result = await api.getRootFolders();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/rootfolder',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/rootfolder', undefined);
     expect(result).toEqual(folders);
   });
 });
@@ -84,10 +76,7 @@ describe('ServarrApi — getTags()', () => {
     const api = new ServarrApi('http://localhost:8787', 'key');
     const result = await api.getTags();
 
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/tag',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/tag', undefined);
     expect(result).toEqual(tags);
   });
 });
@@ -131,9 +120,7 @@ describe('ServarrApi — getQueue()', () => {
       size: 100,
       sizeleft: 0,
     }));
-    const page2Records = [
-      { id: 50, title: 'Item 50', status: 'ok', size: 100, sizeleft: 0 },
-    ];
+    const page2Records = [{ id: 50, title: 'Item 50', status: 'ok', size: 100, sizeleft: 0 }];
 
     mockAxiosInstance.get
       .mockResolvedValueOnce({
@@ -195,10 +182,7 @@ describe('ServarrApi — testConnection()', () => {
 
     const api = new ServarrApi('http://localhost:8787', 'key');
     expect(await api.testConnection()).toBe(true);
-    expect(mockAxiosInstance.get).toHaveBeenCalledWith(
-      '/api/v1/system/status',
-      undefined
-    );
+    expect(mockAxiosInstance.get).toHaveBeenCalledWith('/api/v1/system/status', undefined);
   });
 
   it('returns false when GET throws', async () => {

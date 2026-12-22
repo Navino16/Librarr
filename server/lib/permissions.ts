@@ -67,10 +67,7 @@ export const DefaultRoles = {
     Permission.VIEW_ISSUES,
 };
 
-export function hasPermission(
-  userPermissions: number,
-  requiredPermission: Permission
-): boolean {
+export function hasPermission(userPermissions: number, requiredPermission: Permission): boolean {
   if (userPermissions & Permission.ADMIN) {
     return true;
   }
@@ -144,13 +141,13 @@ export function getAllowedNotificationTypes(permissions: number): number {
 
   // Request notifications
   if (canManageRequests) {
-    allowed |= 1;  // MEDIA_PENDING
+    allowed |= 1; // MEDIA_PENDING
     allowed |= 32; // MEDIA_AUTO_APPROVED
   }
   if (canRequest || canManageRequests) {
-    allowed |= 2;  // MEDIA_APPROVED
-    allowed |= 4;  // MEDIA_AVAILABLE
-    allowed |= 8;  // MEDIA_FAILED
+    allowed |= 2; // MEDIA_APPROVED
+    allowed |= 4; // MEDIA_AVAILABLE
+    allowed |= 8; // MEDIA_FAILED
     allowed |= 16; // MEDIA_DECLINED
   }
 
@@ -165,37 +162,25 @@ export function getAllowedNotificationTypes(permissions: number): number {
   return allowed;
 }
 
-export function getRequestPermission(
-  type: string,
-  format?: string
-): Permission {
+export function getRequestPermission(type: string, format?: string): Permission {
   if (type === 'music') return Permission.REQUEST_MUSIC;
   if (format === 'audiobook') return Permission.REQUEST_AUDIOBOOK;
   return Permission.REQUEST_EBOOK;
 }
 
-export function getAutoApprovePermission(
-  type: string,
-  format?: string
-): Permission {
+export function getAutoApprovePermission(type: string, format?: string): Permission {
   if (type === 'music') return Permission.AUTO_APPROVE_MUSIC;
   if (format === 'audiobook') return Permission.AUTO_APPROVE_AUDIOBOOK;
   return Permission.AUTO_APPROVE_EBOOK;
 }
 
-export function getManageRequestPermission(
-  type: string,
-  format?: string
-): Permission {
+export function getManageRequestPermission(type: string, format?: string): Permission {
   if (type === 'music') return Permission.MANAGE_REQUESTS_MUSIC;
   if (format === 'audiobook') return Permission.MANAGE_REQUESTS_AUDIOBOOK;
   return Permission.MANAGE_REQUESTS_EBOOK;
 }
 
-export function getViewRequestPermission(
-  type: string,
-  format?: string
-): Permission {
+export function getViewRequestPermission(type: string, format?: string): Permission {
   if (type === 'music') return Permission.REQUEST_VIEW_MUSIC;
   if (format === 'audiobook') return Permission.REQUEST_VIEW_AUDIOBOOK;
   return Permission.REQUEST_VIEW_EBOOK;

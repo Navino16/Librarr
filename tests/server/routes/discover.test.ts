@@ -248,13 +248,17 @@ describe('routes/discover', () => {
       // Non-admin users: all requests are fetched but requestedBy is stripped
       // from requests that don't belong to the user (done in JS, not SQL).
       const otherUsersRequest = {
-        id: 1, format: 'ebook', status: 1,
+        id: 1,
+        format: 'ebook',
+        status: 1,
         work: { id: 10, hardcoverId: null },
         requestedBy: { id: 99, username: 'other' },
         createdAt: new Date(),
       };
       const ownRequest = {
-        id: 2, format: 'audiobook', status: 1,
+        id: 2,
+        format: 'audiobook',
+        status: 1,
         work: { id: 11, hardcoverId: null },
         requestedBy: { id: 5, username: 'me' },
         createdAt: new Date(),
@@ -283,8 +287,22 @@ describe('routes/discover', () => {
     it('groups requests by work', async () => {
       const work1 = { id: 10, hardcoverId: null };
       const requests = [
-        { id: 1, format: 'ebook', status: 1, work: work1, requestedBy: { id: 1, username: 'u1' }, createdAt: new Date() },
-        { id: 2, format: 'audiobook', status: 2, work: work1, requestedBy: { id: 2, username: 'u2' }, createdAt: new Date() },
+        {
+          id: 1,
+          format: 'ebook',
+          status: 1,
+          work: work1,
+          requestedBy: { id: 1, username: 'u1' },
+          createdAt: new Date(),
+        },
+        {
+          id: 2,
+          format: 'audiobook',
+          status: 2,
+          work: work1,
+          requestedBy: { id: 2, username: 'u2' },
+          createdAt: new Date(),
+        },
       ];
       setupQueryBuilder(requests);
 
@@ -309,9 +327,7 @@ describe('routes/discover', () => {
       ];
       setupQueryBuilder(requests);
 
-      mockGetLocalizedData.mockResolvedValue(
-        new Map([['hc-1', { title: 'Titre Francais', coverUrl: '/fr.jpg' }]])
-      );
+      mockGetLocalizedData.mockResolvedValue(new Map([['hc-1', { title: 'Titre Francais', coverUrl: '/fr.jpg' }]]));
 
       const res = mockRes();
       await handler(

@@ -50,7 +50,7 @@ vi.mock('express', async (importOriginal) => {
 });
 
 vi.mock('express-rate-limit', () => ({
-  default: vi.fn(() => (_req: any, _res: any, next: any) => next()),
+  rateLimit: vi.fn(() => (_req: any, _res: any, next: any) => next()),
   ipKeyGenerator: vi.fn(),
 }));
 
@@ -177,7 +177,15 @@ describe('routes/auth', () => {
     });
 
     it('returns user on successful login and sets session', async () => {
-      const user = { id: 1, email: 'a@b.com', username: 'user1', password: '$hashed', permissions: 2, userType: 1, avatar: null };
+      const user = {
+        id: 1,
+        email: 'a@b.com',
+        username: 'user1',
+        password: '$hashed',
+        permissions: 2,
+        userType: 1,
+        avatar: null,
+      };
       mockFindOne.mockResolvedValue(user);
       mockCompare.mockResolvedValue(true);
       mockGetInstance.mockReturnValue({ main: { localLogin: true } });
@@ -204,7 +212,15 @@ describe('routes/auth', () => {
     });
 
     it('returns 500 when session regeneration fails', async () => {
-      const user = { id: 1, email: 'a@b.com', username: 'user1', password: '$hashed', permissions: 2, userType: 1, avatar: null };
+      const user = {
+        id: 1,
+        email: 'a@b.com',
+        username: 'user1',
+        password: '$hashed',
+        permissions: 2,
+        userType: 1,
+        avatar: null,
+      };
       mockFindOne.mockResolvedValue(user);
       mockCompare.mockResolvedValue(true);
       mockGetInstance.mockReturnValue({ main: { localLogin: true } });

@@ -1,7 +1,7 @@
-import dataSource from '../datasource';
-import { User } from '../entity/User';
-import { UserType } from '../constants/user';
-import logger from '../logger';
+import dataSource from '../datasource.js';
+import { User } from '../entity/User.js';
+import { UserType } from '../constants/user.js';
+import logger from '../logger.js';
 
 export interface ExternalIdentity {
   type: 'plex' | 'oidc';

@@ -1,9 +1,9 @@
-import BookInfoApi from '../bookinfo';
-import logger from '../../logger';
-import Settings from '../../lib/settings';
-import { MetadataProvider } from './MetadataProvider';
-import { WorkMetadata, EditionData, MetadataSource } from './types';
-import { classifyFormat } from './formatClassifier';
+import BookInfoApi from '../bookinfo/index.js';
+import logger from '../../logger.js';
+import Settings from '../../lib/settings.js';
+import type { MetadataProvider } from './MetadataProvider.js';
+import type { WorkMetadata, EditionData, MetadataSource } from './types.js';
+import { classifyFormat } from './formatClassifier.js';
 
 // ---------------------------------------------------------------------------
 // Hardcover language name to ISO 639-1 locale mapping
@@ -52,9 +52,7 @@ function toLocale(hardcoverLang?: string): string | undefined {
  * WorkMetadata shape. This is the central adapter between the legacy API
  * client and the new metadata layer.
  */
-function bookResultToWorkMetadata(
-  book: import('@server/models/Book').BookResult
-): WorkMetadata {
+function bookResultToWorkMetadata(book: import('../../models/Book.js').BookResult): WorkMetadata {
   return {
     hardcoverId: book.goodreadsId, // goodreadsId actually stores the Hardcover ID
     title: book.title,
@@ -109,17 +107,9 @@ export class HardcoverProvider implements MetadataProvider {
   // Search
   // -----------------------------------------------------------------------
 
-  async searchByText(
-    query: string,
-    locale?: string
-  ): Promise<WorkMetadata[] | null> {
+  async searchByText(query: string, locale?: string): Promise<WorkMetadata[] | null> {
     try {
-      const { results } = await this.api.searchBooks(
-        query,
-        1,
-        20,
-        locale
-      );
+      const { results } = await this.api.searchBooks(query, 1, 20, locale);
       if (results.length === 0) return null;
       return results.map(bookResultToWorkMetadata);
     } catch (e) {
@@ -131,10 +121,7 @@ export class HardcoverProvider implements MetadataProvider {
     }
   }
 
-  async searchByIsbn(
-    isbn: string,
-    locale?: string
-  ): Promise<WorkMetadata[] | null> {
+  async searchByIsbn(isbn: string, locale?: string): Promise<WorkMetadata[] | null> {
     // Hardcover's search endpoint handles ISBN queries as plain text
     return this.searchByText(isbn, locale);
   }
@@ -143,10 +130,7 @@ export class HardcoverProvider implements MetadataProvider {
   // Work metadata
   // -----------------------------------------------------------------------
 
-  async getWork(
-    id: string,
-    locale?: string
-  ): Promise<WorkMetadata | null> {
+  async getWork(id: string, locale?: string): Promise<WorkMetadata | null> {
     try {
       const book = await this.api.getWork(id, locale);
       if (!book) return null;
@@ -160,10 +144,7 @@ export class HardcoverProvider implements MetadataProvider {
     }
   }
 
-  async getDescription(
-    id: string,
-    locale?: string
-  ): Promise<string | null> {
+  async getDescription(id: string, locale?: string): Promise<string | null> {
     try {
       const work = await this.getWork(id, locale);
       return work?.description ?? null;
@@ -238,9 +219,7 @@ export class HardcoverProvider implements MetadataProvider {
           title: book.title,
           publisher: book.publisher,
           publishedDate: book.publishedDate,
-          language: book.languages?.[0]
-            ? toLocale(book.languages[0]) ?? book.languages[0]
-            : undefined,
+          language: book.languages?.[0] ? (toLocale(book.languages[0]) ?? book.languages[0]) : undefined,
           pageCount: book.pageCount,
           coverUrl: book.coverUrl,
           format: classifyFormat(book.editionFormat),

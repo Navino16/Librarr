@@ -7,14 +7,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev              # Dev server with hot-reload (nodemon + ts-node)
+npm run dev              # Dev server with hot-reload (nodemon + tsx)
 npm run build            # Build server (tsc) + Next.js
 npm run build:server     # TypeScript compilation only
 npm run build:next       # Next.js build only
 npm start                # Production: node dist/server/index.js
-npm run lint             # ESLint
+npm run lint             # Biome (lint + format check)
+npm run lint:fix         # Biome, apply safe fixes and formatting
 npm run typecheck        # TypeScript type-check (no emit)
-npm run migration:generate  # TypeORM migration generation
+npm run migration:generate -- server/migration/<Name>  # TypeORM migration generation (via tsx)
 npm run migration:run       # Run pending migrations
 npm test                    # Vitest run (unit/integration)
 npm run test:watch          # Vitest watch mode
@@ -79,7 +80,7 @@ Full-stack TypeScript app: **Express 5 backend** (port 5055) + **Next.js 16 / Re
 | `/issue` | `issue.ts` | Issue CRUD |
 | `/issue-comment` | `issueComment.ts` | Issue comment CRUD |
 | `/cache` | `cache.ts` | Cache inspection and clearing |
-| `/webhook` | `webhook.ts` | Webhooks for Readarr, Lidarr, Jellyfin, Plex, Audiobookshelf |
+| `/webhook` | `webhook.ts` | Readarr webhook (`POST /readarr`), token-authenticated (`x-webhook-token` header, or legacy `token` query param) |
 | `/imageproxy` | `server/lib/imageproxy.ts` | Image proxy for media covers |
 
 ### Background Jobs (`server/job/schedule.ts`)
@@ -124,14 +125,17 @@ Full-stack TypeScript app: **Express 5 backend** (port 5055) + **Next.js 16 / Re
 
 ## TypeScript Config
 
-- Target: ES2020, strict mode, decorators enabled (TypeORM)
-- Path aliases: `@server/*` → `server/*`, `@/*` → `src/*`
+- TypeScript 7 (native `tsc`, no JS compiler API): `baseUrl` is removed, `paths` resolve from the tsconfig's folder. `next build` type-checks through the `tsc` CLI (`experimental.useTypeScriptCli`, on by default)
+- ESM (`"type": "module"`). Server: `module: nodenext`, relative imports carry their `.js` extension (`./dir/index.js` for a directory)
+- Target: ES2020, strict mode, `experimentalDecorators` (TypeORM). No `emitDecoratorMetadata` anywhere: every TypeORM `@Column` declares its `type` (an untyped one throws `ColumnTypeUndefinedError`, caught by `tests/server/entityColumnTypes.test.ts`)
+- Migrations are imported explicitly in `server/datasource.ts` (no glob); `tests/server/datasource.test.ts` checks every file of `server/migration/` is registered
+- Path aliases: `@server/*` → `server/*` for tests only (Vitest alias; `server/` uses relative imports and its tsconfig has no `paths`), `@/*` → `src/*`
 - Server has its own tsconfig at `server/tsconfig.json`
 
 ## Code Style
 
 - All code and comments in English
-- ESLint: unused vars warning (allow `_` prefix), `@typescript-eslint/no-explicit-any` warning
+- Biome (`biome.json`): lint + format (single quotes, 120 columns). `noExplicitAny` warning
 - Next.js image domains whitelisted in `next.config.js` (openlibrary, google books, hardcover, spotify, etc.)
 
 ## Environment Variables

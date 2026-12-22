@@ -48,7 +48,7 @@ vi.mock('express', async (importOriginal) => {
 });
 
 vi.mock('express-rate-limit', () => ({
-  default: vi.fn(() => (_req: any, _res: any, next: any) => next()),
+  rateLimit: vi.fn(() => (_req: any, _res: any, next: any) => next()),
   ipKeyGenerator: vi.fn(),
 }));
 
@@ -136,7 +136,10 @@ describe('routes/auth (extra — Plex & OIDC branches)', () => {
       const { default: ds } = await import('@server/datasource');
       (ds.getRepository as any).mockReturnValue({
         findOne: vi.fn().mockResolvedValue({
-          id: 1, email: 'a@b.com', username: 'user1', password: '$hashed',
+          id: 1,
+          email: 'a@b.com',
+          username: 'user1',
+          password: '$hashed',
           permissions: 8, // REQUEST_EBOOK, not admin
           userType: 3,
           avatar: null,
@@ -167,7 +170,10 @@ describe('routes/auth (extra — Plex & OIDC branches)', () => {
       const { default: ds } = await import('@server/datasource');
       (ds.getRepository as any).mockReturnValue({
         findOne: vi.fn().mockResolvedValue({
-          id: 1, email: 'a@b.com', username: 'user1', password: '$hashed',
+          id: 1,
+          email: 'a@b.com',
+          username: 'user1',
+          password: '$hashed',
           permissions: 2, // admin
           userType: 3,
           avatar: null,
@@ -184,10 +190,7 @@ describe('routes/auth (extra — Plex & OIDC branches)', () => {
       };
 
       const res = mockRes();
-      await handlers['POST /local'](
-        mockReq({ body: { email: 'a@b.com', password: 'pass123' }, session }),
-        res
-      );
+      await handlers['POST /local'](mockReq({ body: { email: 'a@b.com', password: 'pass123' }, session }), res);
 
       expect(res.status).toHaveBeenCalledWith(500);
       expect(res.json).toHaveBeenCalledWith({ error: 'Internal server error' });
@@ -367,9 +370,7 @@ describe('routes/auth (extra — Plex & OIDC branches)', () => {
       await handler()(mockReq({ body: { pinId: 42, clientId: 'valid-id' }, session }), res);
 
       expect(session.userId).toBe(5);
-      expect(res.json).toHaveBeenCalledWith(
-        expect.objectContaining({ authenticated: true })
-      );
+      expect(res.json).toHaveBeenCalledWith(expect.objectContaining({ authenticated: true }));
     });
 
     it('returns 500 when session regenerate fails during Plex auth', async () => {
@@ -379,7 +380,10 @@ describe('routes/auth (extra — Plex & OIDC branches)', () => {
       });
       mockCheckPlexPin.mockResolvedValue('auth-token');
       mockGetPlexUser.mockResolvedValue({
-        id: 99, email: 'plex@test.com', username: 'plexuser', thumb: null,
+        id: 99,
+        email: 'plex@test.com',
+        username: 'plexuser',
+        thumb: null,
       });
       mockFindOrCreateUser.mockResolvedValue({ id: 5, email: 'plex@test.com' });
 
@@ -401,7 +405,10 @@ describe('routes/auth (extra — Plex & OIDC branches)', () => {
       });
       mockCheckPlexPin.mockResolvedValue('auth-token');
       mockGetPlexUser.mockResolvedValue({
-        id: 99, email: 'plex@test.com', username: 'plexuser', thumb: null,
+        id: 99,
+        email: 'plex@test.com',
+        username: 'plexuser',
+        thumb: null,
       });
       mockFindOrCreateUser.mockResolvedValue({ id: 5, email: 'plex@test.com' });
 
@@ -638,7 +645,12 @@ describe('routes/auth (extra — Plex & OIDC branches)', () => {
     });
 
     it('redirects with no_account error when user not found/created', async () => {
-      const provider = { id: 'p1', issuerUrl: 'https://issuer.example.com', autoCreateUsers: false, defaultPermissions: 8 };
+      const provider = {
+        id: 'p1',
+        issuerUrl: 'https://issuer.example.com',
+        autoCreateUsers: false,
+        defaultPermissions: 8,
+      };
       mockGetInstance.mockReturnValue({
         main: { oidcLogin: true, applicationUrl: 'http://localhost:5055' },
         oidcProviders: [provider],
@@ -675,7 +687,12 @@ describe('routes/auth (extra — Plex & OIDC branches)', () => {
     });
 
     it('creates session and redirects on successful OIDC auth', async () => {
-      const provider = { id: 'p1', issuerUrl: 'https://issuer.example.com', autoCreateUsers: true, defaultPermissions: 8 };
+      const provider = {
+        id: 'p1',
+        issuerUrl: 'https://issuer.example.com',
+        autoCreateUsers: true,
+        defaultPermissions: 8,
+      };
       mockGetInstance.mockReturnValue({
         main: { oidcLogin: true, applicationUrl: 'http://localhost:5055' },
         oidcProviders: [provider],

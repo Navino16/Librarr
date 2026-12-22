@@ -15,10 +15,7 @@ test.describe('Readarr Settings Page', () => {
     contentType: 'ebook',
   };
 
-  function setupRoutes(
-    page: import('@playwright/test').Page,
-    servers: typeof mockServer[] = [mockServer]
-  ) {
+  function setupRoutes(page: import('@playwright/test').Page, servers: (typeof mockServer)[] = [mockServer]) {
     return page.route('**/api/v1/settings/readarr', (route) => {
       if (route.request().method() === 'GET') {
         route.fulfill({

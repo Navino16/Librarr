@@ -1,11 +1,11 @@
 import nodemailer from 'nodemailer';
 import type { Transporter } from 'nodemailer';
-import type { User } from '../../../entity/User';
-import type { UserSettings } from '../../../entity/UserSettings';
-import type { NotificationPayload, UserNotificationAgent } from '../index';
-import type { SmtpSettings } from '@server/types/settings';
-import Settings from '../../settings';
-import logger from '../../../logger';
+import type { User } from '../../../entity/User.js';
+import type { UserSettings } from '../../../entity/UserSettings.js';
+import type { NotificationPayload, UserNotificationAgent } from '../index.js';
+import type { SmtpSettings } from '../../../types/settings.js';
+import Settings from '../../settings.js';
+import logger from '../../../logger.js';
 
 function escapeHtml(str: string): string {
   return str
@@ -30,10 +30,7 @@ class EmailAgent implements UserNotificationAgent {
       host: smtp.host,
       port: smtp.port || 587,
       secure: smtp.secure,
-      auth:
-        smtp.authUser || smtp.authPass
-          ? { user: smtp.authUser, pass: smtp.authPass }
-          : undefined,
+      auth: smtp.authUser || smtp.authPass ? { user: smtp.authUser, pass: smtp.authPass } : undefined,
       requireTLS: smtp.requireTls,
       tls: {
         rejectUnauthorized: !smtp.allowSelfSigned,
@@ -41,11 +38,7 @@ class EmailAgent implements UserNotificationAgent {
     });
   }
 
-  async sendToUser(
-    payload: NotificationPayload,
-    user: User,
-    _userSettings: UserSettings
-  ): Promise<boolean> {
+  async sendToUser(payload: NotificationPayload, user: User, _userSettings: UserSettings): Promise<boolean> {
     if (!user.email) return false;
     return this.sendEmail(payload, user.email);
   }
@@ -60,9 +53,7 @@ class EmailAgent implements UserNotificationAgent {
     try {
       const html = this.buildPasswordResetHtml(resetUrl, appTitle);
       await transport.sendMail({
-        from: smtp.senderName
-          ? `"${smtp.senderName}" <${smtp.senderAddress}>`
-          : smtp.senderAddress,
+        from: smtp.senderName ? `"${smtp.senderName}" <${smtp.senderAddress}>` : smtp.senderAddress,
         to: recipientEmail,
         subject: `${appTitle} — Password Reset`,
         html,
@@ -89,10 +80,7 @@ class EmailAgent implements UserNotificationAgent {
     );
   }
 
-  private async sendEmail(
-    payload: NotificationPayload,
-    recipientEmail: string
-  ): Promise<boolean> {
+  private async sendEmail(payload: NotificationPayload, recipientEmail: string): Promise<boolean> {
     const smtp = this.getSmtpConfig();
     if (!smtp?.host || !smtp.senderAddress) return false;
 
@@ -102,9 +90,7 @@ class EmailAgent implements UserNotificationAgent {
     try {
       const html = this.buildHtml(payload);
       await transport.sendMail({
-        from: smtp.senderName
-          ? `"${smtp.senderName}" <${smtp.senderAddress}>`
-          : smtp.senderAddress,
+        from: smtp.senderName ? `"${smtp.senderName}" <${smtp.senderAddress}>` : smtp.senderAddress,
         to: recipientEmail,
         subject: payload.subject,
         html,

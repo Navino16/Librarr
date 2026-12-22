@@ -1,28 +1,25 @@
-import dataSource from '../datasource';
-import { BookRequest } from '../entity/BookRequest';
-import { Edition } from '../entity/Edition';
-import { Work } from '../entity/Work';
-import { MusicRequest } from '../entity/MusicRequest';
-import { RequestStatus, WorkStatus } from '../constants/work';
-import { getMetadataResolver } from './metadataResolverInstance';
-import { EditionData } from '../api/metadata/types';
-import ReadarrApi from '../api/servarr/readarr';
-import type { ReadarrAddOptions } from '@server/types/servarr';
-import type { ReadarrSettings } from '@server/types/settings';
-import Settings from '../lib/settings';
-import { buildServerUrl } from '../lib/serverUrl';
-import { notifyEvent } from '../lib/notifications/router';
-import { NotificationType } from '../lib/notifications';
-import logger from '../logger';
+import dataSource from '../datasource.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import { Edition } from '../entity/Edition.js';
+import { Work } from '../entity/Work.js';
+import type { MusicRequest } from '../entity/MusicRequest.js';
+import { RequestStatus, WorkStatus } from '../constants/work.js';
+import { getMetadataResolver } from './metadataResolverInstance.js';
+import type { EditionData } from '../api/metadata/types.js';
+import ReadarrApi from '../api/servarr/readarr.js';
+import type { ReadarrAddOptions } from '../types/servarr.js';
+import type { ReadarrSettings } from '../types/settings.js';
+import Settings from '../lib/settings.js';
+import { buildServerUrl } from '../lib/serverUrl.js';
+import { notifyEvent } from '../lib/notifications/router.js';
+import { NotificationType } from '../lib/notifications/index.js';
+import logger from '../logger.js';
 
 /**
  * Select the Readarr server configured for the given content type.
  * Only one server per content type is allowed.
  */
-export function selectReadarrServer(
-  format: string,
-  serverId?: number
-): ReadarrSettings | null {
+export function selectReadarrServer(format: string, serverId?: number): ReadarrSettings | null {
   const settings = Settings.getInstance();
   const servers = settings.readarr;
 
@@ -58,17 +55,12 @@ function getForeignBookId(work: Work, _server: ReadarrSettings): string {
  * 2. English ('en') fallback
  * 3. First available edition
  */
-function selectBestEdition(
-  editions: EditionData[],
-  requestedLanguage?: string
-): EditionData | null {
+function selectBestEdition(editions: EditionData[], requestedLanguage?: string): EditionData | null {
   if (editions.length === 0) return null;
 
   // Priority 1: exact language match
   if (requestedLanguage) {
-    const exactMatch = editions.find(
-      (e) => e.language === requestedLanguage
-    );
+    const exactMatch = editions.find((e) => e.language === requestedLanguage);
     if (exactMatch) return exactMatch;
   }
 
@@ -84,11 +76,7 @@ function selectBestEdition(
  * Persist fetched editions to the database, replacing any existing ones
  * for the same work+format combination.
  */
-async function persistEditions(
-  work: Work,
-  format: string,
-  editionsData: EditionData[]
-): Promise<Edition[]> {
+async function persistEditions(work: Work, format: string, editionsData: EditionData[]): Promise<Edition[]> {
   const editionRepo = dataSource.getRepository(Edition);
 
   // Delete old editions for this work+format
@@ -139,9 +127,7 @@ async function persistEditions(
  * 3. Send to Readarr for download
  * 4. Update request and work status
  */
-export async function processApprovedBookRequest(
-  request: BookRequest
-): Promise<void> {
+export async function processApprovedBookRequest(request: BookRequest): Promise<void> {
   const requestRepo = dataSource.getRepository(BookRequest);
   const workRepo = dataSource.getRepository(Work);
 
@@ -150,7 +136,7 @@ export async function processApprovedBookRequest(
     if (!request.work) {
       const loaded = await requestRepo.findOne({
         where: { id: request.id },
-        relations: ['work'],
+        relations: { work: true },
       });
       if (!loaded) {
         logger.error('processApprovedBookRequest: request not found', {
@@ -168,10 +154,10 @@ export async function processApprovedBookRequest(
     // Step 1: Select Readarr server
     const server = selectReadarrServer(format, request.readarrServerId ?? undefined);
     if (!server) {
-      logger.info(
-        'processApprovedBookRequest: no Readarr server configured for format, keeping request pending',
-        { format, requestId: request.id }
-      );
+      logger.info('processApprovedBookRequest: no Readarr server configured for format, keeping request pending', {
+        format,
+        requestId: request.id,
+      });
       // No download manager configured — leave request as-is so it can
       // be processed later when a Readarr server is added.
       return;
@@ -202,10 +188,12 @@ export async function processApprovedBookRequest(
     // Step 4: Select best edition
     const bestEdition = selectBestEdition(editions, request.requestedLanguage);
     if (!bestEdition) {
-      logger.warn(
-        'processApprovedBookRequest: no suitable edition found',
-        { requestId: request.id, workId: work.id, format, language }
-      );
+      logger.warn('processApprovedBookRequest: no suitable edition found', {
+        requestId: request.id,
+        workId: work.id,
+        format,
+        language,
+      });
       request.status = RequestStatus.FAILED;
       await requestRepo.save(request);
       notifyRequestFailed(request, work);
@@ -228,9 +216,7 @@ export async function processApprovedBookRequest(
     const readarrApi = new ReadarrApi(buildServerUrl(server), server.apiKey);
 
     // First, look up the book in Readarr to get author info
-    const lookupTerm = isbn
-      ? `isbn:${isbn}`
-      : `goodreads:${foreignBookId}`;
+    const lookupTerm = isbn ? `isbn:${isbn}` : `goodreads:${foreignBookId}`;
 
     let foreignAuthorId = '';
     let foreignEditionId = '';
@@ -284,10 +270,10 @@ export async function processApprovedBookRequest(
 
     // If we still don't have a foreignAuthorId, we can't properly add to Readarr
     if (!foreignAuthorId) {
-      logger.error(
-        'processApprovedBookRequest: could not resolve foreignAuthorId',
-        { requestId: request.id, lookupTerm }
-      );
+      logger.error('processApprovedBookRequest: could not resolve foreignAuthorId', {
+        requestId: request.id,
+        lookupTerm,
+      });
       request.status = RequestStatus.FAILED;
       await requestRepo.save(request);
       notifyRequestFailed(request, work);
@@ -390,8 +376,6 @@ function notifyRequestFailed(request: BookRequest, work?: Work): void {
  * Process an approved music request.
  * TODO: Implement Lidarr integration (similar pattern to book requests).
  */
-export async function processApprovedMusicRequest(
-  _request: MusicRequest
-): Promise<void> {
+export async function processApprovedMusicRequest(_request: MusicRequest): Promise<void> {
   logger.warn('processApprovedMusicRequest is not yet implemented');
 }

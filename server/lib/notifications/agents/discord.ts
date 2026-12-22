@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { NotificationAgent, NotificationPayload } from '../index';
-import Settings from '../../settings';
-import logger from '../../../logger';
+import type { NotificationAgent, NotificationPayload } from '../index.js';
+import Settings from '../../settings.js';
+import logger from '../../../logger.js';
 
 class DiscordAgent implements NotificationAgent {
   id = 'discord';
@@ -21,8 +21,7 @@ class DiscordAgent implements NotificationAgent {
     try {
       const parsed = new URL(url);
       return (
-        parsed.protocol === 'https:' &&
-        (parsed.hostname === 'discord.com' || parsed.hostname.endsWith('.discord.com'))
+        parsed.protocol === 'https:' && (parsed.hostname === 'discord.com' || parsed.hostname.endsWith('.discord.com'))
       );
     } catch {
       return false;
@@ -79,13 +78,13 @@ class DiscordAgent implements NotificationAgent {
 
   private getColor(type: number): number {
     const colors: Record<number, number> = {
-      1: 0xf59e0b,   // PENDING - yellow
-      2: 0x6366f1,   // APPROVED - indigo
-      4: 0x22c55e,   // AVAILABLE - green
-      8: 0xef4444,   // FAILED - red
-      16: 0xef4444,  // DECLINED - red
-      32: 0x6366f1,  // AUTO_APPROVED - indigo
-      64: 0xf59e0b,  // ISSUE_CREATED - yellow
+      1: 0xf59e0b, // PENDING - yellow
+      2: 0x6366f1, // APPROVED - indigo
+      4: 0x22c55e, // AVAILABLE - green
+      8: 0xef4444, // FAILED - red
+      16: 0xef4444, // DECLINED - red
+      32: 0x6366f1, // AUTO_APPROVED - indigo
+      64: 0xf59e0b, // ISSUE_CREATED - yellow
       128: 0x94a3b8, // ISSUE_COMMENT - gray
       256: 0x22c55e, // ISSUE_RESOLVED - green
       512: 0xf59e0b, // ISSUE_REOPENED - yellow

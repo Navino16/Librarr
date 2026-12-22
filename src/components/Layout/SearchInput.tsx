@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import type React from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
 import { useTranslations } from 'next-intl';
 
@@ -21,13 +22,13 @@ export default function SearchInput() {
 
   // Sync input when URL changes externally (e.g. back/forward navigation)
   const urlQuery = typeof router.query.query === 'string' ? router.query.query : undefined;
+  // biome-ignore lint/correctness/useExhaustiveDependencies(router.pathname): only sync on URL change
   useEffect(() => {
     if (urlQuery !== undefined) {
       setQuery(urlQuery);
     } else if (router.pathname !== '/search') {
       setQuery('');
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only sync on URL change
   }, [urlQuery]);
 
   const isbnDetected = useMemo(() => isIsbn(query.trim()), [query]);

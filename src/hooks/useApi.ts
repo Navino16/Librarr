@@ -4,10 +4,7 @@ interface ApiOptions extends RequestInit {
   params?: Record<string, string>;
 }
 
-async function apiRequest<T>(
-  endpoint: string,
-  options: ApiOptions = {}
-): Promise<T> {
+async function apiRequest<T>(endpoint: string, options: ApiOptions = {}): Promise<T> {
   const { params, ...fetchOptions } = options;
 
   let url = `${API_BASE}${endpoint}`;

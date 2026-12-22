@@ -1,9 +1,9 @@
 import { test as setup, expect, request as playwrightRequest } from '@playwright/test';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const BASE_URL = 'http://localhost:5156';
-const AUTH_DIR = path.join(__dirname, '.auth');
+const AUTH_DIR = path.join(import.meta.dirname, '.auth');
 
 setup('seed database and create auth states', async () => {
   if (!fs.existsSync(AUTH_DIR)) {
@@ -45,10 +45,7 @@ setup('seed database and create auth states', async () => {
 
   // Save admin storage state
   const adminState = await adminContext.storageState();
-  fs.writeFileSync(
-    path.join(AUTH_DIR, 'admin.json'),
-    JSON.stringify(adminState, null, 2)
-  );
+  fs.writeFileSync(path.join(AUTH_DIR, 'admin.json'), JSON.stringify(adminState, null, 2));
   await adminContext.dispose();
 
   // --- User setup ---
@@ -64,9 +61,6 @@ setup('seed database and create auth states', async () => {
 
   // Save user storage state
   const userState = await userContext.storageState();
-  fs.writeFileSync(
-    path.join(AUTH_DIR, 'user.json'),
-    JSON.stringify(userState, null, 2)
-  );
+  fs.writeFileSync(path.join(AUTH_DIR, 'user.json'), JSON.stringify(userState, null, 2));
   await userContext.dispose();
 });

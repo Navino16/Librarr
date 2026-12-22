@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -63,21 +63,14 @@ export default function RequestsPage() {
   const statusParam = STATUS_FILTER_MAP[filter];
   const queryString = `/api/v1/request?take=${pageSize}&skip=${page * pageSize}${statusParam != null ? `&status=${statusParam}` : ''}`;
 
-  const { data, isLoading, mutate } = useSWR<PaginatedResponse<RequestListItem>>(
-    queryString,
-    fetcher
-  );
+  const { data, isLoading, mutate } = useSWR<PaginatedResponse<RequestListItem>>(queryString, fetcher);
 
   // Fetch status counts
-  const { data: counts } = useSWR<RequestCountResponse>(
-    '/api/v1/request/count',
-    fetcher
-  );
+  const { data: counts } = useSWR<RequestCountResponse>('/api/v1/request/count', fetcher);
 
   // --- Helpers ---
 
-  const isBookRequest = (req: RequestListItem): req is BookRequestItem =>
-    req.type === 'book';
+  const isBookRequest = (req: RequestListItem): req is BookRequestItem => req.type === 'book';
 
   const canManageRequest = (request: RequestListItem): boolean => {
     if (!user) return false;
@@ -86,10 +79,9 @@ export default function RequestsPage() {
     return hasPermission(user.permissions, perm);
   };
 
-  const canViewProfiles = user && (
-    hasPermission(user.permissions, Permission.ADMIN) ||
-    hasPermission(user.permissions, Permission.MANAGE_USERS)
-  );
+  const canViewProfiles =
+    user &&
+    (hasPermission(user.permissions, Permission.ADMIN) || hasPermission(user.permissions, Permission.MANAGE_USERS));
 
   const isOwner = (request: RequestListItem): boolean => {
     return !!user && request.requestedBy?.id === user.id;
@@ -164,9 +156,7 @@ export default function RequestsPage() {
       await apiPut(`/request/${requestId}`, { status, ...extra });
       mutate();
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : tc('error')
-      );
+      setActionError(err instanceof Error ? err.message : tc('error'));
     } finally {
       setActionLoading(null);
     }
@@ -181,7 +171,11 @@ export default function RequestsPage() {
       const servers = await apiGet<ServerOption[]>('/settings/servers-for-request', params);
 
       if (servers.length <= 1) {
-        await handleAction(request.id, RequestStatus.APPROVED, servers.length === 1 ? { serverId: servers[0].id } : undefined);
+        await handleAction(
+          request.id,
+          RequestStatus.APPROVED,
+          servers.length === 1 ? { serverId: servers[0].id } : undefined
+        );
       } else {
         setServerList(servers);
         setSelectedServerId(servers.find((s) => s.isDefault)?.id ?? servers[0].id);
@@ -216,9 +210,7 @@ export default function RequestsPage() {
       await apiDelete(`/request/${requestId}`);
       mutate();
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : tc('error')
-      );
+      setActionError(err instanceof Error ? err.message : tc('error'));
     } finally {
       setActionLoading(null);
       setDeleteConfirm(null);
@@ -228,7 +220,11 @@ export default function RequestsPage() {
   // --- Filter tabs with counts ---
 
   const filters: { key: StatusFilterKey; labelKey: string; count?: number }[] = [
-    { key: '', labelKey: 'all', count: counts ? counts.pending + counts.approved + counts.declined + counts.completed + counts.failed : undefined },
+    {
+      key: '',
+      labelKey: 'all',
+      count: counts ? counts.pending + counts.approved + counts.declined + counts.completed + counts.failed : undefined,
+    },
     { key: 'pending', labelKey: 'pending', count: counts?.pending },
     { key: 'approved', labelKey: 'approved', count: counts?.approved },
     { key: 'completed', labelKey: 'completed', count: counts?.completed },
@@ -236,8 +232,7 @@ export default function RequestsPage() {
     { key: 'failed', labelKey: 'failed', count: counts?.failed },
   ];
 
-  const isTerminal = (status: number) =>
-    status === RequestStatus.DECLINED || status === RequestStatus.COMPLETED;
+  const isTerminal = (status: number) => status === RequestStatus.DECLINED || status === RequestStatus.COMPLETED;
 
   // --- Status badge ---
 
@@ -251,9 +246,7 @@ export default function RequestsPage() {
     }[status] || { label: t('pending'), bg: 'bg-gray-500' };
 
     return (
-      <span className={`px-2 py-0.5 rounded-full text-xs font-medium text-white ${config.bg}`}>
-        {config.label}
-      </span>
+      <span className={`px-2 py-0.5 rounded-full text-xs font-medium text-white ${config.bg}`}>{config.label}</span>
     );
   };
 
@@ -264,7 +257,11 @@ export default function RequestsPage() {
       return (
         <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-xs font-medium rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/20">
           <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
+            />
           </svg>
           {t('formatMusic')}
         </span>
@@ -275,7 +272,11 @@ export default function RequestsPage() {
       return (
         <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-xs font-medium rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/20">
           <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+            />
           </svg>
           {t('formatEbook')}
         </span>
@@ -285,7 +286,11 @@ export default function RequestsPage() {
     return (
       <span className="inline-flex items-center gap-1 px-1.5 py-0.5 text-xs font-medium rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/20">
         <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
+          />
         </svg>
         {t('formatAudiobook')}
       </span>
@@ -338,7 +343,9 @@ export default function RequestsPage() {
   return (
     <>
       <Head>
-        <title>{t('title')} - {settings?.appTitle || 'Librarr'}</title>
+        <title>
+          {t('title')} - {settings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         <h1 className="text-2xl font-bold mb-6">{t('title')}</h1>
@@ -351,7 +358,14 @@ export default function RequestsPage() {
               className="ml-2 p-1 rounded hover:bg-librarr-danger/20 transition-colors"
               aria-label={tc('dismiss')}
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+                aria-hidden="true"
+              >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -363,7 +377,10 @@ export default function RequestsPage() {
           {filters.map((f) => (
             <button
               key={f.key}
-              onClick={() => { setFilter(f.key); setPage(0); }}
+              onClick={() => {
+                setFilter(f.key);
+                setPage(0);
+              }}
               aria-current={filter === f.key ? 'true' : undefined}
               className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${
                 filter === f.key
@@ -373,11 +390,11 @@ export default function RequestsPage() {
             >
               {f.key === '' ? tc('all') : t(f.labelKey)}
               {f.count != null && f.count > 0 && (
-                <span className={`px-1.5 py-0.5 rounded-full text-xs tabular-nums ${
-                  filter === f.key
-                    ? 'bg-white/20'
-                    : 'bg-librarr-bg-lighter'
-                }`}>
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-xs tabular-nums ${
+                    filter === f.key ? 'bg-white/20' : 'bg-librarr-bg-lighter'
+                  }`}
+                >
                   {f.count}
                 </span>
               )}
@@ -397,28 +414,40 @@ export default function RequestsPage() {
               const title = getTitle(request);
 
               return (
-                <div
-                  key={`${request.type}-${request.id}`}
-                  className="card flex items-stretch overflow-hidden"
-                >
+                <div key={`${request.type}-${request.id}`} className="card flex items-stretch overflow-hidden">
                   {/* Cover thumbnail */}
                   <div className="relative flex-shrink-0 w-14 bg-librarr-bg-lighter">
                     {coverUrl ? (
-                      <CoverImage
-                        src={coverUrl}
-                        alt={title}
-                        sizes="56px"
-                        className="object-cover"
-                      />
+                      <CoverImage src={coverUrl} alt={title} sizes="56px" className="object-cover" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-librarr-bg-lighter text-librarr-text-muted">
                         {isBookRequest(request) ? (
-                          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeWidth={1.5}
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                            />
                           </svg>
                         ) : (
-                          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                          <svg
+                            className="w-5 h-5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeWidth={1.5}
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
+                            />
                           </svg>
                         )}
                       </div>
@@ -464,9 +493,12 @@ export default function RequestsPage() {
 
                     {/* Requested by + date */}
                     <div className="hidden md:flex flex-col items-end text-xs text-librarr-text-muted flex-shrink-0 md:w-[120px]">
-                      {request.requestedBy && (
-                        canViewProfiles ? (
-                          <Link href={`/users/${request.requestedBy.id}`} className="flex items-center gap-1.5 hover:text-librarr-primary transition-colors">
+                      {request.requestedBy &&
+                        (canViewProfiles ? (
+                          <Link
+                            href={`/users/${request.requestedBy.id}`}
+                            className="flex items-center gap-1.5 hover:text-librarr-primary transition-colors"
+                          >
                             {request.requestedBy.avatar && (
                               <Image
                                 src={request.requestedBy.avatar}
@@ -491,16 +523,18 @@ export default function RequestsPage() {
                             )}
                             {request.requestedBy.username}
                           </span>
-                        )
-                      )}
+                        ))}
                       <span>{getRelativeTime(request.createdAt)}</span>
                     </div>
 
                     {/* Mobile: user + date inline */}
                     <div className="flex md:hidden items-center gap-2 text-xs text-librarr-text-muted">
-                      {request.requestedBy && (
-                        canViewProfiles ? (
-                          <Link href={`/users/${request.requestedBy.id}`} className="flex items-center gap-1 hover:text-librarr-primary transition-colors">
+                      {request.requestedBy &&
+                        (canViewProfiles ? (
+                          <Link
+                            href={`/users/${request.requestedBy.id}`}
+                            className="flex items-center gap-1 hover:text-librarr-primary transition-colors"
+                          >
                             {request.requestedBy.avatar && (
                               <Image
                                 src={request.requestedBy.avatar}
@@ -525,8 +559,7 @@ export default function RequestsPage() {
                             )}
                             {request.requestedBy.username}
                           </span>
-                        )
-                      )}
+                        ))}
                       <span>&middot;</span>
                       <span>{getRelativeTime(request.createdAt)}</span>
                     </div>
@@ -546,15 +579,16 @@ export default function RequestsPage() {
                         )}
 
                         {/* Complete (approved/failed, managers) */}
-                        {canManageRequest(request) && (request.status === RequestStatus.APPROVED || request.status === RequestStatus.FAILED) && (
-                          <button
-                            onClick={() => handleAction(request.id, RequestStatus.COMPLETED)}
-                            disabled={loading}
-                            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-librarr-primary text-white hover:bg-librarr-primary/80 transition-colors disabled:opacity-50 whitespace-nowrap"
-                          >
-                            {t('completeRequest')}
-                          </button>
-                        )}
+                        {canManageRequest(request) &&
+                          (request.status === RequestStatus.APPROVED || request.status === RequestStatus.FAILED) && (
+                            <button
+                              onClick={() => handleAction(request.id, RequestStatus.COMPLETED)}
+                              disabled={loading}
+                              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-librarr-primary text-white hover:bg-librarr-primary/80 transition-colors disabled:opacity-50 whitespace-nowrap"
+                            >
+                              {t('completeRequest')}
+                            </button>
+                          )}
 
                         {/* Decline / Delete */}
                         {canManageRequest(request) && !isTerminal(request.status) ? (
@@ -615,11 +649,7 @@ export default function RequestsPage() {
       </div>
 
       {/* Server Selection Modal */}
-      <Modal
-        open={!!approveModal}
-        onClose={() => setApproveModal(null)}
-        title={t('selectServer')}
-      >
+      <Modal open={!!approveModal} onClose={() => setApproveModal(null)} title={t('selectServer')}>
         <div className="space-y-4">
           <p className="text-sm text-librarr-text-muted">{t('selectServerDescription')}</p>
           <div className="space-y-2">
@@ -668,11 +698,7 @@ export default function RequestsPage() {
       </Modal>
 
       {/* Decline Modal */}
-      <Modal
-        open={!!declineModal}
-        onClose={() => setDeclineModal(null)}
-        title={t('declineModalTitle')}
-      >
+      <Modal open={!!declineModal} onClose={() => setDeclineModal(null)} title={t('declineModalTitle')}>
         <div className="space-y-4">
           <div>
             <label className="block text-sm font-medium mb-1">{t('declineReason')}</label>
@@ -708,11 +734,7 @@ export default function RequestsPage() {
       </Modal>
 
       {/* Delete Confirmation Modal */}
-      <Modal
-        open={deleteConfirm !== null}
-        onClose={() => setDeleteConfirm(null)}
-        title={t('deleteRequest')}
-      >
+      <Modal open={deleteConfirm !== null} onClose={() => setDeleteConfirm(null)} title={t('deleteRequest')}>
         <div className="space-y-4">
           <p className="text-sm text-librarr-text-muted">{t('confirmDelete')}</p>
           <div className="flex justify-end gap-2">

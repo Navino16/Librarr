@@ -1,19 +1,19 @@
-import { Router, Request, Response } from 'express';
+import { Router, type Request, type Response } from 'express';
 import bcrypt from 'bcrypt';
 import { v4 as uuid } from 'uuid';
-import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
-import dataSource from '../datasource';
-import { User } from '../entity/User';
-import { isAuthenticated, invalidateUserCache } from '../middleware/auth';
-import logger from '../logger';
-import { param } from '../utils/params';
-import { UserType } from '../constants/user';
-import { Permission, hasPermission } from '../lib/permissions';
-import emailAgent from '../lib/notifications/agents/email';
-import Settings from '../lib/settings';
-import { createPlexPin, checkPlexPin, getPlexUser } from '../lib/plexAuth';
-import { generateAuthorizationUrl, exchangeCode } from '../lib/oidcAuth';
-import { findOrCreateUser } from '../lib/authHelpers';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
+import dataSource from '../datasource.js';
+import { User } from '../entity/User.js';
+import { isAuthenticated, invalidateUserCache } from '../middleware/auth.js';
+import logger from '../logger.js';
+import { param } from '../utils/params.js';
+import { UserType } from '../constants/user.js';
+import { Permission, hasPermission } from '../lib/permissions.js';
+import emailAgent from '../lib/notifications/agents/email.js';
+import Settings from '../lib/settings.js';
+import { createPlexPin, checkPlexPin, getPlexUser } from '../lib/plexAuth.js';
+import { generateAuthorizationUrl, exchangeCode } from '../lib/oidcAuth.js';
+import { findOrCreateUser } from '../lib/authHelpers.js';
 
 const router = Router();
 
@@ -40,7 +40,9 @@ const accountLimiter = rateLimit({
   max: 10,
   keyGenerator: (req: Request) => {
     const email = req.body?.email;
-    return typeof email === 'string' ? `account:${email.toLowerCase().trim()}` : ipKeyGenerator(req.ip ?? '127.0.0.1', 56);
+    return typeof email === 'string'
+      ? `account:${email.toLowerCase().trim()}`
+      : ipKeyGenerator(req.ip ?? '127.0.0.1', 56);
   },
   message: { error: 'Too many login attempts for this account, please try again later' },
   standardHeaders: true,
@@ -72,10 +74,18 @@ router.post('/local', authLimiter, accountLimiter, async (req: Request, res: Res
     const userRepository = dataSource.getRepository(User);
     const user = await userRepository.findOne({
       where: { email },
-      select: ['id', 'email', 'username', 'password', 'permissions', 'userType', 'avatar'],
+      select: {
+        id: true,
+        email: true,
+        username: true,
+        password: true,
+        permissions: true,
+        userType: true,
+        avatar: true,
+      },
     });
 
-    if (!user || !user.password) {
+    if (!user?.password) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
@@ -149,7 +159,7 @@ router.post('/reset-password', resetLimiter, async (req: Request, res: Response)
     const userRepository = dataSource.getRepository(User);
     const user = await userRepository.findOne({
       where: { email: normalizedEmail },
-      select: ['id', 'email', 'userType', 'resetPasswordGuid', 'resetPasswordExpiry'],
+      select: { id: true, email: true, userType: true, resetPasswordGuid: true, resetPasswordExpiry: true },
     });
 
     if (user && user.userType === UserType.LOCAL) {
@@ -165,7 +175,9 @@ router.post('/reset-password', resetLimiter, async (req: Request, res: Response)
         const resetUrl = `${baseUrl}/login/reset-password/${user.resetPasswordGuid}`;
         await emailAgent.sendPasswordReset(user.email, resetUrl, settings.main.appTitle);
       } else if (!baseUrl) {
-        logger.warn('Password reset requested but applicationUrl is not configured — email not sent', { userId: user.id });
+        logger.warn('Password reset requested but applicationUrl is not configured — email not sent', {
+          userId: user.id,
+        });
       }
     }
 
@@ -190,7 +202,7 @@ router.post('/reset-password/:guid', resetLimiter, async (req: Request, res: Res
     const userRepository = dataSource.getRepository(User);
     const user = await userRepository.findOne({
       where: { resetPasswordGuid: guid },
-      select: ['id', 'password', 'resetPasswordGuid', 'resetPasswordExpiry'],
+      select: { id: true, password: true, resetPasswordGuid: true, resetPasswordExpiry: true },
     });
 
     if (!user) {

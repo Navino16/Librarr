@@ -1,5 +1,5 @@
 import winston from 'winston';
-import path from 'path';
+import path from 'node:path';
 
 const CONFIG_DIR = path.join(process.cwd(), 'config');
 
@@ -52,7 +52,9 @@ if (process.env.NODE_ENV === 'production') {
       );
     })
     .catch(() => {
-      console.warn('winston-daily-rotate-file not available, file logging disabled. Install it for persistent log files.');
+      console.warn(
+        'winston-daily-rotate-file not available, file logging disabled. Install it for persistent log files.'
+      );
     });
 }
 

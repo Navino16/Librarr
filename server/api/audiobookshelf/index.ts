@@ -1,5 +1,5 @@
-import ExternalApi from '../externalapi';
-import logger from '../../logger';
+import ExternalApi from '../externalapi.js';
+import logger from '../../logger.js';
 
 export interface ABSLibrary {
   id: string;
@@ -51,10 +51,9 @@ class AudiobookshelfApi extends ExternalApi {
 
   async getLibraryItems(libraryId: string, limit = 100): Promise<ABSLibraryItem[]> {
     try {
-      const data = await this.get<{ results: ABSLibraryItem[] }>(
-        `/api/libraries/${libraryId}/items`,
-        { params: { limit: limit.toString() } }
-      );
+      const data = await this.get<{ results: ABSLibraryItem[] }>(`/api/libraries/${libraryId}/items`, {
+        params: { limit: limit.toString() },
+      });
       return data.results || [];
     } catch (e) {
       logger.error('Audiobookshelf library items error', { error: e });

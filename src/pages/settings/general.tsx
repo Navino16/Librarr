@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Head from 'next/head';
 import useSWR from 'swr';
 import { useTranslations } from 'next-intl';
@@ -19,7 +19,11 @@ function buildForm(mainSettings: Record<string, unknown> | undefined) {
   };
 }
 
-function SettingsForm({ mainSettings, mutate, mutatePublic }: {
+function SettingsForm({
+  mainSettings,
+  mutate,
+  mutatePublic,
+}: {
   mainSettings: Record<string, unknown>;
   mutate: () => void;
   mutatePublic: () => void;
@@ -64,7 +68,9 @@ function SettingsForm({ mainSettings, mutate, mutatePublic }: {
   return (
     <>
       <Head>
-        <title>{t('generalTitle')} - {publicSettings?.appTitle || 'Librarr'}</title>
+        <title>
+          {t('generalTitle')} - {publicSettings?.appTitle || 'Librarr'}
+        </title>
       </Head>
       <div>
         <h1 className="text-2xl font-bold mb-8">{t('generalTitle')}</h1>
@@ -72,7 +78,16 @@ function SettingsForm({ mainSettings, mutate, mutatePublic }: {
         {/* Feedback toast */}
         {saved && (
           <div className="mb-6 px-4 py-2.5 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm flex items-center gap-2">
-            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+            <svg
+              className="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
             {tc('settingsSaved')}
           </div>
         )}
@@ -87,7 +102,15 @@ function SettingsForm({ mainSettings, mutate, mutatePublic }: {
           <div className="px-5 py-4 border-b border-librarr-bg-lighter bg-librarr-bg-lighter/30">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-librarr-primary/15 text-librarr-primary-light flex items-center justify-center">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <circle cx="12" cy="12" r="3" />
                   <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1.08 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1.08z" />
                 </svg>
@@ -108,9 +131,7 @@ function SettingsForm({ mainSettings, mutate, mutatePublic }: {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                {t('applicationUrl')}
-              </label>
+              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{t('applicationUrl')}</label>
               <input
                 type="text"
                 className="input-field max-w-md"
@@ -127,8 +148,17 @@ function SettingsForm({ mainSettings, mutate, mutatePublic }: {
           <div className="px-5 py-4 border-b border-librarr-bg-lighter bg-librarr-bg-lighter/30">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                 </svg>
               </div>
               <h2 className="font-semibold">{t('bookMetadataServer')}</h2>
@@ -136,15 +166,15 @@ function SettingsForm({ mainSettings, mutate, mutatePublic }: {
           </div>
           <div className="p-5">
             <div className="flex items-center gap-2 mb-3">
-              <label className="block text-sm font-medium text-librarr-text-muted">
-                {t('bookMetadataServer')}
-              </label>
+              <label className="block text-sm font-medium text-librarr-text-muted">{t('bookMetadataServer')}</label>
               {mainSettings && (
-                <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${
-                  mainSettings.hardcoverTokenSet
-                    ? 'bg-green-500/15 text-green-400 border border-green-500/20'
-                    : 'bg-yellow-500/15 text-yellow-400 border border-yellow-500/20'
-                }`}>
+                <span
+                  className={`px-2 py-0.5 text-xs font-medium rounded-full ${
+                    mainSettings.hardcoverTokenSet
+                      ? 'bg-green-500/15 text-green-400 border border-green-500/20'
+                      : 'bg-yellow-500/15 text-yellow-400 border border-yellow-500/20'
+                  }`}
+                >
                   {mainSettings.hardcoverTokenSet ? t('tokenConfigured') : t('tokenNotConfigured')}
                 </span>
               )}
@@ -157,7 +187,14 @@ function SettingsForm({ mainSettings, mutate, mutatePublic }: {
               placeholder={t('tokenPlaceholder')}
             />
             <p className="text-xs text-librarr-text-muted mt-2">
-              <a href="https://hardcover.app/account/api" target="_blank" rel="noopener noreferrer" className="text-librarr-primary hover:underline">Hardcover</a>{' '}
+              <a
+                href="https://hardcover.app/account/api"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-librarr-primary hover:underline"
+              >
+                Hardcover
+              </a>{' '}
               {t('bookMetadataHelp')}
             </p>
           </div>
@@ -168,8 +205,18 @@ function SettingsForm({ mainSettings, mutate, mutatePublic }: {
           <div className="px-5 py-4 border-b border-librarr-bg-lighter bg-librarr-bg-lighter/30">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-violet-500/15 text-violet-400 flex items-center justify-center">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
                 </svg>
               </div>
               <h2 className="font-semibold">{t('requestTypesTitle')}</h2>
@@ -215,8 +262,17 @@ function SettingsForm({ mainSettings, mutate, mutatePublic }: {
           <div className="px-5 py-4 border-b border-librarr-bg-lighter bg-librarr-bg-lighter/30">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polyline points="9 11 12 14 22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
                 </svg>
               </div>
               <h2 className="font-semibold">{tc('options')}</h2>
@@ -242,11 +298,27 @@ function SettingsForm({ mainSettings, mutate, mutatePublic }: {
           className="btn-primary flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {saving ? (
-            <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <svg
+              className="w-4 h-4 animate-spin"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
               <path d="M21 12a9 9 0 1 1-6.219-8.56" />
             </svg>
           ) : (
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
           )}
           {saving ? tc('loading') : tc('saveChanges')}
         </button>

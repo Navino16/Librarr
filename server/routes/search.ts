@@ -1,16 +1,16 @@
-import { Router, Request, Response } from 'express';
-import { musicBrainz } from '../lib/search';
-import { isAuthenticated } from '../middleware/auth';
-import { asyncHandler } from '../middleware/asyncHandler';
-import { safeInt } from '../utils/params';
-import type { WorkMetadata } from '../api/metadata/types';
-import Settings from '../lib/settings';
-import dataSource from '../datasource';
-import { Work } from '../entity/Work';
-import { BookRequest } from '../entity/BookRequest';
-import { AlbumResult } from '../models/Music';
-import { getMetadataResolver } from '../lib/metadataResolverInstance';
-import logger from '../logger';
+import { Router, type Request, type Response } from 'express';
+import { musicBrainz } from '../lib/search.js';
+import { isAuthenticated } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/asyncHandler.js';
+import { safeInt } from '../utils/params.js';
+import type { WorkMetadata } from '../api/metadata/types.js';
+import Settings from '../lib/settings.js';
+import dataSource from '../datasource.js';
+import { Work } from '../entity/Work.js';
+import { BookRequest } from '../entity/BookRequest.js';
+import type { AlbumResult } from '../models/Music.js';
+import { getMetadataResolver } from '../lib/metadataResolverInstance.js';
+import logger from '../logger.js';
 
 const router = Router();
 
@@ -49,78 +49,77 @@ interface SearchResponse {
 // GET /search?query=&type=
 // ---------------------------------------------------------------------------
 
-router.get('/', isAuthenticated, asyncHandler(async (req: Request, res: Response) => {
-  const query = typeof req.query.query === 'string' ? req.query.query : '';
-  const page = safeInt(req.query.page as string, 1);
-  const type = req.query.type as 'book' | 'music' | 'all' | undefined;
+router.get(
+  '/',
+  isAuthenticated,
+  asyncHandler(async (req: Request, res: Response) => {
+    const query = typeof req.query.query === 'string' ? req.query.query : '';
+    const page = safeInt(req.query.page as string, 1);
+    const type = req.query.type as 'book' | 'music' | 'all' | undefined;
 
-  if (!query || query.length > 500) {
-    return res.status(400).json({ error: 'Query parameter required (max 500 characters)' });
-  }
-
-  const locale = req.user?.settings?.locale || 'en';
-  const searchType = type || 'all';
-  const results: SearchResult[] = [];
-  let totalResults = 0;
-
-  const mainSettings = Settings.getInstance().main;
-  const bookEnabled =
-    (mainSettings.enableEbookRequests || mainSettings.enableAudiobookRequests) &&
-    !!mainSettings.hardcoverToken;
-  const musicEnabled = mainSettings.enableMusicRequests;
-
-  // Book search via MetadataResolver
-  if ((searchType === 'all' || searchType === 'book') && bookEnabled) {
-    try {
-      const bookResults = await getMetadataResolver().search(query, locale);
-      const enriched = await enrichSearchResults(bookResults);
-      for (const book of enriched) {
-        results.push({ type: 'book', book });
-      }
-      totalResults += bookResults.length;
-    } catch (e) {
-      logger.error('Book search error', { error: String(e), query });
+    if (!query || query.length > 500) {
+      return res.status(400).json({ error: 'Query parameter required (max 500 characters)' });
     }
-  }
 
-  // Music search via MusicBrainz (kept as-is)
-  if ((searchType === 'all' || searchType === 'music') && musicEnabled) {
-    try {
-      const limit = searchType === 'all' ? 10 : 20;
-      const musicResults = await musicBrainz.searchAlbums(query, page, limit);
-      for (const album of musicResults.results) {
-        results.push({ type: 'music', album });
+    const locale = req.user?.settings?.locale || 'en';
+    const searchType = type || 'all';
+    const results: SearchResult[] = [];
+    let totalResults = 0;
+
+    const mainSettings = Settings.getInstance().main;
+    const bookEnabled =
+      (mainSettings.enableEbookRequests || mainSettings.enableAudiobookRequests) && !!mainSettings.hardcoverToken;
+    const musicEnabled = mainSettings.enableMusicRequests;
+
+    // Book search via MetadataResolver
+    if ((searchType === 'all' || searchType === 'book') && bookEnabled) {
+      try {
+        const bookResults = await getMetadataResolver().search(query, locale);
+        const enriched = await enrichSearchResults(bookResults);
+        for (const book of enriched) {
+          results.push({ type: 'book', book });
+        }
+        totalResults += bookResults.length;
+      } catch (e) {
+        logger.error('Book search error', { error: String(e), query });
       }
-      totalResults += musicResults.totalResults;
-    } catch (e) {
-      logger.error('Music search error', { error: String(e), query });
     }
-  }
 
-  const totalPages = Math.max(1, Math.ceil(totalResults / 20));
+    // Music search via MusicBrainz (kept as-is)
+    if ((searchType === 'all' || searchType === 'music') && musicEnabled) {
+      try {
+        const limit = searchType === 'all' ? 10 : 20;
+        const musicResults = await musicBrainz.searchAlbums(query, page, limit);
+        for (const album of musicResults.results) {
+          results.push({ type: 'music', album });
+        }
+        totalResults += musicResults.totalResults;
+      } catch (e) {
+        logger.error('Music search error', { error: String(e), query });
+      }
+    }
 
-  const response: SearchResponse = {
-    page,
-    totalPages,
-    totalResults,
-    results,
-  };
+    const totalPages = Math.max(1, Math.ceil(totalResults / 20));
 
-  return res.json(response);
-}));
+    const response: SearchResponse = {
+      page,
+      totalPages,
+      totalResults,
+      results,
+    };
+
+    return res.json(response);
+  })
+);
 
 // ---------------------------------------------------------------------------
 // Helper: enrich WorkMetadata[] with local Work data
 // ---------------------------------------------------------------------------
 
-async function enrichSearchResults(
-  results: WorkMetadata[]
-): Promise<EnrichedWorkResult[]> {
+async function enrichSearchResults(results: WorkMetadata[]): Promise<EnrichedWorkResult[]> {
   if (results.length === 0) return [];
 
-  const hardcoverIds = results
-    .map((r) => r.hardcoverId)
-    .filter((id): id is string => !!id);
+  const hardcoverIds = results.map((r) => r.hardcoverId).filter((id): id is string => !!id);
 
   if (hardcoverIds.length === 0) {
     return results.map((r) => ({ ...r }));

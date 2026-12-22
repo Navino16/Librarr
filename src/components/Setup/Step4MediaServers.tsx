@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { apiPost } from '../../hooks/useApi';
 import { HostnameField, TestResultBanner, SavedServerCard } from './components';
 import { StepNavigation } from './StepNavigation';
@@ -30,9 +30,21 @@ interface Step4MediaServersProps {
 }
 
 const mediaServerTypeOptions = [
-  { type: 'jellyfin' as ServerType, label: 'mediaServerTypeJellyfin', activeClass: 'bg-purple-500/20 text-purple-300 ring-1 ring-purple-500/40' },
-  { type: 'plex' as ServerType, label: 'mediaServerTypePlex', activeClass: 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40' },
-  { type: 'audiobookshelf' as ServerType, label: 'mediaServerTypeAudiobookshelf', activeClass: 'bg-teal-500/20 text-teal-300 ring-1 ring-teal-500/40' },
+  {
+    type: 'jellyfin' as ServerType,
+    label: 'mediaServerTypeJellyfin',
+    activeClass: 'bg-purple-500/20 text-purple-300 ring-1 ring-purple-500/40',
+  },
+  {
+    type: 'plex' as ServerType,
+    label: 'mediaServerTypePlex',
+    activeClass: 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/40',
+  },
+  {
+    type: 'audiobookshelf' as ServerType,
+    label: 'mediaServerTypeAudiobookshelf',
+    activeClass: 'bg-teal-500/20 text-teal-300 ring-1 ring-teal-500/40',
+  },
 ];
 
 const isPortValid = (port: number) => Number.isFinite(port) && port >= 1 && port <= 65535;
@@ -78,14 +90,17 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
     const form = getForm();
     if (!form.hostname) return;
     if (form.port && !isPortValid(form.port)) return;
-    setMediaServers([...mediaServers, {
-      type: mediaServerType,
-      label: getMediaServerLabel(mediaServerType),
-      form: { ...form },
-      hostname: form.hostname,
-      port: form.port,
-      useSsl: form.useSsl,
-    }]);
+    setMediaServers([
+      ...mediaServers,
+      {
+        type: mediaServerType,
+        label: getMediaServerLabel(mediaServerType),
+        form: { ...form },
+        hostname: form.hostname,
+        port: form.port,
+        useSsl: form.useSsl,
+      },
+    ]);
     if (mediaServerType === 'jellyfin') setJellyfinForm({ ...jellyfinDefaults });
     else if (mediaServerType === 'plex') setPlexForm({ ...plexDefaults });
     else setAbsForm({ ...absDefaults });
@@ -108,10 +123,7 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
     setTestResult(null);
     setTestLoading(true);
     try {
-      const result = await apiPost<{ success: boolean }>(
-        `/settings/${mediaServerType}/test`,
-        getForm()
-      );
+      const result = await apiPost<{ success: boolean }>(`/settings/${mediaServerType}/test`, getForm());
       setTestResult(result.success);
     } catch {
       setTestResult(false);
@@ -129,9 +141,7 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
             {t('optional')}
           </span>
         </div>
-        <p className="text-librarr-text-muted text-sm">
-          {t('mediaServerDescription')}
-        </p>
+        <p className="text-librarr-text-muted text-sm">{t('mediaServerDescription')}</p>
       </div>
 
       {/* Saved servers list */}
@@ -155,9 +165,7 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
         <>
           {/* Server type selector */}
           <div>
-            <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-              {ts('mediaServerType')}
-            </label>
+            <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{ts('mediaServerType')}</label>
             <div className="flex gap-2 flex-wrap" role="radiogroup" aria-label={ts('mediaServerType')}>
               {mediaServerTypeOptions.map((btn) => {
                 const isDisabled = configuredMediaTypes.includes(btn.type);
@@ -202,17 +210,13 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
                     : absForm.useSsl
               }
               onChange={(v) => {
-                if (mediaServerType === 'jellyfin')
-                  setJellyfinForm({ ...jellyfinForm, hostname: v });
-                else if (mediaServerType === 'plex')
-                  setPlexForm({ ...plexForm, hostname: v });
+                if (mediaServerType === 'jellyfin') setJellyfinForm({ ...jellyfinForm, hostname: v });
+                else if (mediaServerType === 'plex') setPlexForm({ ...plexForm, hostname: v });
                 else setAbsForm({ ...absForm, hostname: v });
               }}
             />
             <div>
-              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                {ts('port')}
-              </label>
+              <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{ts('port')}</label>
               <input
                 type="number"
                 className="input-field"
@@ -224,20 +228,16 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
                       : absForm.port
                 }
                 onChange={(e) => {
-                  const port = parseInt(e.target.value);
-                  if (mediaServerType === 'jellyfin')
-                    setJellyfinForm({ ...jellyfinForm, port });
-                  else if (mediaServerType === 'plex')
-                    setPlexForm({ ...plexForm, port });
+                  const port = parseInt(e.target.value, 10);
+                  if (mediaServerType === 'jellyfin') setJellyfinForm({ ...jellyfinForm, port });
+                  else if (mediaServerType === 'plex') setPlexForm({ ...plexForm, port });
                   else setAbsForm({ ...absForm, port });
                 }}
               />
             </div>
             {mediaServerType === 'plex' && (
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                  {ts('plexToken')}
-                </label>
+                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{ts('plexToken')}</label>
                 <input
                   type="text"
                   className="input-field"
@@ -245,16 +245,12 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
                   onChange={(e) => setPlexForm({ ...plexForm, token: e.target.value })}
                   placeholder="X-Plex-Token"
                 />
-                <p className="text-xs text-librarr-text-muted mt-1">
-                  {ts('plexTokenHelp')}
-                </p>
+                <p className="text-xs text-librarr-text-muted mt-1">{ts('plexTokenHelp')}</p>
               </div>
             )}
             {mediaServerType === 'audiobookshelf' && (
               <div>
-                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                  {ts('apiKey')}
-                </label>
+                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{ts('apiKey')}</label>
                 <input
                   type="text"
                   className="input-field"
@@ -266,25 +262,17 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
             )}
             {(mediaServerType === 'jellyfin' || mediaServerType === 'audiobookshelf') && (
               <div>
-                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">
-                  {tc('baseUrl')}
-                </label>
+                <label className="block text-sm font-medium text-librarr-text-muted mb-1.5">{tc('baseUrl')}</label>
                 <input
                   type="text"
                   className="input-field"
-                  value={
-                    mediaServerType === 'jellyfin'
-                      ? jellyfinForm.baseUrl
-                      : absForm.baseUrl
-                  }
+                  value={mediaServerType === 'jellyfin' ? jellyfinForm.baseUrl : absForm.baseUrl}
                   onChange={(e) =>
                     mediaServerType === 'jellyfin'
                       ? setJellyfinForm({ ...jellyfinForm, baseUrl: e.target.value })
                       : setAbsForm({ ...absForm, baseUrl: e.target.value })
                   }
-                  placeholder={
-                    mediaServerType === 'jellyfin' ? '/jellyfin' : '/audiobookshelf'
-                  }
+                  placeholder={mediaServerType === 'jellyfin' ? '/jellyfin' : '/audiobookshelf'}
                 />
               </div>
             )}
@@ -300,10 +288,8 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
                         : absForm.useSsl
                   }
                   onChange={(e) => {
-                    if (mediaServerType === 'jellyfin')
-                      setJellyfinForm({ ...jellyfinForm, useSsl: e.target.checked });
-                    else if (mediaServerType === 'plex')
-                      setPlexForm({ ...plexForm, useSsl: e.target.checked });
+                    if (mediaServerType === 'jellyfin') setJellyfinForm({ ...jellyfinForm, useSsl: e.target.checked });
+                    else if (mediaServerType === 'plex') setPlexForm({ ...plexForm, useSsl: e.target.checked });
                     else setAbsForm({ ...absForm, useSsl: e.target.checked });
                   }}
                   className="rounded border-librarr-bg-lighter text-librarr-primary focus:ring-librarr-primary"
@@ -313,17 +299,39 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
             </div>
           </div>
 
-          <TestResultBanner testResult={testResult} successLabel={ts('connectionSuccess')} failedLabel={ts('connectionFailed')} />
+          <TestResultBanner
+            testResult={testResult}
+            successLabel={ts('connectionSuccess')}
+            failedLabel={ts('connectionFailed')}
+          />
 
           {/* Form actions: Test + Cancel/Save */}
           <div className="flex items-center justify-between pt-2">
-            <button onClick={handleTest} disabled={testLoading} className="btn-secondary flex items-center gap-2 disabled:opacity-50">
+            <button
+              onClick={handleTest}
+              disabled={testLoading}
+              className="btn-secondary flex items-center gap-2 disabled:opacity-50"
+            >
               {testLoading ? (
-                <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg
+                  className="w-4 h-4 animate-spin"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
                   <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
                 </svg>
               ) : (
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  className="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
@@ -362,7 +370,15 @@ export const Step4MediaServers: React.FC<Step4MediaServersProps> = ({
             onClick={() => setShowMediaServerForm(true)}
             className="btn-secondary w-full flex items-center justify-center gap-2"
           >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <line x1="12" y1="5" x2="12" y2="19" />
               <line x1="5" y1="12" x2="19" y2="12" />
             </svg>
