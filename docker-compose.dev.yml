@@ -33,7 +33,7 @@ services:
 
   ## https://github.com/advplyr/audiobookshelf
   audiobookshelf:
-    image: ghcr.io/advplyr/audiobookshelf:3.0.0
+    image: ghcr.io/advplyr/audiobookshelf:3.0.1
     container_name: audiobookshelf-dev
     ports:
       - '13378:80'
