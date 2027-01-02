@@ -1,6 +1,6 @@
 # Music availability: design
 
-Ticket: Post-it PI-270. Code read on `develop` at `dad580d` (0.1.7). Status: **waiting for the maintainer's approval**.
+Ticket: Post-it PI-270. Code read on `develop` at `dad580d` (0.1.7). Status: **approved by the maintainer** (2027-01-02).
 
 ## Intent
 
